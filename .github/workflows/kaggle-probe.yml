@@ -23,7 +23,20 @@ jobs:
         with: { python-version: "3.11" }
 
       - name: Install the official Kaggle CLI (pinned, quiet)
-        run: python -m pip install -q "kaggle==1.8.4" > /dev/null
+        run: |
+          python -m pip install -q "kaggle==1.8.4" > /dev/null
+          # diagnostic: installed version and the package's top-level modules only (no account data)
+          python - <<'PY'
+          import importlib.metadata as m, importlib.util as u, pathlib
+          print("KAGGLE_VERSION:", m.version("kaggle"))
+          spec = u.find_spec("kaggle")
+          if spec and spec.submodule_search_locations:
+              root = pathlib.Path(list(spec.submodule_search_locations)[0])
+              print("KAGGLE_MODULES:", sorted(p.name for p in root.iterdir() if not p.name.startswith("__")))
+              api = root / "api"
+              if api.is_dir():
+                  print("KAGGLE_API_MODULES:", sorted(p.name for p in api.iterdir() if p.suffix == ".py"))
+          PY
 
       - name: 1) Authentication (prints only OK or the error type)
         run: |
@@ -38,7 +51,8 @@ jobs:
               print("AUTH: OK")
           except Exception as e:
               code = getattr(e, "status", None) or getattr(getattr(e, "response", None), "status_code", None)
-              print(f"AUTH: FAIL - {type(e).__name__} {code or ''}".strip()); sys.exit(1)
+              missing = f"(missing module: {e.name})" if isinstance(e, ModuleNotFoundError) else ""
+              print(f"AUTH: FAIL - {type(e).__name__} {code or ''} {missing}".strip()); sys.exit(1)
           PY
 
       - name: 2) Private GPU notebook - push, wait, read only its own JSON line
