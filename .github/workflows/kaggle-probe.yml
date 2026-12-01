@@ -14,7 +14,7 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 75
     env:
       KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
       KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
@@ -100,7 +100,7 @@ jobs:
               shutil.rmtree(d, ignore_errors=True)
           print("PUSH: OK")
           status = "unknown"
-          while time.time() - t0 < 600:
+          while time.time() - t0 < 3600:
               time.sleep(20)
               try:
                   status = str(getattr(api.kernels_status(kid), "status", "unknown")).split(".")[-1].lower()
