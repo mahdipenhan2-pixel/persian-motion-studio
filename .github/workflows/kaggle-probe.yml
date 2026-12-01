@@ -90,7 +90,14 @@ jobs:
               "dataset_sources": [], "competition_sources": [], "kernel_sources": [], "model_sources": []}))
           t0 = time.time()
           try:
-              api.kernels_push(str(d))                     # its return value (with the URL) is not printed
+              import inspect                               # request the T4 explicitly; the parameter name differs between CLI versions
+              params = inspect.signature(api.kernels_push).parameters
+              key = next((k for k in ("accelerator", "acc") if k in params), None)
+              print(f"ACCELERATOR_PARAM: {key or 'none'}")
+              if key:
+                  api.kernels_push(str(d), **{key: "NvidiaTeslaT4"})   # return value (with the URL) is not printed
+              else:
+                  api.kernels_push(str(d))
           except Exception as e:
               print(f"PUSH: FAIL - {type(e).__name__}"); sys.exit(1)
           finally:
