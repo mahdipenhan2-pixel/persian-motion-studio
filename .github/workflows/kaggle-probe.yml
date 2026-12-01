@@ -82,22 +82,18 @@ jobs:
           except Exception as e:
               r["error"] = type(e).__name__
           print("LIFEMOTION_PROBE " + json.dumps(r))
+          if not r.get("cuda"):
+              print("NO_GPU")
+              raise SystemExit("NO_GPU: no CUDA device in this session")
           ''')
           (d / "kernel-metadata.json").write_text(json.dumps({
               "id": kid, "title": "lifemotion-gpu-probe", "code_file": "probe.py",
               "language": "python", "kernel_type": "script",
-              "is_private": True, "enable_gpu": True, "enable_internet": False,
+              "is_private": True, "enable_gpu": True, "machine_shape": "NvidiaTeslaT4", "enable_internet": False,
               "dataset_sources": [], "competition_sources": [], "kernel_sources": [], "model_sources": []}))
           t0 = time.time()
           try:
-              import inspect                               # request the T4 explicitly; the parameter name differs between CLI versions
-              params = inspect.signature(api.kernels_push).parameters
-              key = next((k for k in ("accelerator", "acc") if k in params), None)
-              print(f"ACCELERATOR_PARAM: {key or 'none'}")
-              if key:
-                  api.kernels_push(str(d), **{key: "NvidiaTeslaT4"})   # return value (with the URL) is not printed
-              else:
-                  api.kernels_push(str(d))
+              api.kernels_push(str(d))                     # T4 requested via machine_shape; return value (with the URL) is not printed
           except Exception as e:
               print(f"PUSH: FAIL - {type(e).__name__}"); sys.exit(1)
           finally:
@@ -132,6 +128,9 @@ jobs:
                           if l.startswith("LIFEMOTION_PROBE "):
                               found = l[len("LIFEMOTION_PROBE "):]
               print("RESULT: " + (found or "none"))
+              if found and '"cuda": true' not in found:
+                  print("NO_GPU: the notebook ran without a GPU")
+                  status = "no_gpu"
           except Exception as e:
               print(f"OUTPUT: FAIL - {type(e).__name__}")
           finally:
