@@ -1,0 +1,119 @@
+name: Kaggle GPU probe (independent test, no NFP changes)
+
+# Lives alone on the orphan branch kaggle-probe (no other files, no other workflows).
+# Prints only non-sensitive technical facts: OK/FAIL, error types, run status, times and one JSON line made by the notebook.
+
+on:
+  push:
+    branches: [kaggle-probe]
+    paths: [".github/workflows/kaggle-probe.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+    steps:
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+
+      - name: Install the official Kaggle CLI (pinned, quiet)
+        run: python -m pip install -q "kaggle==1.8.4" > /dev/null
+
+      - name: 1) Authentication (prints only OK or the error type)
+        run: |
+          python - <<'PY'
+          import os, sys
+          if not os.environ.get("KAGGLE_USERNAME") or not os.environ.get("KAGGLE_API_TOKEN"):
+              print("AUTH: FAIL - secret missing"); sys.exit(1)
+          try:
+              from kaggle.api.kaggle_api_extended import KaggleApi
+              api = KaggleApi(); api.authenticate()
+              api.kernels_list(mine=True, page_size=1)      # read-only; result is not printed
+              print("AUTH: OK")
+          except Exception as e:
+              code = getattr(e, "status", None) or getattr(getattr(e, "response", None), "status_code", None)
+              print(f"AUTH: FAIL - {type(e).__name__} {code or ''}".strip()); sys.exit(1)
+          PY
+
+      - name: 2) Private GPU notebook - push, wait, read only its own JSON line
+        run: |
+          python - <<'PY'
+          import os, sys, json, time, tempfile, pathlib, shutil
+          from kaggle.api.kaggle_api_extended import KaggleApi
+          api = KaggleApi(); api.authenticate()
+          kid = os.environ["KAGGLE_USERNAME"] + "/lifemotion-gpu-probe"
+          d = pathlib.Path(tempfile.mkdtemp())
+          (d / "probe.py").write_text('''
+          import json, time, platform
+          r = {"python": platform.python_version()}
+          try:
+              import torch
+              r["torch"] = torch.__version__
+              r["cuda"] = torch.cuda.is_available()
+              if r["cuda"]:
+                  p = torch.cuda.get_device_properties(0)
+                  r["gpu"] = p.name; r["gpu_count"] = torch.cuda.device_count()
+                  r["vram_gb"] = round(p.total_memory / 2**30, 1)
+                  a = torch.randn(4096, 4096, device="cuda", dtype=torch.float16)
+                  torch.cuda.synchronize(); t = time.time()
+                  for _ in range(50): b = a @ a
+                  torch.cuda.synchronize(); s = time.time() - t
+                  r["fp16_tflops"] = round(50 * 2 * 4096**3 / s / 1e12, 1)
+          except Exception as e:
+              r["error"] = type(e).__name__
+          print("LIFEMOTION_PROBE " + json.dumps(r))
+          ''')
+          (d / "kernel-metadata.json").write_text(json.dumps({
+              "id": kid, "title": "lifemotion-gpu-probe", "code_file": "probe.py",
+              "language": "python", "kernel_type": "script",
+              "is_private": True, "enable_gpu": True, "enable_internet": False,
+              "dataset_sources": [], "competition_sources": [], "kernel_sources": [], "model_sources": []}))
+          t0 = time.time()
+          try:
+              api.kernels_push(str(d))                     # its return value (with the URL) is not printed
+          except Exception as e:
+              print(f"PUSH: FAIL - {type(e).__name__}"); sys.exit(1)
+          finally:
+              shutil.rmtree(d, ignore_errors=True)
+          print("PUSH: OK")
+          status = "unknown"
+          while time.time() - t0 < 600:
+              time.sleep(20)
+              try:
+                  status = str(getattr(api.kernels_status(kid), "status", "unknown")).split(".")[-1].lower()
+              except Exception as e:
+                  status = f"status-error {type(e).__name__}"
+              print(f"STATUS after {int(time.time()-t0)} s: {status}")
+              if status in ("complete", "error", "cancelacknowledged"):
+                  break
+          print(f"RUN_SECONDS: {int(time.time()-t0)}")
+          out = pathlib.Path(tempfile.mkdtemp())
+          try:
+              api.kernels_output(kid, str(out))
+              found = None
+              for f in out.rglob("*"):
+                  if not f.is_file():
+                      continue
+                  text = f.read_text(errors="ignore")
+                  chunks = []
+                  try:                                       # the notebook log is a JSON list of {"data": ...}
+                      chunks = [x.get("data", "") for x in json.loads(text) if isinstance(x, dict)]
+                  except Exception:
+                      chunks = [text]
+                  for c in chunks:
+                      for l in c.splitlines():
+                          if l.startswith("LIFEMOTION_PROBE "):
+                              found = l[len("LIFEMOTION_PROBE "):]
+              print("RESULT: " + (found or "none"))
+          except Exception as e:
+              print(f"OUTPUT: FAIL - {type(e).__name__}")
+          finally:
+              shutil.rmtree(out, ignore_errors=True)
+          sys.exit(0 if status == "complete" else 1)
+          PY
