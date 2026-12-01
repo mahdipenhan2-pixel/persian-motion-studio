@@ -1,1 +1,1 @@
-{"until": "all", "note": "Full render. Set to \"align\" to stop after the narration and word timing."}
+{"until": "output", "note": "Full render (last Orchestrator step). Set to \"align\" to stop after the narration and word timing."}
