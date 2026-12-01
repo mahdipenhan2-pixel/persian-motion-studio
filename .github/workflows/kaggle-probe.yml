@@ -24,7 +24,7 @@ jobs:
 
       - name: Install the official Kaggle CLI (pinned, quiet)
         run: |
-          python -m pip install -q "kaggle==1.8.4" > /dev/null
+          python -m pip install -q "kaggle==1.8.4" "six" > /dev/null
           # diagnostic: installed version and the package's top-level modules only (no account data)
           python - <<'PY'
           import importlib.metadata as m, importlib.util as u, pathlib
