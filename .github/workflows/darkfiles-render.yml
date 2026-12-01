@@ -44,8 +44,10 @@ jobs:
           import json
           t = open("preflight.json", encoding="utf-8").read()
           d = json.loads(t[t.index("{"):])
-          print("gemini_requests=%d" % int(d.get("cost", {}).get("gemini_requests", 0)))
-          print("until=%s" % json.load(open("productions/darkfiles-001/run.json"))["until"])
+          until = json.load(open("productions/darkfiles-001/run.json"))["until"]
+          # silent mode: no narration at all, so no Gemini / TTS request is planned (the narration job is skipped)
+          print("gemini_requests=%d" % (0 if until == "silent" else int(d.get("cost", {}).get("gemini_requests") or 0)))
+          print("until=%s" % until)
           PY
           cat "$GITHUB_OUTPUT"
 
@@ -135,9 +137,10 @@ jobs:
           python3 -B nfp/setup/fetch_assets.py --only fonts,gsap,whisper || true
           ls assets/fonts/*.woff2 assets/vendor/gsap/gsap.min.js
       - name: Narration timing (cached audio only - no key in this job, cost guard on)
+        if: needs.plan.outputs.until != 'silent'
         run: python3 -B nfp/orchestrator/cli.py run --project "$PROJECT" --until align
       - name: Place every Timeline clip on the real word timing (NFP timeline resolve)
-        if: hashFiles('productions/darkfiles-001/timeline.json') != ''
+        if: needs.plan.outputs.until != 'silent' && hashFiles('productions/darkfiles-001/timeline.json') != ''
         run: |
           python3 - <<'PY'
           import json, sys
@@ -153,12 +156,27 @@ jobs:
           cp build/timeline.resolved.json "$PROJECT/timeline.json"
           python3 -B nfp/timeline/cli.py check "$PROJECT/timeline.json" --assets "$PROJECT/assets.json" --words build/words.pre.json
       - name: Produce the film with the NFP Orchestrator (cost guard on, no key in this job)
+        if: needs.plan.outputs.until != 'silent'
         run: |
           set +e
           python3 -B nfp/orchestrator/cli.py run --project "$PROJECT" --until "${{ needs.plan.outputs.until }}"
           code=$?
           python3 -B nfp/orchestrator/cli.py report --project "$PROJECT" || true
           exit $([ $code -eq 0 ] || [ $code -eq 4 ] && echo 0 || echo $code)
+      - name: SILENT mode - timing from the script (NFP synth_timing / silent_wav), Timeline, Map Motion, shots, subtitles, composition
+        if: needs.plan.outputs.until == 'silent'
+        run: productions/darkfiles-001/tools/silent_build.sh build/film/darkfiles-001/c1 assets/vendor/gsap/gsap.min.js
+      - name: SILENT mode - render with HyperFrames (the Kim render command; no narration, no music, no sound effects)
+        if: needs.plan.outputs.until == 'silent'
+        working-directory: build/film/darkfiles-001/c1/story
+        env:
+          HYPERFRAMES_NO_TELEMETRY: "1"
+          DO_NOT_TRACK: "1"
+        run: |
+          START=$(date +%s)
+          npx --yes hyperframes@"$HF_VERSION" render --output ../story.mp4 --fps 30 --quality standard
+          echo "render_seconds=$(( $(date +%s) - START ))"
+          ffprobe -v error -show_entries stream=codec_type,width,height,r_frame_rate:format=duration -of compact ../story.mp4
       - name: Encrypted delivery (only the director's session can open it; nothing readable is published)
         if: always()
         env:
@@ -187,10 +205,11 @@ jobs:
           fi
           # what each stage delivers: align = timing + narration (for building the scenes), preview = 540p MP4 + report,
           # final = the final MP4 only
-          STAGE=$(python3 -c "import json;r=json.load(open('productions/darkfiles-001/run.json'));print('align' if r['until']!='output' else r.get('quality','preview'))")
+          STAGE=$(python3 -c "import json;r=json.load(open('productions/darkfiles-001/run.json'));print('silent' if r['until']=='silent' else 'align' if r['until']!='output' else r.get('quality','preview'))")
           echo "delivery stage: $STAGE"
           case "$STAGE" in
             align)   EXTRA="timing.json words.json narration.wav" ;;
+            silent)  EXTRA="" ;;
             preview) EXTRA="production_report.md" ;;
             *)       EXTRA="" ;;
           esac

@@ -1,0 +1,30 @@
+{
+ "schema": "nfp.graphics/1",
+ "id": "lt-1978",
+ "mode": "final",
+ "lang": "en",
+ "kind": "lower-third",
+ "style": {
+  "preset": "documentary-dark",
+  "accent": "#c0262d",
+  "panel_opacity": 0.92,
+  "scale": 1.25
+ },
+ "place": {
+  "anchor": "top"
+ },
+ "content": {
+  "title": "Northwestern University, Illinois",
+  "subtitle": "May 1978 · the first bomb"
+ },
+ "animation": {
+  "in": {
+   "type": "wipe",
+   "frames": 10
+  },
+  "out": {
+   "type": "fade",
+   "frames": 8
+  }
+ }
+}

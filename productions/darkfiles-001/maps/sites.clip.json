@@ -1,0 +1,8 @@
+{
+ "schema": "nfp.mapmotion.clip/1",
+ "map": "sites.map.json",
+ "locations": "locations.json",
+ "scene": "sites.scene.json",
+ "assets": "assets.json",
+ "today": "2026-12-01"
+}

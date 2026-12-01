@@ -1,0 +1,30 @@
+{
+ "schema": "nfp.graphics/1",
+ "id": "lt-montana",
+ "mode": "final",
+ "lang": "en",
+ "kind": "lower-third",
+ "style": {
+  "preset": "documentary-dark",
+  "accent": "#c0262d",
+  "panel_opacity": 0.92,
+  "scale": 1.25
+ },
+ "place": {
+  "anchor": "top"
+ },
+ "content": {
+  "title": "Lincoln, Montana",
+  "subtitle": "A 10 × 12 ft cabin"
+ },
+ "animation": {
+  "in": {
+   "type": "wipe",
+   "frames": 10
+  },
+  "out": {
+   "type": "fade",
+   "frames": 8
+  }
+ }
+}

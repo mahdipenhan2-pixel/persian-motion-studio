@@ -1,0 +1,239 @@
+{
+ "schema": "nfp.locations/1",
+ "locations": [
+  {
+   "id": "chicago",
+   "kind": "city",
+   "point": {
+    "lat": 42.0565,
+    "lon": -87.6753
+   },
+   "datum": "WGS84",
+   "precision": "centroid",
+   "uncertainty_m": 5000,
+   "names": [
+    {
+     "text": "Chicago",
+     "lang": "en",
+     "type": "current"
+    }
+   ],
+   "sources": [
+    {
+     "type": "gazetteer",
+     "title": "GeoNames (city centre coordinates)",
+     "author": null,
+     "url": "https://www.geonames.org/",
+     "accessed": "2026-12-01",
+     "page": null,
+     "license": "CC BY 4.0",
+     "citation": null
+    }
+   ],
+   "reviewed": {
+    "by": "Dark Files production",
+    "date": "2026-12-01"
+   },
+   "confidence": {
+    "level": "high",
+    "reason": "city centre of a documented UNABOM bombing location"
+   },
+   "notes": "UNABOM bombing site (city level)"
+  },
+  {
+   "id": "nashville",
+   "kind": "city",
+   "point": {
+    "lat": 36.1447,
+    "lon": -86.8027
+   },
+   "datum": "WGS84",
+   "precision": "centroid",
+   "uncertainty_m": 5000,
+   "names": [
+    {
+     "text": "Nashville",
+     "lang": "en",
+     "type": "current"
+    }
+   ],
+   "sources": [
+    {
+     "type": "gazetteer",
+     "title": "GeoNames (city centre coordinates)",
+     "author": null,
+     "url": "https://www.geonames.org/",
+     "accessed": "2026-12-01",
+     "page": null,
+     "license": "CC BY 4.0",
+     "citation": null
+    }
+   ],
+   "reviewed": {
+    "by": "Dark Files production",
+    "date": "2026-12-01"
+   },
+   "confidence": {
+    "level": "high",
+    "reason": "city centre of a documented UNABOM bombing location"
+   },
+   "notes": "UNABOM bombing site (city level)"
+  },
+  {
+   "id": "berkeley",
+   "kind": "city",
+   "point": {
+    "lat": 37.8716,
+    "lon": -122.2727
+   },
+   "datum": "WGS84",
+   "precision": "centroid",
+   "uncertainty_m": 5000,
+   "names": [
+    {
+     "text": "Berkeley",
+     "lang": "en",
+     "type": "current"
+    }
+   ],
+   "sources": [
+    {
+     "type": "gazetteer",
+     "title": "GeoNames (city centre coordinates)",
+     "author": null,
+     "url": "https://www.geonames.org/",
+     "accessed": "2026-12-01",
+     "page": null,
+     "license": "CC BY 4.0",
+     "citation": null
+    }
+   ],
+   "reviewed": {
+    "by": "Dark Files production",
+    "date": "2026-12-01"
+   },
+   "confidence": {
+    "level": "high",
+    "reason": "city centre of a documented UNABOM bombing location"
+   },
+   "notes": "UNABOM bombing site (city level)"
+  },
+  {
+   "id": "slc",
+   "kind": "city",
+   "point": {
+    "lat": 40.7608,
+    "lon": -111.891
+   },
+   "datum": "WGS84",
+   "precision": "centroid",
+   "uncertainty_m": 5000,
+   "names": [
+    {
+     "text": "Salt Lake City",
+     "lang": "en",
+     "type": "current"
+    }
+   ],
+   "sources": [
+    {
+     "type": "gazetteer",
+     "title": "GeoNames (city centre coordinates)",
+     "author": null,
+     "url": "https://www.geonames.org/",
+     "accessed": "2026-12-01",
+     "page": null,
+     "license": "CC BY 4.0",
+     "citation": null
+    }
+   ],
+   "reviewed": {
+    "by": "Dark Files production",
+    "date": "2026-12-01"
+   },
+   "confidence": {
+    "level": "high",
+    "reason": "city centre of a documented UNABOM bombing location"
+   },
+   "notes": "UNABOM bombing site (city level)"
+  },
+  {
+   "id": "sacramento",
+   "kind": "city",
+   "point": {
+    "lat": 38.5816,
+    "lon": -121.4944
+   },
+   "datum": "WGS84",
+   "precision": "centroid",
+   "uncertainty_m": 5000,
+   "names": [
+    {
+     "text": "Sacramento",
+     "lang": "en",
+     "type": "current"
+    }
+   ],
+   "sources": [
+    {
+     "type": "gazetteer",
+     "title": "GeoNames (city centre coordinates)",
+     "author": null,
+     "url": "https://www.geonames.org/",
+     "accessed": "2026-12-01",
+     "page": null,
+     "license": "CC BY 4.0",
+     "citation": null
+    }
+   ],
+   "reviewed": {
+    "by": "Dark Files production",
+    "date": "2026-12-01"
+   },
+   "confidence": {
+    "level": "high",
+    "reason": "city centre of a documented UNABOM bombing location"
+   },
+   "notes": "UNABOM bombing site (city level)"
+  },
+  {
+   "id": "newjersey",
+   "kind": "city",
+   "point": {
+    "lat": 40.864,
+    "lon": -74.2582
+   },
+   "datum": "WGS84",
+   "precision": "centroid",
+   "uncertainty_m": 5000,
+   "names": [
+    {
+     "text": "New Jersey",
+     "lang": "en",
+     "type": "current"
+    }
+   ],
+   "sources": [
+    {
+     "type": "gazetteer",
+     "title": "GeoNames (city centre coordinates)",
+     "author": null,
+     "url": "https://www.geonames.org/",
+     "accessed": "2026-12-01",
+     "page": null,
+     "license": "CC BY 4.0",
+     "citation": null
+    }
+   ],
+   "reviewed": {
+    "by": "Dark Files production",
+    "date": "2026-12-01"
+   },
+   "confidence": {
+    "level": "high",
+    "reason": "city centre of a documented UNABOM bombing location"
+   },
+   "notes": "UNABOM bombing site (city level)"
+  }
+ ]
+}

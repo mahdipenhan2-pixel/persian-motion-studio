@@ -1,1 +1,1 @@
-{"until": "align", "quality": "preview", "note": "until: align = narration + word timing only, output = whole film. quality: preview (960x540, for checks) or final (1080p, only after the director approves)"}
+{"until": "silent", "quality": "preview", "note": "until: silent = no narration / music / sound effects, timing estimated from the script (no TTS request); align = narration + word timing only; output = whole film. quality: preview (960x540, for checks) or final (1080p, only after the director approves)"}

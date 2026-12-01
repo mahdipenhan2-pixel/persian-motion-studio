@@ -1,0 +1,76 @@
+{
+ "schema": "nfp.mapmotion/1",
+ "id": "unabom-sites",
+ "mode": "final",
+ "window": {
+  "start": 2299,
+  "end": 2484
+ },
+ "labels": {
+  "lang": "en",
+  "year": null
+ },
+ "viewport": {
+  "bounds": {
+   "north": 50.5,
+   "south": 24.0,
+   "west": -126.0,
+   "east": -66.0
+  }
+ },
+ "points": [
+  {
+   "id": "chicago",
+   "location": "chicago",
+   "start": 2299,
+   "end": 2484
+  },
+  {
+   "id": "nashville",
+   "location": "nashville",
+   "start": 2320,
+   "end": 2484
+  },
+  {
+   "id": "berkeley",
+   "location": "berkeley",
+   "start": 2347,
+   "end": 2484
+  },
+  {
+   "id": "slc",
+   "location": "slc",
+   "start": 2372,
+   "end": 2484
+  },
+  {
+   "id": "sacramento",
+   "location": "sacramento",
+   "start": 2407,
+   "end": 2484
+  },
+  {
+   "id": "newjersey",
+   "location": "newjersey",
+   "start": 2437,
+   "end": 2484
+  }
+ ],
+ "routes": [
+  {
+   "id": "trail",
+   "stops": [
+    "chicago",
+    "nashville",
+    "berkeley",
+    "slc",
+    "sacramento",
+    "newjersey"
+   ],
+   "start": 2299,
+   "end": 2437,
+   "samples": 24
+  }
+ ],
+ "areas": []
+}

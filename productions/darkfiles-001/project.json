@@ -6,7 +6,7 @@
   "width": 1920,
   "height": 1080,
   "fps": 30,
-  "target_duration": 190
+  "target_duration": 140
  },
  "voice": {
   "voice": "Algenib",
@@ -103,5 +103,9 @@
     }
    ]
   }
- ]
+ ],
+ "timeline": {
+  "file": "timeline.json",
+  "assets": "assets.json"
+ }
 }

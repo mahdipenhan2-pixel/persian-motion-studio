@@ -1,0 +1,24 @@
+{
+ "schema": "nfp.assets/1",
+ "assets": [
+  {
+   "id": "na",
+   "kind": "map",
+   "local_path": "geo/north-america.geojson",
+   "sha256": "a3d2b92c9e053ca55e44a35be477dcdf20022a52926f9e2b2d1bbe5f3393e37a",
+   "width": null,
+   "height": null,
+   "duration": null,
+   "source_url": "https://www.naturalearthdata.com/",
+   "author": "Natural Earth",
+   "license": "public-domain",
+   "license_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+   "retrieved_at": "2026-12-01",
+   "modifications": "USA, Canada and Mexico only; coordinates rounded",
+   "license_verified": true,
+   "attribution": "Made with Natural Earth",
+   "restrictions": [],
+   "real_person": false
+  }
+ ]
+}

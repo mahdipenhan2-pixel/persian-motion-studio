@@ -1,0 +1,114 @@
+{
+ "schema": "nfp.timeline/1",
+ "fps": 30,
+ "duration": 4200,
+ "mode": "final",
+ "tracks": [
+  {
+   "id": "pictures",
+   "kind": "visual"
+  },
+  {
+   "id": "over",
+   "kind": "overlay"
+  }
+ ],
+ "clips": [
+  {
+   "id": "m-sites",
+   "track": "pictures",
+   "kind": "map",
+   "start": 2299,
+   "end": 2484,
+   "anchors": {
+    "start": [
+     "s11",
+     0
+    ],
+    "end": [
+     "s12",
+     "w",
+     0
+    ]
+   },
+   "ref": "maps/sites.clip.json"
+  },
+  {
+   "id": "lt-montana",
+   "track": "over",
+   "kind": "graphic",
+   "start": 886,
+   "end": 970,
+   "anchors": {
+    "start": [
+     "s5",
+     "w",
+     1
+    ],
+    "end": [
+     "s5",
+     "w",
+     7
+    ]
+   },
+   "ref": "graphics/lt-montana.json"
+  },
+  {
+   "id": "lt-1978",
+   "track": "over",
+   "kind": "graphic",
+   "start": 1714,
+   "end": 1837,
+   "anchors": {
+    "start": [
+     "s8",
+     "w",
+     2
+    ],
+    "end": [
+     "s8",
+     1
+    ]
+   },
+   "ref": "graphics/lt-1978.json"
+  },
+  {
+   "id": "lt-1979",
+   "track": "over",
+   "kind": "graphic",
+   "start": 1868,
+   "end": 2089,
+   "anchors": {
+    "start": [
+     "s9",
+     0.05
+    ],
+    "end": [
+     "s9",
+     1
+    ]
+   },
+   "ref": "graphics/lt-1979.json"
+  },
+  {
+   "id": "lt-newyork",
+   "track": "over",
+   "kind": "graphic",
+   "start": 3522,
+   "end": 3592,
+   "anchors": {
+    "start": [
+     "s17",
+     "w",
+     1
+    ],
+    "end": [
+     "s17",
+     "w",
+     8
+    ]
+   },
+   "ref": "graphics/lt-newyork.json"
+  }
+ ]
+}
