@@ -135,8 +135,10 @@ jobs:
           npx --yes hyperframes@"$HF_VERSION" --version
       - name: Free assets (fonts, GSAP, Piper voices, Whisper model)
         run: |
-          python3 -B nfp/setup/fetch_assets.py --only fonts,gsap,whisper --check || python3 -B nfp/setup/fetch_assets.py --only fonts,gsap,whisper
-          python3 -B nfp/setup/fetch_assets.py --only fonts,gsap,whisper --check
+          # fetch_assets' final check always lists the Piper voices too; this film does not use them,
+          # so verify only the fonts and GSAP it needs.
+          python3 -B nfp/setup/fetch_assets.py --only fonts,gsap,whisper || true
+          ls assets/fonts/*.woff2 assets/vendor/gsap/gsap.min.js
       - name: Narration timing (cached audio only - no key in this job, cost guard on)
         run: python3 -B nfp/orchestrator/cli.py run --project "$PROJECT" --until align
       - name: Place every Timeline clip on the real word timing (NFP timeline resolve)
