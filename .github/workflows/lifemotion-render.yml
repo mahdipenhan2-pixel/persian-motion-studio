@@ -72,6 +72,13 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_FREE_TIER_CONFIRMED: "YES"
         run: python3 -B nfp/orchestrator/cli.py run --project "$PROJECT" --until audio --allow-network
+      - name: Narration log (the Voice Engine scrubs the key; GitHub masks secrets)
+        if: always()
+        run: |
+          echo "key present: $([ -n "$GEMINI_API_KEY" ] && echo yes || echo NO)"
+          tail -n 60 build/film/ronaldo-60s/c1/orchestrator/logs/audio.log 2>/dev/null || echo "no audio log"
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       - name: Keep the produced sentences (also after a 429, so a later run continues)
         if: always()
         uses: actions/cache/save@v4
