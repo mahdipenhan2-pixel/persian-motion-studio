@@ -2,7 +2,7 @@
    Flat cartoon scenes in the reference style: NFP characters (C3) acting inside drawn sets, pop labels, notes.
    Set images come from the Timeline (copied to assets/timeline/<asset id>.jpg by the Timeline bridge). */
 const FX = K.fx, C = K.cine;
-const IMG = (id) => `<image href="assets/timeline/${id}.jpg" x="-96" y="-54" width="2112" height="1188" preserveAspectRatio="xMidYMid slice"/>`;
+const IMG = (id) => ({ layers: [{ depth: 0.25, svg: `<image href="assets/timeline/${id}.jpg" x="-96" y="-54" width="2112" height="1188" preserveAspectRatio="xMidYMid slice"/>` }] });
 const at = (sid, f) => [sid, f];
 
 D.shot({ id: "stadium", a: 0, b: at("s4", 0), bg: IMG("night-stadium-pitch-level"), cam: { from: [0, 20, 0.04], to: [0, 0, 0.16] },
