@@ -1,0 +1,21 @@
+{
+ "schema": "nfp.graphics/1",
+ "id": "lt-lisbon",
+ "mode": "final",
+ "lang": "en",
+ "kind": "lower-third",
+ "content": {
+  "title": "Lisbon",
+  "subtitle": "1997 - age 12"
+ },
+ "animation": {
+  "in": {
+   "type": "wipe",
+   "frames": 12
+  },
+  "out": {
+   "type": "fade",
+   "frames": 10
+  }
+ }
+}

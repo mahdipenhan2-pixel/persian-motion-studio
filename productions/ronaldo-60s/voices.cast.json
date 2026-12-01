@@ -1,0 +1,4 @@
+{"schema": "nfp.voice.casting/1", "project": "ronaldo-60s",
+ "rules": {"block_mismatch": false},
+ "narrator": {"voice": "gemini:Charon", "style": "calm, low, cinematic documentary narration, second person, measured pace with short dramatic pauses"},
+ "roles": {}}

@@ -1,0 +1,85 @@
+{
+ "meta": {
+  "title": "What If You Were Born As Cristiano Ronaldo?",
+  "lang": "en",
+  "format": "16:9",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "target_duration": 70
+ },
+ "voice": {
+  "engine": "nfp.voice/1",
+  "casting": "voices.cast.json",
+  "normalize": {},
+  "qc": {},
+  "cache": true,
+  "providers": {
+   "gemini": {
+    "model": "gemini-3.1-flash-tts-preview",
+    "max_requests": 10,
+    "spacing_s": 25
+   }
+  }
+ },
+ "audio": {
+  "lead_in_ms": 400,
+  "gap_ms": 450,
+  "tail_ms": 1200
+ },
+ "subtitles": {
+  "mode": "karaoke"
+ },
+ "shots": "shots.js",
+ "chapters": [
+  {
+   "id": "c1",
+   "sentences": [
+    {
+     "id": "s1",
+     "text": "Eighty thousand voices. One name. Yours."
+    },
+    {
+     "id": "s2",
+     "text": "You are Cristiano Ronaldo, and every eye in this stadium is waiting for you to miss."
+    },
+    {
+     "id": "s3",
+     "text": "You won't. But this is not where you started."
+    },
+    {
+     "id": "s4",
+     "text": "Rewind. Funchal, Madeira, 1985. A small island in the Atlantic. You are the youngest of four, in a house without much money."
+    },
+    {
+     "id": "s5",
+     "text": "Your father hands out kits at a tiny local club. You live on steep streets with a worn-out ball."
+    },
+    {
+     "id": "s6",
+     "text": "At twelve, you leave home alone for Lisbon. At night, you cry. The other boys laugh at your accent."
+    },
+    {
+     "id": "s7",
+     "text": "So you train harder than all of them. Earlier. Later. Every single day."
+    },
+    {
+     "id": "s8",
+     "text": "At eighteen, one game against Manchester United changes everything. They sign you that summer."
+    },
+    {
+     "id": "s9",
+     "text": "Now the boy from the island stands where this story began."
+    },
+    {
+     "id": "s10",
+     "text": "And this time, you look up, and you score."
+    }
+   ]
+  }
+ ],
+ "timeline": {
+  "file": "timeline.json",
+  "assets": "assets.json"
+ }
+}

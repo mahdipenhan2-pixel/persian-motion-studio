@@ -1,0 +1,167 @@
+name: LIFEMOTION Render (NFP Film, 16:9 1080p30)
+
+# Runs only on the production branch, never on main. No pull_request triggers (forks never see secrets).
+on:
+  push:
+    branches: [feature/voice-engine]
+    paths:
+      - "productions/**"
+      - ".github/workflows/lifemotion-render.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lifemotion-render
+  cancel-in-progress: false
+
+env:
+  PROJECT: productions/ronaldo-60s
+  HF_VERSION: "0.9.83"
+
+jobs:
+  # 1. Cost check - no secret, sends nothing. Says how many Gemini requests the narration still needs.
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      gemini_requests: ${{ steps.pf.outputs.gemini_requests }}
+      until: ${{ steps.pf.outputs.until }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/nfp-voice
+          key: lifemotion-voice-${{ hashFiles('productions/ronaldo-60s/project.json', 'productions/ronaldo-60s/voices.cast.json') }}
+          restore-keys: lifemotion-voice-
+      - id: pf
+        run: |
+          python3 -B nfp/orchestrator/cli.py preflight --project "$PROJECT" > preflight.json || true
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          t = open("preflight.json", encoding="utf-8").read()
+          d = json.loads(t[t.index("{"):])
+          print("gemini_requests=%d" % int(d.get("cost", {}).get("gemini_requests", 0)))
+          print("until=%s" % json.load(open("productions/ronaldo-60s/run.json"))["until"])
+          PY
+          cat "$GITHUB_OUTPUT"
+
+  # 2. Narration - only when uncached sentences remain. Waits for the director's approval (environment), holds the key.
+  narration:
+    needs: plan
+    if: needs.plan.outputs.gemini_requests != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: gemini-free-tier
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/nfp-voice
+          key: lifemotion-voice-${{ hashFiles('productions/ronaldo-60s/project.json', 'productions/ronaldo-60s/voices.cast.json') }}
+          restore-keys: lifemotion-voice-
+      - name: Narration with Gemini free-tier TTS (max 10 requests, 25 s apart, stops on the first 429)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_FREE_TIER_CONFIRMED: "YES"
+        run: python3 -B nfp/orchestrator/cli.py run --project "$PROJECT" --until audio --allow-network
+      - name: Keep the produced sentences (also after a 429, so a later run continues)
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.cache/nfp-voice
+          key: lifemotion-voice-${{ hashFiles('productions/ronaldo-60s/project.json', 'productions/ronaldo-60s/voices.cast.json') }}-${{ github.run_id }}
+      - name: Narration sample for the director
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: narration-sample
+          path: build/film/ronaldo-60s/c1/voice/**/*.wav
+          retention-days: 3
+          if-no-files-found: warn
+
+  # 3. Production - no secret, no network for the engines (cost guard on). Timing only, or the full film.
+  render:
+    needs: [plan, narration]
+    if: always() && needs.plan.result == 'success' && (needs.narration.result == 'success' || needs.narration.result == 'skipped')
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/nfp-voice
+          key: lifemotion-voice-${{ hashFiles('productions/ronaldo-60s/project.json', 'productions/ronaldo-60s/voices.cast.json') }}
+          restore-keys: lifemotion-voice-
+      - uses: actions/cache@v4
+        with:
+          path: |
+            assets
+            ~/.cache/huggingface/hub
+          key: nfp-free-assets-v1
+      - name: Free tools (pinned versions from nfp/setup)
+        run: |
+          python3 -m pip install -r nfp/setup/requirements.txt
+          npm install --no-save playwright@1.49.1
+          npx playwright install --with-deps chromium
+          npx --yes hyperframes@"$HF_VERSION" --version
+      - name: Free assets (fonts, GSAP, Piper voices, Whisper model)
+        run: |
+          python3 -B nfp/setup/fetch_assets.py --check || python3 -B nfp/setup/fetch_assets.py
+          python3 -B nfp/setup/fetch_assets.py --check
+      - name: Narration timing (cached audio only - no key in this job, cost guard on)
+        run: python3 -B nfp/orchestrator/cli.py run --project "$PROJECT" --until align
+      - name: Place every Timeline clip on the real word timing (NFP timeline resolve)
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          sys.path[:0] = ["nfp/film/engine", "scripts"]
+          import compose
+          P = "productions/ronaldo-60s"
+          proj = json.load(open(f"{P}/project.json", encoding="utf-8"))
+          timing = json.load(open("build/film/ronaldo-60s/c1/timing.json", encoding="utf-8"))
+          target = float(proj["meta"]["target_duration"])
+          json.dump(compose.words_data(proj, timing, target), open("build/words.pre.json", "w"), indent=1)
+          PY
+          python3 -B nfp/timeline/cli.py resolve "$PROJECT/timeline.json" --words build/words.pre.json --out build/timeline.resolved.json
+          cp build/timeline.resolved.json "$PROJECT/timeline.json"
+          python3 -B nfp/timeline/cli.py check "$PROJECT/timeline.json" --assets "$PROJECT/assets.json" --words build/words.pre.json
+      - name: Produce the film with the NFP Orchestrator (cost guard on, no key in this job)
+        run: |
+          set +e
+          python3 -B nfp/orchestrator/cli.py run --project "$PROJECT" --until "${{ needs.plan.outputs.until }}"
+          code=$?
+          python3 -B nfp/orchestrator/cli.py report --project "$PROJECT" || true
+          exit $([ $code -eq 0 ] || [ $code -eq 4 ] && echo 0 || echo $code)
+      - name: Summary
+        if: always()
+        run: |
+          B=build/film/ronaldo-60s/c1
+          { echo "## LIFEMOTION render"; echo; [ -f $B/production_report.md ] && head -60 $B/production_report.md; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ronaldo-60s-output
+          path: |
+            build/film/ronaldo-60s/c1/story.mp4
+            build/film/ronaldo-60s/c1/story/story.srt
+            build/film/ronaldo-60s/c1/timing.json
+            build/film/ronaldo-60s/c1/words.json
+            build/film/ronaldo-60s/c1/production_report.md
+            build/film/ronaldo-60s/c1/production_report.json
+            build/film/ronaldo-60s/c1/orchestrator/logs/*.log
+          retention-days: 7
+          if-no-files-found: warn

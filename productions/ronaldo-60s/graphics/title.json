@@ -1,0 +1,21 @@
+{
+ "schema": "nfp.graphics/1",
+ "id": "title",
+ "mode": "final",
+ "lang": "en",
+ "kind": "title",
+ "content": {
+  "title": "What If You Were Born As Cristiano Ronaldo?",
+  "subtitle": "A LIFEMOTION story"
+ },
+ "animation": {
+  "in": {
+   "type": "wipe",
+   "frames": 12
+  },
+  "out": {
+   "type": "fade",
+   "frames": 10
+  }
+ }
+}

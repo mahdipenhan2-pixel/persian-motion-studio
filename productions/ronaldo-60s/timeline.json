@@ -1,0 +1,346 @@
+{
+ "schema": "nfp.timeline/1",
+ "fps": 30,
+ "duration": 2100,
+ "mode": "final",
+ "tracks": [
+  {
+   "id": "pictures",
+   "kind": "visual"
+  },
+  {
+   "id": "over",
+   "kind": "overlay"
+  },
+  {
+   "id": "music",
+   "kind": "audio"
+  }
+ ],
+ "clips": [
+  {
+   "id": "p1",
+   "track": "pictures",
+   "kind": "image",
+   "start": 0,
+   "end": 101,
+   "anchors": {
+    "start": 0,
+    "end": [
+     "s2",
+     0
+    ]
+   },
+   "asset": "night-stadium-pitch-level",
+   "camera": {
+    "preset": "zoom-in",
+    "amount": 0.08,
+    "focus": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "ease": "sine.inOut"
+   }
+  },
+  {
+   "id": "p2",
+   "track": "pictures",
+   "kind": "image",
+   "start": 101,
+   "end": 443,
+   "anchors": {
+    "start": [
+     "s2",
+     0
+    ],
+    "end": [
+     "s4",
+     0
+    ]
+   },
+   "asset": "stadium-tunnel",
+   "camera": {
+    "preset": "zoom-in",
+    "amount": 0.08,
+    "focus": {
+     "x": 0.5,
+     "y": 0.55
+    },
+    "ease": "sine.inOut"
+   }
+  },
+  {
+   "id": "p3",
+   "track": "pictures",
+   "kind": "image",
+   "start": 443,
+   "end": 734,
+   "anchors": {
+    "start": [
+     "s4",
+     0
+    ],
+    "end": [
+     "s5",
+     0
+    ]
+   },
+   "asset": "madeira-town-golden-hour",
+   "camera": {
+    "preset": "pan-right",
+    "amount": 0.08,
+    "focus": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "ease": "sine.inOut"
+   }
+  },
+  {
+   "id": "p4",
+   "track": "pictures",
+   "kind": "image",
+   "start": 734,
+   "end": 987,
+   "anchors": {
+    "start": [
+     "s5",
+     0
+    ],
+    "end": [
+     "s6",
+     0
+    ]
+   },
+   "asset": "madeira-cobblestone-street",
+   "camera": {
+    "preset": "zoom-in",
+    "amount": 0.08,
+    "focus": {
+     "x": 0.45,
+     "y": 0.6
+    },
+    "ease": "sine.inOut"
+   }
+  },
+  {
+   "id": "p5",
+   "track": "pictures",
+   "kind": "image",
+   "start": 987,
+   "end": 1240,
+   "anchors": {
+    "start": [
+     "s6",
+     0
+    ],
+    "end": [
+     "s7",
+     0
+    ]
+   },
+   "asset": "academy-dorm-night",
+   "camera": {
+    "preset": "zoom-out",
+    "amount": 0.08,
+    "focus": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "ease": "sine.inOut"
+   }
+  },
+  {
+   "id": "p6",
+   "track": "pictures",
+   "kind": "image",
+   "start": 1240,
+   "end": 1417,
+   "anchors": {
+    "start": [
+     "s7",
+     0
+    ],
+    "end": [
+     "s8",
+     0
+    ]
+   },
+   "asset": "training-pitch-dusk",
+   "camera": {
+    "preset": "pan-left",
+    "amount": 0.08,
+    "focus": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "ease": "sine.inOut"
+   }
+  },
+  {
+   "id": "p7",
+   "track": "pictures",
+   "kind": "image",
+   "start": 1417,
+   "end": 1607,
+   "anchors": {
+    "start": [
+     "s8",
+     0
+    ],
+    "end": [
+     "s9",
+     0
+    ]
+   },
+   "asset": "night-stadium-pitch-level",
+   "camera": {
+    "preset": "pan-right",
+    "amount": 0.08,
+    "focus": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "ease": "sine.inOut"
+   }
+  },
+  {
+   "id": "p8",
+   "track": "pictures",
+   "kind": "image",
+   "start": 1607,
+   "end": 1759,
+   "anchors": {
+    "start": [
+     "s9",
+     0
+    ],
+    "end": [
+     "s10",
+     0
+    ]
+   },
+   "asset": "stadium-tunnel",
+   "camera": {
+    "preset": "zoom-in",
+    "amount": 0.08,
+    "focus": {
+     "x": 0.5,
+     "y": 0.55
+    },
+    "ease": "sine.inOut"
+   }
+  },
+  {
+   "id": "p9",
+   "track": "pictures",
+   "kind": "image",
+   "start": 1759,
+   "end": 2100,
+   "anchors": {
+    "start": [
+     "s10",
+     0
+    ],
+    "end": "end"
+   },
+   "asset": "night-stadium-pitch-level",
+   "camera": {
+    "preset": "zoom-in",
+    "amount": 0.08,
+    "focus": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "ease": "sine.inOut"
+   }
+  },
+  {
+   "id": "g-title",
+   "track": "over",
+   "kind": "graphic",
+   "start": 316,
+   "end": 443,
+   "anchors": {
+    "start": [
+     "s3",
+     0
+    ],
+    "end": [
+     "s4",
+     0
+    ]
+   },
+   "ref": "graphics/title.json"
+  },
+  {
+   "id": "g-madeira",
+   "track": "over",
+   "kind": "graphic",
+   "start": 485,
+   "end": 679,
+   "anchors": {
+    "start": [
+     "s4",
+     0.15
+    ],
+    "end": [
+     "s4",
+     0.85
+    ]
+   },
+   "ref": "graphics/lt-madeira.json"
+  },
+  {
+   "id": "g-lisbon",
+   "track": "over",
+   "kind": "graphic",
+   "start": 1011,
+   "end": 1178,
+   "anchors": {
+    "start": [
+     "s6",
+     0.1
+    ],
+    "end": [
+     "s6",
+     0.8
+    ]
+   },
+   "ref": "graphics/lt-lisbon.json"
+  },
+  {
+   "id": "g-manchester",
+   "track": "over",
+   "kind": "graphic",
+   "start": 1435,
+   "end": 1567,
+   "anchors": {
+    "start": [
+     "s8",
+     0.1
+    ],
+    "end": [
+     "s8",
+     0.85
+    ]
+   },
+   "ref": "graphics/lt-manchester.json"
+  },
+  {
+   "id": "music",
+   "track": "music",
+   "kind": "audio",
+   "start": 0,
+   "end": 2100,
+   "anchors": {
+    "start": 0,
+    "end": "end"
+   },
+   "asset": "music-bed",
+   "gain_db": -22,
+   "fade_in": 60,
+   "fade_out": 90
+  }
+ ]
+}
