@@ -1,7 +1,7 @@
 {
  "schema": "nfp.timeline/1",
  "fps": 30,
- "duration": 2100,
+ "duration": 2640,
  "mode": "final",
  "tracks": [
   {
@@ -230,7 +230,7 @@
    "track": "music",
    "kind": "audio",
    "start": 0,
-   "end": 2100,
+   "end": 2640,
    "anchors": {
     "start": 0,
     "end": "end"

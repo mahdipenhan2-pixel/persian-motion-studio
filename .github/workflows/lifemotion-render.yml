@@ -135,8 +135,8 @@ jobs:
           npx --yes hyperframes@"$HF_VERSION" --version
       - name: Free assets (fonts, GSAP, Piper voices, Whisper model)
         run: |
-          python3 -B nfp/setup/fetch_assets.py --check || python3 -B nfp/setup/fetch_assets.py
-          python3 -B nfp/setup/fetch_assets.py --check
+          python3 -B nfp/setup/fetch_assets.py --only fonts,gsap,whisper --check || python3 -B nfp/setup/fetch_assets.py --only fonts,gsap,whisper
+          python3 -B nfp/setup/fetch_assets.py --only fonts,gsap,whisper --check
       - name: Narration timing (cached audio only - no key in this job, cost guard on)
         run: python3 -B nfp/orchestrator/cli.py run --project "$PROJECT" --until align
       - name: Place every Timeline clip on the real word timing (NFP timeline resolve)
