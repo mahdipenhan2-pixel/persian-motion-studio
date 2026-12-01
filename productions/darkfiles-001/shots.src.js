@@ -64,6 +64,52 @@ function bigCounter(S, name, value, x, y, t0, dur, label, color, fmt) { fmt = fm
   vals.forEach((_, i) => { const e = document.getElementById(`${name}-${i}`); S.D.tl.set(e, { visibility: "visible" }, t0 + dur * i / n);
     if (i < n) S.D.tl.set(e, { visibility: "hidden" }, t0 + dur * (i + 1) / n); }); }
 
+/* ---------- the criminal as a cutout puppet (his Flow parts sheet: head, torso, arms, legs) ----------
+   joints: neck, shoulders, elbows, hips, knees; every joint is a Director part (data-p) that turns around its pivot */
+const JT = {"thigh_l": {"t": 68.0, "lt": 79.5, "jx": -28.5, "jy": 204, "uy": -14, "ly": -12, "base": -7.95}, "thigh_r": {"t": 41.5, "lt": 42.5, "jx": 29.0, "jy": 204, "uy": -14, "ly": -12, "base": 8.09}, "uarm_l": {"t": 33.0, "lt": 34.0, "jx": 0.5, "jy": 130, "uy": -16, "ly": -14, "base": 0}, "uarm_r": {"t": 34.0, "lt": 39.0, "jx": 0.0, "jy": 130, "uy": -16, "ly": -14, "base": 0}};
+function rigSVG(N, x, y, s) { const im = (k, ix, iy) => { const c = CAST["rig_" + k]; return `<image href="${c.src}" x="${ix}" y="${iy}" width="${c.w}" height="${c.h}"/>`; };
+  const limb = (id, tx, ty, up, lo) => { const j = JT[up];
+    return `<g transform="translate(${tx} ${ty})"><g transform="rotate(${j.base})"><g data-p="${N}-${id}"><g transform="translate(${j.jx} ${j.jy})"><g transform="rotate(${-j.base})"><g data-p="${N}-${id}2">${im(lo, -j.lt, j.ly)}</g></g></g>${im(up, -j.t, j.uy)}</g></g></g>`; };
+  const hd = CAST.rig_head;
+  return `<g transform="translate(${x} ${y}) scale(${s})">${limb("legR", 66, 292, "thigh_l", "shin_l")}${limb("legL", 177, 292, "thigh_r", "shin_r")}
+    <g transform="translate(121 372)"><g data-p="${N}-body"><g transform="translate(-121 -372)">${im("torso", 0, 0)}</g></g></g>
+    ${limb("armR", 30, 88, "uarm_l", "farm_l")}${limb("armL", 214, 88, "uarm_r", "farm_r")}
+    <g transform="translate(121 40)"><g data-p="${N}-head">${im("head", -hd.w / 2, -hd.h + 18)}</g></g></g>`; }
+/* breathing for the whole shot */
+function rigBreath(S, N, t0, t1) { const e = S.q(N + "-body"); for (let t = t0; t < t1 - 1.6; t += 1.6) { S.D.key(e, "--sy", t, 1.012, 0.8, "sine.inOut"); S.D.key(e, "--sy", t + 0.8, 1, 0.8, "sine.inOut"); } }
+/* hands at work in front of the chest: shoulders forward, forearms bent, small repeated movements */
+function rigWork(S, N, t0, t1) { const q = (k) => S.q(N + "-" + k);
+  S.D.key(q("armR"), "--r", t0, 16, 0.7, "sine.inOut"); S.D.key(q("armL"), "--r", t0, -16, 0.7, "sine.inOut");
+  S.D.key(q("armR2"), "--r", t0, -100, 0.7, "sine.inOut"); S.D.key(q("armL2"), "--r", t0, 96, 0.7, "sine.inOut");
+  S.D.key(q("head"), "--r", t0, 6, 0.8, "sine.inOut"); let k = 0;
+  for (let t = t0 + 0.8; t < t1 - 0.6; t += 0.55, k++) { S.D.key(q("armR2"), "--r", t, k % 2 ? -100 : -86, 0.5, "sine.inOut"); S.D.key(q("armL2"), "--r", t + 0.05, k % 2 ? 96 : 110, 0.5, "sine.inOut"); }
+  for (let t = t0 + 1.6, d = 1; t < t1 - 1.4; t += 1.7, d = -d) S.D.key(q("head"), "--r", t, 6 + 4 * d, 1.2, "sine.inOut"); }
+
+/* ---------- shadow people: pure black puppets, round head, arms and legs (any number, fully coded) ---------- */
+const INK = "#000000", RIM = "#3b4656";
+function shadowSVG(N, x, y, s, dir) {
+  const seg = (id, l1, w1, l2, w2, foot) => `<g data-p="${N}-${id}"><rect x="${-w1 / 2}" y="${-w1 / 2}" width="${w1}" height="${l1 + w1 / 2}" rx="${w1 / 2}" fill="${INK}" stroke="${RIM}" stroke-width="2"/>
+      <g transform="translate(0 ${l1})"><g data-p="${N}-${id}2"><rect x="${-w2 / 2}" y="${-w2 / 2}" width="${w2}" height="${l2 + w2 / 2}" rx="${w2 / 2}" fill="${INK}" stroke="${RIM}" stroke-width="2"/>
+      ${foot ? `<ellipse cx="12" cy="${l2 + 4}" rx="22" ry="10" fill="${INK}" stroke="${RIM}" stroke-width="2"/>` : `<circle cx="0" cy="${l2 + 6}" r="${w2 * .62}" fill="${INK}" stroke="${RIM}" stroke-width="2"/>`}</g></g></g>`;
+  return `<g data-p="${N}"><g transform="translate(${x} ${y}) scale(${dir * s} ${s})"><g data-p="${N}-bob">
+    <g transform="translate(0 -150)">${seg("aB", 78, 24, 72, 20, 0)}</g>${seg("lB", 95, 30, 95, 26, 1)}
+    <rect x="-36" y="-170" width="72" height="175" rx="30" fill="${INK}" stroke="${RIM}" stroke-width="2.5"/><circle cx="6" cy="-212" r="38" fill="${INK}" stroke="${RIM}" stroke-width="2.5"/>
+    ${seg("lF", 95, 30, 95, 26, 1)}<g transform="translate(0 -150)">${seg("aF", 78, 24, 72, 20, 0)}</g></g></g></g>`; }
+/* walk dx screen px between t0 and t1, step by step (keys follow each other, never overlap) */
+function shadowWalk(S, N, t0, t1, dx, step) { step = step || 0.36; const q = (k) => S.q(N + "-" + k);
+  S.D.key(S.q(N), "--x", t0, dx, t1 - t0, "none"); let k = 0, t = t0;
+  for (; t < t1 - step * 0.5; t += step, k++) { const sw = k % 2 ? 1 : -1, d = Math.min(step, t1 - t);
+    S.D.key(q("lF"), "--r", t, 24 * sw, d, "sine.inOut"); S.D.key(q("lB"), "--r", t, -24 * sw, d, "sine.inOut");
+    S.D.key(q("lF2"), "--r", t, sw > 0 ? 0 : 30, d, "sine.inOut"); S.D.key(q("lB2"), "--r", t, sw > 0 ? 30 : 0, d, "sine.inOut");
+    S.D.key(q("aF"), "--r", t, -20 * sw, d, "sine.inOut"); S.D.key(q("aB"), "--r", t, 20 * sw, d, "sine.inOut");
+    if (k === 0) { S.D.key(q("aF2"), "--r", t, -22, d, "sine.inOut"); S.D.key(q("aB2"), "--r", t, -14, d, "sine.inOut"); }
+    S.D.key(q("bob"), "--y", t, k % 2 ? -5 : 0, d, "sine.inOut"); }
+  return t; }
+/* a shadow person stops and points (front arm forward) */
+function shadowPoint(S, N, t) { S.D.key(S.q(N + "-aF"), "--r", t, -95, 0.45, "power2.out"); S.D.key(S.q(N + "-aF2"), "--r", t, -6, 0.45, "power2.out"); }
+/* recoil: the body leans back and the arms come up (an explosion off screen) */
+function shadowRecoil(S, N, t) { S.D.key(S.q(N + "-bob"), "--r", t, -10, 0.2, "power3.out"); S.D.key(S.q(N + "-aF"), "--r", t + 0.02, -150, 0.25, "power3.out"); S.D.key(S.q(N + "-aF2"), "--r", t + 0.02, -60, 0.25, "power3.out"); }
+
 /* ---------- sets ---------- */
 const DESK = (lampX) => `${BG(PAL.ink)}${glow(lampX, 470, 760, 420, PAL.amber, .28)}${cone(lampX, 300, 900, 520, PAL.amber, .22)}
   <path d="M-200 760H2120V1300H-200Z" fill="#17110c"/><path d="M-200 760H2120" stroke="#3a2a1b" stroke-width="6"/>
@@ -95,8 +141,8 @@ function NEWSPAPER(x, y, w, h, head, rot) { let m = `<g transform="rotate(${rot 
   const cols = 4, cw = (w - 48 - (cols - 1) * 18) / cols;
   for (let c = 0; c < cols; c++) for (let i = 0; i < 26; i++) { const yy = y + h * .23 + i * (h * .028); if (yy > y + h - 30) break; m += `<rect x="${x + 24 + c * (cw + 18)}" y="${yy}" width="${cw - (i % 5 === 4 ? cw * .4 : 0)}" height="${h * .011}" fill="#3b3833" opacity=".7"/>`; }
   return m + "</g>"; }
-const PLANE = `<g><path d="M-420 0C-300 -30 200 -34 380 -14C420 -10 440 0 420 10C380 30 -300 30 -420 0Z" fill="#0b1018" stroke="#000" stroke-width="6"/>
-  <path d="M-40 0L-200 -170H-140L80 -6ZM-40 4L-200 170H-140L80 10Z" fill="#0b1018" stroke="#000" stroke-width="6"/><path d="M-380 -4L-450 -110H-400L-330 -10Z" fill="#0b1018" stroke="#000" stroke-width="6"/>
+const PLANE = `<g><path d="M-400 -6C-280 -28 200 -30 370 -12" stroke="#c9d3df" stroke-width="5" fill="none" opacity=".55"/><path d="M-420 0C-300 -30 200 -34 380 -14C420 -10 440 0 420 10C380 30 -300 30 -420 0Z" fill="#5a6472" stroke="#1a1f26" stroke-width="6"/>
+  <path d="M-40 0L-200 -170H-140L80 -6ZM-40 4L-200 170H-140L80 10Z" fill="#5a6472" stroke="#1a1f26" stroke-width="6"/><path d="M-380 -4L-450 -110H-400L-330 -10Z" fill="#5a6472" stroke="#1a1f26" stroke-width="6"/>
   ${[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => `<rect x="${-260 + i * 52}" y="-12" width="18" height="10" rx="3" fill="#f2b35a" opacity=".85"/>`).join("")}</g>`;
 function CLOUDS(y, c, n, seed) { let s = seed || 7; const r = () => ((s = (s * 9301 + 49297) % 233280) / 233280); let m = "";
   for (let i = 0; i < n; i++) m += `<ellipse cx="${r() * 2300 - 190}" cy="${y + r() * 120}" rx="${180 + r() * 260}" ry="${50 + r() * 50}" fill="${c}" opacity="${.5 + r() * .4}"/>`; return m; }
@@ -127,9 +173,9 @@ D.shot({ id: "intro", a: 0, b: ["s1", 0], bg: { layers: [{ depth: 0, svg: BG("#0
 /* 2. "...sending death through the mail." - a package under the lamp */
 D.shot({ id: "package", a: ["s1", 0], b: W("s2", 3), bg: { layers: [{ depth: 0.2, svg: DESK(1180) }] }, cam: { from: [0, 0, 0.02], to: [40, 30, 0.16] },
   build(S) {
-    S.layer(part("pkg", 980, 700, PACKAGE(980, 700, 1.25)), 0.6);
+    S.layer(part("pkg", 980, 600, PACKAGE(980, 600, 1.25)), 0.6);
     S.layer(`<g data-p="lamp">${glow(1180, 330, 240, 120, PAL.amber, .45)}</g>`, 0.3); flicker(S, "lamp", S.t0, S.t1, 3);
-    S.layer(part("yrs", 360, 200, text("1978 — 1995", 360, 215, 64, PAL.paper, { anchor: "middle", ls: 8, font: FONT })), 1);
+    S.layer(part("yrs", 360, 200, text("1978 — 1995", 360, 215, 64, PAL.paper, { anchor: "middle", ls: 8, font: FONT })), 0);
     popIn(S, "yrs", D.T("s1", 0.1));
     S.layer(vign(.9), 1);
   } });
@@ -138,7 +184,7 @@ D.shot({ id: "package", a: ["s1", 0], b: W("s2", 3), bg: { layers: [{ depth: 0.2
 D.shot({ id: "wood", a: W("s2", 3), b: W("s2", 5), bg: { layers: [{ depth: 0, svg: BG("#1a120b") }] }, cam: { from: [0, 0, 0.1], to: [-60, 0, 0.22] },
   build(S) { let g = ""; for (let i = 0; i < 40; i++) g += `<path d="M-200 ${i * 34}C400 ${i * 34 + 30} 900 ${i * 34 - 26} 2200 ${i * 34 + 12}" stroke="${i % 3 ? "#3d2a18" : "#5b3f22"}" stroke-width="${6 + (i % 4) * 3}" fill="none"/>`;
     S.layer(g + `<ellipse cx="1240" cy="520" rx="90" ry="50" fill="none" stroke="#2a1b0e" stroke-width="10"/>` + glow(700, 420, 700, 380, PAL.amber, .22), 0.5);
-    S.layer(text("HAND-CARVED", 960, 150, 52, PAL.paper, { ls: 22, op: .9 }), 1); S.layer(vign(.95), 1); } });
+    S.layer(text("HAND-CARVED", 960, 150, 52, PAL.paper, { ls: 22, op: .9 }), 0); S.layer(vign(.95), 1); } });
 
 /* 4. careful handwriting */
 D.shot({ id: "label", a: W("s2", 5), b: W("s2", 7), bg: { layers: [{ depth: 0, svg: BG("#7a5634") }] }, cam: { from: [-30, 0, 0.06], to: [30, 0, 0.14] },
@@ -149,7 +195,7 @@ D.shot({ id: "label", a: W("s2", 5), b: W("s2", 7), bg: { layers: [{ depth: 0, s
 
 /* 5. "...and inside each one, a bomb." */
 D.shot({ id: "bomb", a: W("s2", 7), b: ["s3", 0], bg: { layers: [{ depth: 0, svg: BG("#030304") }] }, cam: { from: [0, 0, 0.05], to: [0, 0, 0.3] },
-  build(S) { S.layer(part("pk2", 960, 600, PACKAGE(960, 600, 1.4, PAL.red)), 0.7);
+  build(S) { S.layer(part("pk2", 960, 540, PACKAGE(960, 520, 1.4, PAL.red)), 0.7);
     S.layer(`<g data-p="redwash" style="opacity:0">${rect(-300, -300, 2520, 1680, PAL.red)}</g>`, 0);
     const tb = D.W("s2", 12); flash(S, tb, "#fff", 0.5); S.D.key(S.q("redwash"), "opacity", tb, 0.28, 0.05, "none"); S.D.key(S.q("redwash"), "opacity", tb + 0.1, 0.12, 0.6, "power2.out");
     S.layer(vign(.95), 1); } });
@@ -158,8 +204,8 @@ D.shot({ id: "bomb", a: W("s2", 7), b: ["s3", 0], bg: { layers: [{ depth: 0, svg
 D.shot({ id: "board", a: ["s3", 0], b: ["s4", 0], bg: { layers: [{ depth: 0.25, svg: BOARD() }] }, cam: { from: [0, 0, 0.0], to: [0, -10, 0.2] },
   build(S) { S.layer(`<g data-p="str">${STRINGS}</g>`, 0.25); S.D.key(S.q("str"), "opacity", S.t0, 0, 0); S.D.key(S.q("str"), "opacity", S.t0 + 0.4, 1, 1.2, "power1.out");
     S.layer(part("hood", 960, 470, `<rect x="820" y="300" width="280" height="340" fill="#d6ccb6" stroke="#000" stroke-width="6"/>${HOODED(960, 470, .78)}${text("?", 960, 640, 60, PAL.red, { w: 800 })}`), 0.25);
-    S.layer(part("fbi", 960, 70, text("FEDERAL BUREAU OF INVESTIGATION", 960, 80, 34, PAL.cold, { ls: 10, w: 700 })), 0.5);
-    S.layer(part("una", 960, 930, `<rect x="420" y="860" width="1080" height="120" fill="#050608" opacity=".86"/>${text("THE UNABOMBER", 960, 945, 92, "#f2ece0", { ls: 18, w: 800 })}`), 1);
+    S.layer(part("fbi", 960, 70, text("FEDERAL BUREAU OF INVESTIGATION", 960, 80, 34, PAL.cold, { ls: 10, w: 700 })), 0);
+    S.layer(part("una", 960, 540, `<rect x="420" y="480" width="1080" height="120" fill="#050608" opacity=".9"/>${text("THE UNABOMBER", 960, 565, 92, "#f2ece0", { ls: 18, w: 800 })}`), 0);
     const tn = D.W("s3", 13); popIn(S, "una", tn, 1.4); flash(S, tn, "#fff", 0.25);
     S.layer(vign(.9), 1); } });
 
@@ -189,16 +235,17 @@ D.shot({ id: "cabin", a: W("s5", 7), b: ["s6", 0], cam: { from: [0, 0, 0.08], to
       S.layer(part("nl" + i, 320, y, text(t, 120, y, 50, PAL.paper, { anchor: "start", ls: 10 })), 1); popIn(S, "nl" + i, D.W("s5", w), 1.25); });
     S.layer(vign(.9), 1); } });
 
-/* 10. inside: a former mathematics professor works by lamplight */
-D.shot({ id: "inside", a: ["s6", 0], b: ["s7", 0], cam: { from: [0, 0, 0.04], to: [-70, 0, 0.18] },
+/* 10. inside: a former mathematics professor works by lamplight - the cutout puppet at his workbench */
+D.shot({ id: "inside", a: ["s6", 0], b: ["s7", 0], cam: { from: [0, 0, 0.04], to: [-50, -20, 0.2] },
   bg: { layers: [{ depth: 0.15, svg: `${BG("#0b0806")}${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => `<path d="M-200 ${80 + i * 100}H2120" stroke="#1a120c" stroke-width="40"/>`).join("")}${glow(760, 520, 760, 520, PAL.amber, .34)}` }] },
-  build(S) { S.layer(`<defs>${tint("tA", 1.2, .86, .62, .78)}</defs>`, 0);
-    S.layer(part("crim", 1180, 1000, img("crim_side", 1180, 1100, 860, { filter: "tA", flip: true })), 0.55);
-    S.layer(`<path d="M-200 820H2120V1300H-200Z" fill="#140d08"/><path d="M-200 820H2120" stroke="#4a3220" stroke-width="8"/>`, 0.6);
-    S.layer(`<g transform="translate(700 700)"><path d="M-70 0H70L40 -60H-40Z" fill="#20262e" stroke="#000" stroke-width="5"/><path d="M0 -60V-200" stroke="#14181d" stroke-width="14"/></g>
-      ${[0, 1, 2, 3].map((i) => `<rect x="${380 + i * 60}" y="${760 - i * 6}" width="44" height="60" fill="#5a4630" stroke="#000" stroke-width="4"/>`).join("")}`, 0.6);
-    S.layer(`<g data-p="lmp">${glow(700, 640, 360, 220, PAL.amber, .55)}</g>`, 0.6); flicker(S, "lmp", S.t0, S.t1, 8);
-    S.layer(part("prof", 560, 150, text("FORMER MATH PROFESSOR", 560, 165, 44, PAL.paper, { ls: 8 })), 1); popIn(S, "prof", D.W("s6", 2));
+  build(S) { S.layer(rigSVG("cr", 800, 232, 1.2), 0.55); rigBreath(S, "cr", S.t0, S.t1); rigWork(S, "cr", S.t0 + 0.3, S.t1);
+    S.layer(`<path d="M-200 610H2120V1300H-200Z" fill="#140d08"/><path d="M-200 610H2120" stroke="#4a3220" stroke-width="8"/>
+      <g transform="translate(946 572)"><rect x="-70" y="-10" width="140" height="50" fill="#6f4e2c" stroke="#000" stroke-width="5"/><path d="M-70 -10L-50 -30H90L70 -10Z" fill="#8a6237" stroke="#000" stroke-width="5"/></g>
+      <path d="M850 610C890 585 910 630 940 602S1000 585 1030 610" stroke="#b33" stroke-width="4" fill="none"/><path d="M870 610c20-14 40 6 60-8" stroke="#3a6ea8" stroke-width="4" fill="none"/>
+      ${[0, 1, 2, 3].map((i) => `<rect x="${330 + i * 60}" y="${580 - i * 6}" width="44" height="60" fill="#5a4630" stroke="#000" stroke-width="4"/>`).join("")}
+      <g transform="translate(640 580)"><path d="M-70 0H70L40 -60H-40Z" fill="#20262e" stroke="#000" stroke-width="5"/><path d="M0 -60V-200" stroke="#14181d" stroke-width="14"/></g>`, 0.6);
+    S.layer(`<g data-p="lmp">${glow(640, 530, 360, 220, PAL.amber, .55)}</g>`, 0.6); flicker(S, "lmp", S.t0, S.t1, 8);
+    S.layer(part("prof", 420, 150, text("FORMER MATH PROFESSOR", 420, 165, 40, PAL.paper, { ls: 8 })), 0); popIn(S, "prof", D.W("s6", 2));
     S.layer(vign(.92), 1); } });
 
 /* 11. "He carves his own parts" - the face in shadow */
@@ -220,31 +267,42 @@ D.shot({ id: "clues", a: W("s7", 9), b: ["s8", 0], bg: { layers: [{ depth: 0.2, 
   build(S) { const arrows = [[300, 300, 20], [640, 520, -30], [1000, 330, 160], [1320, 640, 200], [1600, 380, -150]];
     arrows.forEach(([x, y, r], i) => { S.layer(part("ar" + i, x, y, `<g transform="rotate(${r} ${x} ${y})"><path d="M${x - 120} ${y}H${x + 80}" stroke="${PAL.red}" stroke-width="16"/><path d="M${x + 60} ${y - 40}L${x + 130} ${y}L${x + 60} ${y + 40}Z" fill="${PAL.red}"/></g>`), 0.5);
       popIn(S, "ar" + i, D.W("s7", 11) + i * 0.32, 1.6); });
-    S.layer(part("fc", 960, 150, text("FALSE CLUES", 960, 175, 76, "#1b1b1b", { ls: 20 })), 1); popIn(S, "fc", D.W("s7", 12));
+    S.layer(part("fc", 960, 150, text("FALSE CLUES", 960, 175, 76, "#1b1b1b", { ls: 20 })), 0); popIn(S, "fc", D.W("s7", 12));
     S.layer(vign(.7), 1); } });
 
-/* 14. THEM: 1978, the first bomb - the detective's office */
-D.shot({ id: "office78", a: ["s8", 0], b: ["s9", 0], cam: { from: [0, 0, 0.03], to: [50, 0, 0.14] },
+/* 14a. 1978: a university near Chicago - students walk, the first bomb goes off */
+D.shot({ id: "campus", a: ["s8", 0], b: W("s8", 7), cam: { from: [0, 0, 0.02], to: [30, 0, 0.1] },
+  bg: { layers: [{ depth: 0.05, svg: `${BG("#0b1018")}` }, { depth: 0.25, svg: `<path d="M220 700V330L560 210L900 330V700Z" fill="#141c26" stroke="#000" stroke-width="8"/>${[0, 1, 2, 3].map((i) => `<rect x="${290 + i * 150}" y="400" width="80" height="110" fill="${i === 2 ? "#e0a24a" : "#0b1018"}" opacity=".9"/>`).join("")}
+      <path d="M1100 700V380H1720V700Z" fill="#121a24" stroke="#000" stroke-width="8"/>${[0, 1, 2, 3, 4, 5].map((i) => `<rect x="${1140 + i * 95}" y="440" width="50" height="80" fill="#0b1018"/>`).join("")}` },
+                     { depth: 0.5, svg: `${rect(-300, 700, 2520, 500, "#0d1118")}<path d="M-300 760H2220" stroke="#1d2530" stroke-width="6"/>` }] },
+  build(S) { S.layer(shadowSVG("st1", 200, 830, 1.0, 1) + shadowSVG("st2", 60, 845, 0.94, 1) + shadowSVG("st3", 1760, 840, 0.96, -1), 0.7);
+    const tb = D.W("s8", 4); shadowWalk(S, "st1", S.t0, tb, 520); shadowWalk(S, "st2", S.t0, tb, 520, 0.4); shadowWalk(S, "st3", S.t0, tb, -520, 0.38);
+    flash(S, tb, "#fff", 0.6); S.layer(`<g data-p="smk" style="opacity:0">${glow(1400, 420, 420, 260, "#a8b2c0", .55)}${glow(1300, 360, 300, 200, "#7b8594", .5)}</g>`, 0.3);
+    S.D.key(S.q("smk"), "opacity", tb, 1, 0.6, "power2.out"); ["st1", "st2", "st3"].forEach((n) => shadowRecoil(S, n, tb + 0.05));
+    S.layer(vign(.9), 1); } });
+
+/* 14b. THEM: the detective's office */
+D.shot({ id: "office78", a: W("s8", 7), b: ["s9", 0], cam: { from: [0, 0, 0.03], to: [50, 0, 0.14] },
   bg: { layers: [{ depth: 0.1, svg: `${BG("#070b11")}<rect x="1180" y="120" width="560" height="520" fill="#24405f"/>${[...Array(12)].map((_, i) => `<rect x="1180" y="${130 + i * 42}" width="560" height="18" fill="#0b121c"/>`).join("")}` },
                      { depth: 0.2, svg: `<g opacity=".55">${rain(60, 21, .5)}</g>` }, { depth: 0.35, svg: DESK(640).replace(BG(PAL.ink), "") }] },
   build(S) { S.layer(`<defs>${tint("tC", .8, .9, 1.1, .9)}</defs>`, 0);
     S.layer(part("det", 1000, 1000, img("det_pockets", 1000, 1120, 900, { filter: "tC" })), 0.6); drift(S, "det", S.t0, S.t1, -20, 0, 1.03);
-    S.layer(`${NEWSPAPER(330, 700, 420, 260, "BOMB AT UNIVERSITY", -6)}`, 0.7);
-    flash(S, D.W("s8", 4), "#fff", 0.4); S.layer(vign(.9), 1); } });
+    S.layer(`${NEWSPAPER(330, 540, 420, 260, "BOMB AT UNIVERSITY", -6)}`, 0.7);
+    S.layer(vign(.9), 1); } });
 
 /* 15. 1979: a bomb in the cargo hold of a passenger jet */
 D.shot({ id: "jet", a: ["s9", 0], b: ["s10", 0], cam: { from: [0, 0, 0.02], to: [0, 0, 0.1] },
   bg: { layers: [{ depth: 0.05, svg: `${BG("#060b14")}${MOON(300, 200)}` }, { depth: 0.3, svg: CLOUDS(720, "#15202f", 14, 3) }, { depth: 0.9, svg: CLOUDS(900, "#1d2a3c", 12, 8) }] },
   build(S) { S.layer(part("plane", 960, 470, `<g transform="translate(960 470)">${PLANE}</g>`), 0.6); drift(S, "plane", S.t0, S.t1, 260, -40);
-    S.layer(part("smoke", 1000, 520, `${glow(1000, 520, 140, 60, "#6b7686", .7)}${glow(880, 540, 200, 80, "#4a5463", .6)}${glow(720, 560, 260, 100, "#3a4250", .5)}`), 0.6);
+    S.layer(part("smoke", 1000, 520, `${glow(1000, 520, 190, 90, "#9aa4b2", .8)}${glow(860, 545, 260, 110, "#7d8796", .7)}${glow(680, 570, 330, 140, "#5d6674", .6)}`), 0.6);
     const ts = D.W("s9", 4); const sm = S.q("smoke"); sm.style.opacity = "0"; S.D.key(sm, "opacity", ts, 0, 0); S.D.key(sm, "opacity", ts, 1, 1.2, "power1.out"); drift(S, "smoke", ts, S.t1, 200, -30, 1.3);
     S.layer(vign(.9), 1); } });
 
 /* 16. Universities. Airlines. -> UNABOM */
-D.shot({ id: "unabom", a: ["s10", 0], b: ["s11", 0], bg: { layers: [{ depth: 0.1, svg: `${BG("#0a0d12")}<rect x="260" y="140" width="1400" height="800" fill="#c9a86a" stroke="#000" stroke-width="10"/><rect x="260" y="100" width="420" height="70" fill="#c9a86a" stroke="#000" stroke-width="10"/>` }] }, cam: { from: [0, 0, 0.02], to: [0, 0, 0.12] },
-  build(S) { S.layer(part("u1", 960, 380, `${text("UN", 700, 420, 150, PAL.red, { w: 800 })}${text("IVERSITY", 1090, 420, 110, "#2a2016", { w: 800, ls: 6 })}`), 0.4); popIn(S, "u1", D.W("s10", 0));
-    S.layer(part("u2", 960, 580, `${text("A", 700, 620, 150, PAL.red, { w: 800 })}${text("IRLINE", 1050, 620, 110, "#2a2016", { w: 800, ls: 6 })}`), 0.4); popIn(S, "u2", D.W("s10", 1));
-    S.layer(part("u3", 960, 780, `${text("BOM", 760, 820, 150, PAL.red, { w: 800 })}${text("BER", 1140, 820, 110, "#2a2016", { w: 800, ls: 6 })}`), 0.4); popIn(S, "u3", D.W("s10", 3));
+D.shot({ id: "unabom", a: ["s10", 0], b: ["s11", 0], bg: { layers: [{ depth: 0.1, svg: `${BG("#0a0d12")}<rect x="260" y="120" width="1400" height="700" fill="#c9a86a" stroke="#000" stroke-width="10"/><rect x="260" y="80" width="420" height="70" fill="#c9a86a" stroke="#000" stroke-width="10"/>` }] }, cam: { from: [0, 0, 0.02], to: [0, 0, 0.12] },
+  build(S) { S.layer(part("u1", 960, 340, `${text("UN", 700, 380, 150, PAL.red, { w: 800 })}${text("IVERSITY", 1090, 380, 110, "#2a2016", { w: 800, ls: 6 })}`), 0.4); popIn(S, "u1", D.W("s10", 0));
+    S.layer(part("u2", 960, 520, `${text("A", 700, 560, 150, PAL.red, { w: 800 })}${text("IRLINE", 1050, 560, 110, "#2a2016", { w: 800, ls: 6 })}`), 0.4); popIn(S, "u2", D.W("s10", 1));
+    S.layer(part("u3", 960, 700, `${text("BOM", 760, 740, 150, PAL.red, { w: 800 })}${text("BER", 1140, 740, 110, "#2a2016", { w: 800, ls: 6 })}`), 0.4); popIn(S, "u3", D.W("s10", 3));
     stamp(S, "st-un", "UNABOM", 1340, 230, D.W("s10", 9), 8, 90); S.layer(vign(.85), 1); } });
 
 /* 17. (the map is a Timeline clip - Map Motion - over s11) then: three killed, twenty-three wounded */
@@ -262,7 +320,7 @@ D.shot({ id: "noface", a: W("s12", 5), b: ["s13", 0], bg: { layers: [{ depth: 0,
 /* 19. the manhunt: strings, papers, the detective walks the board */
 D.shot({ id: "hunt", a: ["s13", 0], b: ["s14", 0], bg: { layers: [{ depth: 0.25, svg: BOARD() }] }, cam: { from: [-60, 0, 0.1], to: [60, -10, 0.2] },
   build(S) { S.layer(`<g data-p="st2">${STRINGS}</g>`, 0.25); S.D.key(S.q("st2"), "opacity", S.t0, 0.2, 0); S.D.key(S.q("st2"), "opacity", S.t0, 1, 2, "power1.out");
-    S.layer(`<defs>${silh("sil")}</defs>`, 0); S.layer(part("walker", 300, 1080, img("det_walk", 300, 1180, 1000, { filter: "sil" })), 1.0); drift(S, "walker", S.t0, S.t1, 1300, 0);
+    S.layer(shadowSVG("ag1", -120, 900, 1.15, 1) + shadowSVG("ag2", 2040, 910, 1.08, -1) + shadowSVG("ag3", -380, 920, 1.0, 1), 1.0); shadowWalk(S, "ag1", S.t0, S.t1, 1500, 0.38); shadowWalk(S, "ag2", S.t0 + 0.4, S.t1, -1400, 0.4); shadowWalk(S, "ag3", S.t0 + 1.2, S.t1, 1100, 0.36);
     S.layer(`<g transform="translate(960 0)"><g data-p="bar"><g transform="translate(-960 0)"><rect x="360" y="96" width="1200" height="6" fill="${PAL.red}"/></g></g></g>${text("1978", 330, 110, 34, PAL.paper, { anchor: "end" })}${text("1995", 1590, 110, 34, PAL.paper, { anchor: "start" })}`, 0);
     S.D.key(S.q("bar"), "--sx", S.t0, 0, 0); S.D.key(S.q("bar"), "--sx", S.t0 + 0.3, 1, S.dur - 0.6, "none");
     S.layer(part("yr17", 960, 205, `<rect x="560" y="150" width="800" height="110" fill="#050608" opacity=".88"/>${text("17 YEARS", 960, 230, 70, "#f2ece0", { ls: 18 })}`), 0); popIn(S, "yr17", D.W("s13", 8));
@@ -307,9 +365,9 @@ D.shot({ id: "house", a: ["s17", 0], b: W("s17", 8), cam: { from: [0, 0, 0.02], 
 D.shot({ id: "reader", a: W("s17", 8), b: ["s18", 0], bg: { layers: [{ depth: 0.1, svg: `${BG("#120c08")}${glow(760, 460, 700, 520, PAL.amber, .35)}` }] }, cam: { from: [0, 0, 0.04], to: [0, -20, 0.22] },
   build(S) { S.layer(`<defs>${tint("tW", 1.1, .92, .75, .9)}</defs>`, 0);
     S.layer(part("bro", 960, 1080, img("bro_front", 960, 1240, 1050, { filter: "tW" })), 0.55);
-    S.layer(NEWSPAPER(720, 600, 480, 330, "THE MANIFESTO", -4), 0.7);
+    S.layer(NEWSPAPER(730, 470, 460, 280, "THE MANIFESTO", -4), 0.7);
     S.layer(`<g data-p="cold" style="opacity:0">${rect(-300, -300, 2520, 1680, "#2c5a8f")}</g>`, 0.0);
-    const tc = D.W("s17", 15); S.D.key(S.q("cold"), "opacity", tc, 0.42, 1.0, "power2.inOut"); flash(S, tc, "#cfe0ff", 0.6);
+    const tc = D.W("s17", 15); S.D.key(S.q("cold"), "opacity", tc, 0.32, 1.2, "power2.inOut");
     S.layer(vign(.92), 1); } });
 
 /* 26. he knows these words - letters from his own brother */
@@ -319,7 +377,7 @@ D.shot({ id: "letters", a: ["s18", 0], b: ["s19", 0], bg: { layers: [{ depth: 0.
     S.layer(part("bro2", 1460, 1080, img("bro_34", 1460, 1160, 900, { filter: "tC" })), 0.75);
     S.layer(part("crim2", 470, 1080, img("crim_34", 470, 1160, 820, { filter: "tR2" })), 0.75); S.q("crim2").style.opacity = "0";
     const tb = D.W("s18", 15); S.D.key(S.q("crim2"), "opacity", tb, 0, 0); S.D.key(S.q("crim2"), "opacity", tb, 1, 0.6, "power2.out");
-    S.layer(part("bro-l", 470, 120, text("HIS BROTHER", 470, 140, 54, PAL.red, { ls: 14 })), 1); popIn(S, "bro-l", tb);
+    S.layer(part("bro-l", 470, 150, text("HIS BROTHER", 470, 170, 54, PAL.red, { ls: 14 })), 0); popIn(S, "bro-l", tb);
     S.layer(`<defs>${tint("tC", .8, .9, 1.1, .9)}</defs>`, 0); S.layer(vign(.9), 1); } });
 
 /* 27. outro: to be continued */
@@ -327,4 +385,4 @@ D.shot({ id: "outro", a: ["s19", 0], b: "end", bg: { layers: [{ depth: 0, svg: B
   build(S) { S.layer(glow(960, 470, 900, 360, "#2a3446", .3), 0);
     const t1 = typed(S, "o1", "CASE FILE 00_1", 960, 470, 70, PAL.paper, S.t0 + 0.2, 14, { ls: 16 });
     typed(S, "o2", "TO BE CONTINUED...", 960, 590, 50, "#f2ece0", t1 + 0.4, 14, { ls: 12, w: 600 });
-    stamp(S, "st-open", "CASE OPEN", 1380, 760, S.t1 - 1.2, -8, 54); S.layer(vign(.9), 1); } });
+    stamp(S, "st-open", "CASE OPEN", 960, 760, S.t0 + 2.6, -6, 84); S.layer(vign(.9), 1); } });
