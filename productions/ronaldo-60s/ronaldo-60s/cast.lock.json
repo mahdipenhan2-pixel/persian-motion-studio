@@ -1,0 +1,13 @@
+{
+  "schema": "nfp.cast.lock/1",
+  "project": "ronaldo-60s",
+  "characters": {
+    "boy-a": "64b3047f0b53fcd5a9ad2b01c46b8b8d209708c38f67df52c529780695d6b5a1",
+    "boy-b": "9e2f218edbc25cf54a19d5feec5cc3f8c9050018c59f26ca317e3ad0722a340d",
+    "brother": "04f5139dc5a4794b7cab91b60d146cf7afa5f590c9a61646076192e7420746e8",
+    "cristiano": "8042fbac0b29b769be3885ef8a14f954dabe577fc8b44c17de323c4f92c114ef",
+    "dad": "2e7533da3f9cdcb749e18755127875a993a068af4a62a7f18cf7e3871269c49a",
+    "mum": "936462d01b911668be2a74923332878c1b2810883ad0b84b35d0d21f9c417cb4",
+    "sister": "20d87733be8edd57d4e83e363ae2111ac56bd57c7340a235dbbf30db4ddba3a9"
+  }
+}

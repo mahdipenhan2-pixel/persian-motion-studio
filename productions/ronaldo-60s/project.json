@@ -71,5 +71,455 @@
  "timeline": {
   "file": "timeline.json",
   "assets": "assets.json"
- }
+ },
+ "cast": {
+  "dir": "ronaldo-60s"
+ },
+ "characters": [
+  {
+   "shot": "stadium",
+   "actor": "you-stadium",
+   "character": "cristiano",
+   "from": [
+    "s1",
+    0.3
+   ],
+   "to": [
+    "s4",
+    0
+   ],
+   "x": 960,
+   "y": 1010,
+   "scale": 1.05,
+   "depth": 0.9,
+   "stage": "adult",
+   "wardrobe": "white-kit",
+   "expr": "determined",
+   "actions": [
+    {
+     "do": "look",
+     "at": [
+      "s2",
+      0.3
+     ],
+     "dir": "left"
+    },
+    {
+     "do": "look",
+     "at": [
+      "s2",
+      0.75
+     ],
+     "dir": "right"
+    },
+    {
+     "do": "expr",
+     "at": [
+      "s3",
+      0.2
+     ],
+     "name": "smirk"
+    }
+   ]
+  },
+  {
+   "shot": "home",
+   "actor": "sister-home",
+   "character": "sister",
+   "from": [
+    "s4",
+    0.02
+   ],
+   "to": [
+    "s5",
+    0
+   ],
+   "x": 520,
+   "y": 990,
+   "scale": 0.9,
+   "depth": 0.75,
+   "expr": "happy",
+   "actions": []
+  },
+  {
+   "shot": "home",
+   "actor": "brother-home",
+   "character": "brother",
+   "from": [
+    "s4",
+    0.02
+   ],
+   "to": [
+    "s5",
+    0
+   ],
+   "x": 700,
+   "y": 990,
+   "scale": 0.9,
+   "depth": 0.75,
+   "expr": "neutral",
+   "actions": [
+    {
+     "do": "look",
+     "at": [
+      "s4",
+      0.6
+     ],
+     "dir": "right"
+    }
+   ]
+  },
+  {
+   "shot": "home",
+   "actor": "mum-home",
+   "character": "mum",
+   "from": [
+    "s4",
+    0.02
+   ],
+   "to": [
+    "s5",
+    0
+   ],
+   "x": 960,
+   "y": 990,
+   "scale": 0.95,
+   "depth": 0.85,
+   "expr": "happy",
+   "actions": [
+    {
+     "do": "look",
+     "at": [
+      "s4",
+      0.5
+     ],
+     "dir": "right"
+    }
+   ]
+  },
+  {
+   "shot": "home",
+   "actor": "kid-home",
+   "character": "cristiano",
+   "from": [
+    "s4",
+    0.02
+   ],
+   "to": [
+    "s5",
+    0
+   ],
+   "x": 1280,
+   "y": 995,
+   "scale": 0.85,
+   "depth": 0.9,
+   "stage": "child",
+   "wardrobe": "island",
+   "expr": "happy",
+   "actions": [
+    {
+     "do": "wave",
+     "at": [
+      "s4",
+      0.62
+     ]
+    }
+   ]
+  },
+  {
+   "shot": "street",
+   "actor": "dad-street",
+   "character": "dad",
+   "from": [
+    "s5",
+    0.02
+   ],
+   "to": [
+    "s6",
+    0
+   ],
+   "x": 560,
+   "y": 1010,
+   "scale": 1.0,
+   "depth": 0.85,
+   "expr": "proud",
+   "actions": [
+    {
+     "do": "point",
+     "at": [
+      "s5",
+      0.4
+     ],
+     "side": "L"
+    }
+   ]
+  },
+  {
+   "shot": "street",
+   "actor": "kid-street",
+   "character": "cristiano",
+   "from": [
+    "s5",
+    0.02
+   ],
+   "to": [
+    "s6",
+    0
+   ],
+   "x": 1250,
+   "y": 1015,
+   "scale": 0.9,
+   "depth": 0.9,
+   "stage": "child",
+   "wardrobe": "island",
+   "expr": "happy",
+   "actions": [
+    {
+     "do": "hop",
+     "at": [
+      "s5",
+      0.3
+     ]
+    },
+    {
+     "do": "hop",
+     "at": [
+      "s5",
+      0.5
+     ]
+    },
+    {
+     "do": "hop",
+     "at": [
+      "s5",
+      0.7
+     ]
+    }
+   ]
+  },
+  {
+   "shot": "dorm",
+   "actor": "teen-dorm",
+   "character": "cristiano",
+   "from": [
+    "s6",
+    0.02
+   ],
+   "to": [
+    "s7",
+    0
+   ],
+   "x": 960,
+   "y": 1000,
+   "scale": 0.95,
+   "depth": 0.9,
+   "stage": "teen",
+   "wardrobe": "academy",
+   "expr": "sad",
+   "actions": [
+    {
+     "do": "sit",
+     "at": [
+      "s6",
+      0.1
+     ]
+    },
+    {
+     "do": "expr",
+     "at": [
+      "s6",
+      0.4
+     ],
+     "name": "cry"
+    }
+   ]
+  },
+  {
+   "shot": "dorm",
+   "actor": "boy-a-dorm",
+   "character": "boy-a",
+   "from": [
+    "s6",
+    0.55
+   ],
+   "to": [
+    "s7",
+    0
+   ],
+   "x": 1430,
+   "y": 1000,
+   "scale": 0.92,
+   "depth": 0.8,
+   "expr": "laugh",
+   "actions": [
+    {
+     "do": "point",
+     "at": [
+      "s6",
+      0.65
+     ],
+     "side": "R"
+    }
+   ]
+  },
+  {
+   "shot": "dorm",
+   "actor": "boy-b-dorm",
+   "character": "boy-b",
+   "from": [
+    "s6",
+    0.55
+   ],
+   "to": [
+    "s7",
+    0
+   ],
+   "x": 1620,
+   "y": 1000,
+   "scale": 0.92,
+   "depth": 0.75,
+   "expr": "laugh",
+   "actions": []
+  },
+  {
+   "shot": "training",
+   "actor": "teen-training",
+   "character": "cristiano",
+   "from": [
+    "s7",
+    0.02
+   ],
+   "to": [
+    "s8",
+    0
+   ],
+   "x": 420,
+   "y": 1010,
+   "scale": 0.95,
+   "depth": 0.9,
+   "stage": "teen",
+   "wardrobe": "academy",
+   "expr": "determined",
+   "actions": [
+    {
+     "do": "run",
+     "at": [
+      "s7",
+      0.15
+     ],
+     "dur": 2.2,
+     "dx": 900
+    }
+   ]
+  },
+  {
+   "shot": "united",
+   "actor": "pro-united",
+   "character": "cristiano",
+   "from": [
+    "s8",
+    0.02
+   ],
+   "to": [
+    "s9",
+    0
+   ],
+   "x": 960,
+   "y": 1010,
+   "scale": 1.0,
+   "depth": 0.9,
+   "stage": "adult",
+   "wardrobe": "red-kit",
+   "expr": "happy",
+   "actions": [
+    {
+     "do": "hop",
+     "at": [
+      "s8",
+      0.55
+     ]
+    },
+    {
+     "do": "wave",
+     "at": [
+      "s8",
+      0.7
+     ]
+    }
+   ]
+  },
+  {
+   "shot": "tunnel",
+   "actor": "you-tunnel",
+   "character": "cristiano",
+   "from": [
+    "s9",
+    0.02
+   ],
+   "to": [
+    "s10",
+    0
+   ],
+   "x": 700,
+   "y": 1010,
+   "scale": 1.0,
+   "depth": 0.9,
+   "stage": "adult",
+   "wardrobe": "white-kit",
+   "expr": "determined",
+   "actions": [
+    {
+     "do": "walk",
+     "at": [
+      "s9",
+      0.1
+     ],
+     "dur": 2.4,
+     "dx": 500
+    }
+   ]
+  },
+  {
+   "shot": "final",
+   "actor": "you-final",
+   "character": "cristiano",
+   "from": [
+    "s10",
+    0.02
+   ],
+   "to": "end",
+   "x": 960,
+   "y": 1010,
+   "scale": 1.05,
+   "depth": 0.9,
+   "stage": "adult",
+   "wardrobe": "white-kit",
+   "expr": "determined",
+   "actions": [
+    {
+     "do": "look",
+     "at": [
+      "s10",
+      0.3
+     ],
+     "dir": "up"
+    },
+    {
+     "do": "expr",
+     "at": [
+      "s10",
+      0.7
+     ],
+     "name": "shout"
+    },
+    {
+     "do": "hop",
+     "at": [
+      "s10",
+      0.72
+     ]
+    }
+   ]
+  }
+ ]
 }

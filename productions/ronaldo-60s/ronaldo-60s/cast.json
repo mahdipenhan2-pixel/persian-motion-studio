@@ -1,0 +1,299 @@
+{
+ "schema": "nfp.cast/1",
+ "project": "ronaldo-60s",
+ "characters": [
+  {
+   "id": "cristiano",
+   "display_name": "You",
+   "role": "lead",
+   "style": "flat_cartoon_v2",
+   "identity": {
+    "skin": "#c99a72",
+    "hair_color": "#17110d",
+    "eye_color": "#2b1a0c"
+   },
+   "stages": {
+    "child": {
+     "build": "child",
+     "hair": "short_man"
+    },
+    "teen": {
+     "build": "teen",
+     "hair": "short_man"
+    },
+    "adult": {
+     "build": "man",
+     "hair": "slick"
+    }
+   },
+   "wardrobe": {
+    "island": {
+     "outfit": "kidtee",
+     "top": "#c8102e",
+     "pants": "#3b4a6b",
+     "shoe": "#e9e4da",
+     "shoe_type": "sneaker",
+     "sleeve": "short"
+    },
+    "academy": {
+     "outfit": "track",
+     "top": "#0b7a3e",
+     "pants": "#1d2a22",
+     "shoe": "#f2f2f2",
+     "shoe_type": "sneaker",
+     "sleeve": "long"
+    },
+    "red-kit": {
+     "outfit": "tee2007",
+     "top": "#d4021d",
+     "pants": "#f4f4f4",
+     "shoe": "#1a1a1a",
+     "shoe_type": "sneaker",
+     "sleeve": "short"
+    },
+    "white-kit": {
+     "outfit": "tee2007",
+     "top": "#f5f5f5",
+     "pants": "#f5f5f5",
+     "shoe": "#1a1a1a",
+     "shoe_type": "sneaker",
+     "sleeve": "short"
+    }
+   },
+   "defaults": {
+    "stage": "adult",
+    "wardrobe": "white-kit",
+    "expr": "neutral"
+   },
+   "provenance": {
+    "real_person": true,
+    "depiction": "symbolic",
+    "sources": [
+     "Cristiano Ronaldo, Wikipedia (English): early life in Funchal, Madeira; Sporting CP youth system from age 12; joined Manchester United in 2003"
+    ]
+   }
+  },
+  {
+   "id": "mum",
+   "display_name": "Mum",
+   "role": "mother",
+   "style": "flat_cartoon_v2",
+   "identity": {
+    "skin": "#d1a07a",
+    "hair_color": "#5a3a22",
+    "eye_color": "#2b1a0c"
+   },
+   "stages": {
+    "adult": {
+     "build": "woman",
+     "hair": "bob"
+    }
+   },
+   "wardrobe": {
+    "home": {
+     "outfit": "dress",
+     "top": "#7a3b6e",
+     "pants": "#3b2b3b",
+     "shoe": "#2b2230",
+     "shoe_type": "flat",
+     "sleeve": "long"
+    }
+   },
+   "defaults": {
+    "stage": "adult",
+    "wardrobe": "home",
+    "expr": "happy"
+   },
+   "provenance": {
+    "real_person": true,
+    "depiction": "symbolic",
+    "sources": [
+     "Maria Dolores dos Santos Aveiro, mother of Cristiano Ronaldo (Wikipedia: Cristiano Ronaldo, Early life)"
+    ]
+   }
+  },
+  {
+   "id": "dad",
+   "display_name": "Dad",
+   "role": "father, club kit man",
+   "style": "flat_cartoon_v2",
+   "identity": {
+    "skin": "#c08a62",
+    "hair_color": "#1f1712",
+    "eye_color": "#2b1a0c"
+   },
+   "stages": {
+    "adult": {
+     "build": "man",
+     "hair": "short_man"
+    }
+   },
+   "wardrobe": {
+    "club": {
+     "outfit": "track",
+     "top": "#2f5a3a",
+     "pants": "#22262a",
+     "shoe": "#e9e4da",
+     "shoe_type": "sneaker",
+     "sleeve": "long"
+    }
+   },
+   "defaults": {
+    "stage": "adult",
+    "wardrobe": "club",
+    "expr": "proud"
+   },
+   "provenance": {
+    "real_person": true,
+    "depiction": "symbolic",
+    "sources": [
+     "Jose Dinis Aveiro, father of Cristiano Ronaldo, kit man at CF Andorinha (Wikipedia: Cristiano Ronaldo, Early life)"
+    ]
+   }
+  },
+  {
+   "id": "sister",
+   "display_name": "Sister",
+   "role": "older sibling",
+   "style": "flat_cartoon_v2",
+   "identity": {
+    "skin": "#d1a07a",
+    "hair_color": "#4a2e1c",
+    "eye_color": "#2b1a0c"
+   },
+   "stages": {
+    "teen": {
+     "build": "teen",
+     "hair": "bob"
+    }
+   },
+   "wardrobe": {
+    "home": {
+     "outfit": "sweat80s",
+     "top": "#e0b84a",
+     "pants": "#3b4a8c",
+     "shoe": "#f2f2f2",
+     "shoe_type": "sneaker",
+     "sleeve": "long"
+    }
+   },
+   "defaults": {
+    "stage": "teen",
+    "wardrobe": "home",
+    "expr": "happy"
+   },
+   "provenance": {
+    "real_person": false,
+    "depiction": "fictional"
+   }
+  },
+  {
+   "id": "brother",
+   "display_name": "Brother",
+   "role": "older sibling",
+   "style": "flat_cartoon_v2",
+   "identity": {
+    "skin": "#c99a72",
+    "hair_color": "#1a120c",
+    "eye_color": "#2b1a0c"
+   },
+   "stages": {
+    "teen": {
+     "build": "teen",
+     "hair": "short_man"
+    }
+   },
+   "wardrobe": {
+    "home": {
+     "outfit": "kidtee",
+     "top": "#2f6a9a",
+     "pants": "#2c2c34",
+     "shoe": "#f2f2f2",
+     "shoe_type": "sneaker",
+     "sleeve": "short"
+    }
+   },
+   "defaults": {
+    "stage": "teen",
+    "wardrobe": "home",
+    "expr": "neutral"
+   },
+   "provenance": {
+    "real_person": false,
+    "depiction": "fictional"
+   }
+  },
+  {
+   "id": "boy-a",
+   "display_name": "Academy boy",
+   "role": "teammate",
+   "style": "flat_cartoon_v2",
+   "identity": {
+    "skin": "#e2b48e",
+    "hair_color": "#6a4a2a",
+    "eye_color": "#2f4a3a"
+   },
+   "stages": {
+    "teen": {
+     "build": "teen",
+     "hair": "short_man"
+    }
+   },
+   "wardrobe": {
+    "academy": {
+     "outfit": "track",
+     "top": "#0b7a3e",
+     "pants": "#1d2a22",
+     "shoe": "#f2f2f2",
+     "shoe_type": "sneaker",
+     "sleeve": "long"
+    }
+   },
+   "defaults": {
+    "stage": "teen",
+    "wardrobe": "academy",
+    "expr": "laugh"
+   },
+   "provenance": {
+    "real_person": false,
+    "depiction": "fictional"
+   }
+  },
+  {
+   "id": "boy-b",
+   "display_name": "Academy boy",
+   "role": "teammate",
+   "style": "flat_cartoon_v2",
+   "identity": {
+    "skin": "#a87452",
+    "hair_color": "#120d0a",
+    "eye_color": "#2a1a10"
+   },
+   "stages": {
+    "teen": {
+     "build": "teen",
+     "hair": "short_man"
+    }
+   },
+   "wardrobe": {
+    "academy": {
+     "outfit": "track",
+     "top": "#0b7a3e",
+     "pants": "#1d2a22",
+     "shoe": "#f2f2f2",
+     "shoe_type": "sneaker",
+     "sleeve": "long"
+    }
+   },
+   "defaults": {
+    "stage": "teen",
+    "wardrobe": "academy",
+    "expr": "laugh"
+   },
+   "provenance": {
+    "real_person": false,
+    "depiction": "fictional"
+   }
+  }
+ ]
+}

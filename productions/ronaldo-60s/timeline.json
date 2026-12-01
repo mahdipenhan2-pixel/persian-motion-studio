@@ -23,18 +23,18 @@
    "track": "pictures",
    "kind": "image",
    "start": 0,
-   "end": 101,
+   "end": 34,
    "anchors": {
     "start": 0,
     "end": [
-     "s2",
-     0
+     "s1",
+     0.3
     ]
    },
    "asset": "night-stadium-pitch-level",
    "camera": {
     "preset": "zoom-in",
-    "amount": 0.08,
+    "amount": 0.06,
     "focus": {
      "x": 0.5,
      "y": 0.45
@@ -46,11 +46,11 @@
    "id": "p2",
    "track": "pictures",
    "kind": "image",
-   "start": 101,
-   "end": 443,
+   "start": 303,
+   "end": 425,
    "anchors": {
     "start": [
-     "s2",
+     "s3",
      0
     ],
     "end": [
@@ -61,7 +61,7 @@
    "asset": "stadium-tunnel",
    "camera": {
     "preset": "zoom-in",
-    "amount": 0.08,
+    "amount": 0.06,
     "focus": {
      "x": 0.5,
      "y": 0.55
@@ -73,194 +73,92 @@
    "id": "p3",
    "track": "pictures",
    "kind": "image",
-   "start": 443,
-   "end": 734,
+   "start": 425,
+   "end": 543,
    "anchors": {
     "start": [
      "s4",
      0
     ],
     "end": [
-     "s5",
-     0
+     "s4",
+     0.45
     ]
    },
    "asset": "madeira-town-golden-hour",
    "camera": {
-    "preset": "pan-right",
-    "amount": 0.08,
-    "focus": {
-     "x": 0.5,
-     "y": 0.5
-    },
-    "ease": "sine.inOut"
+    "preset": "static"
    }
   },
   {
    "id": "p4",
    "track": "pictures",
    "kind": "image",
-   "start": 734,
-   "end": 987,
+   "start": 702,
+   "end": 729,
    "anchors": {
     "start": [
      "s5",
      0
     ],
     "end": [
-     "s6",
-     0
+     "s5",
+     0.12
     ]
    },
    "asset": "madeira-cobblestone-street",
    "camera": {
-    "preset": "zoom-in",
-    "amount": 0.08,
-    "focus": {
-     "x": 0.45,
-     "y": 0.6
-    },
-    "ease": "sine.inOut"
+    "preset": "static"
    }
   },
   {
    "id": "p5",
    "track": "pictures",
    "kind": "image",
-   "start": 987,
-   "end": 1240,
+   "start": 944,
+   "end": 971,
    "anchors": {
     "start": [
      "s6",
      0
     ],
     "end": [
-     "s7",
-     0
+     "s6",
+     0.12
     ]
    },
    "asset": "academy-dorm-night",
    "camera": {
-    "preset": "zoom-out",
-    "amount": 0.08,
-    "focus": {
-     "x": 0.5,
-     "y": 0.5
-    },
-    "ease": "sine.inOut"
+    "preset": "static"
    }
   },
   {
    "id": "p6",
    "track": "pictures",
    "kind": "image",
-   "start": 1240,
-   "end": 1417,
+   "start": 1185,
+   "end": 1204,
    "anchors": {
     "start": [
      "s7",
      0
     ],
     "end": [
-     "s8",
-     0
+     "s7",
+     0.12
     ]
    },
    "asset": "training-pitch-dusk",
    "camera": {
-    "preset": "pan-left",
-    "amount": 0.08,
-    "focus": {
-     "x": 0.5,
-     "y": 0.5
-    },
-    "ease": "sine.inOut"
-   }
-  },
-  {
-   "id": "p7",
-   "track": "pictures",
-   "kind": "image",
-   "start": 1417,
-   "end": 1607,
-   "anchors": {
-    "start": [
-     "s8",
-     0
-    ],
-    "end": [
-     "s9",
-     0
-    ]
-   },
-   "asset": "night-stadium-pitch-level",
-   "camera": {
-    "preset": "pan-right",
-    "amount": 0.08,
-    "focus": {
-     "x": 0.5,
-     "y": 0.45
-    },
-    "ease": "sine.inOut"
-   }
-  },
-  {
-   "id": "p8",
-   "track": "pictures",
-   "kind": "image",
-   "start": 1607,
-   "end": 1759,
-   "anchors": {
-    "start": [
-     "s9",
-     0
-    ],
-    "end": [
-     "s10",
-     0
-    ]
-   },
-   "asset": "stadium-tunnel",
-   "camera": {
-    "preset": "zoom-in",
-    "amount": 0.08,
-    "focus": {
-     "x": 0.5,
-     "y": 0.55
-    },
-    "ease": "sine.inOut"
-   }
-  },
-  {
-   "id": "p9",
-   "track": "pictures",
-   "kind": "image",
-   "start": 1759,
-   "end": 2100,
-   "anchors": {
-    "start": [
-     "s10",
-     0
-    ],
-    "end": "end"
-   },
-   "asset": "night-stadium-pitch-level",
-   "camera": {
-    "preset": "zoom-in",
-    "amount": 0.08,
-    "focus": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "ease": "sine.inOut"
+    "preset": "static"
    }
   },
   {
    "id": "g-title",
    "track": "over",
    "kind": "graphic",
-   "start": 316,
-   "end": 443,
+   "start": 303,
+   "end": 425,
    "anchors": {
     "start": [
      "s3",
@@ -277,16 +175,16 @@
    "id": "g-madeira",
    "track": "over",
    "kind": "graphic",
-   "start": 485,
-   "end": 679,
+   "start": 438,
+   "end": 557,
    "anchors": {
     "start": [
      "s4",
-     0.15
+     0.05
     ],
     "end": [
      "s4",
-     0.85
+     0.5
     ]
    },
    "ref": "graphics/lt-madeira.json"
@@ -295,8 +193,8 @@
    "id": "g-lisbon",
    "track": "over",
    "kind": "graphic",
-   "start": 1011,
-   "end": 1178,
+   "start": 966,
+   "end": 1126,
    "anchors": {
     "start": [
      "s6",
@@ -313,8 +211,8 @@
    "id": "g-manchester",
    "track": "over",
    "kind": "graphic",
-   "start": 1435,
-   "end": 1567,
+   "start": 1371,
+   "end": 1497,
    "anchors": {
     "start": [
      "s8",

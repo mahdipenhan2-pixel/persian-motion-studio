@@ -103,12 +103,14 @@ jobs:
   # 3. Production - no secret, no network for the engines (cost guard on). Timing only, or the full film.
   render:
     needs: [plan, narration]
+    permissions:
+      contents: write          # only used by the last step: push the compressed preview to its own lifemotion-deliveries branch
     if: always() && needs.plan.result == 'success' && (needs.narration.result == 'success' || needs.narration.result == 'skipped')
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
-        with: { persist-credentials: false }
+        with: { persist-credentials: true }   # needed only to push the delivery branch
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
       - uses: actions/setup-node@v4
@@ -159,6 +161,23 @@ jobs:
           code=$?
           python3 -B nfp/orchestrator/cli.py report --project "$PROJECT" || true
           exit $([ $code -eq 0 ] || [ $code -eq 4 ] && echo 0 || echo $code)
+      - name: Delivery copy (H.264 1080p30, small enough for git) on its own branch lifemotion-deliveries
+        if: always()
+        run: |
+          B=build/film/ronaldo-60s/c1
+          [ -f $B/story.mp4 ] || { echo "no MP4 to deliver"; exit 0; }
+          mkdir -p /tmp/deliver
+          ffmpeg -v error -y -i $B/story.mp4 -c:v libx264 -preset medium -crf 21 -pix_fmt yuv420p -r 30 -c:a aac -b:a 160k -movflags +faststart /tmp/deliver/ronaldo-60s.mp4
+          cp $B/production_report.md /tmp/deliver/ 2>/dev/null || true
+          ls -la /tmp/deliver
+          git config user.name "lifemotion-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout -q --orphan lifemotion-deliveries
+          git rm -rq --cached . && git clean -fdxq -e build
+          cp /tmp/deliver/* .
+          git add ronaldo-60s.mp4 production_report.md 2>/dev/null || git add ronaldo-60s.mp4
+          git commit -q -m "ronaldo-60s delivery (run ${{ github.run_id }})"
+          git push -f origin lifemotion-deliveries
       - name: Summary
         if: always()
         run: |
