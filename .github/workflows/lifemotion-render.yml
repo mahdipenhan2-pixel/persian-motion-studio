@@ -34,8 +34,8 @@ jobs:
         with: { python-version: "3.11" }
       - uses: actions/cache/restore@v4
         with:
-          path: ~/.cache/nfp-voice
-          key: lifemotion-voice-${{ hashFiles('productions/ronaldo-60s/project.json', 'productions/ronaldo-60s/voices.cast.json') }}
+          path: .cache/story
+          key: lifemotion-voice-${{ hashFiles('productions/ronaldo-60s/project.json') }}
           restore-keys: lifemotion-voice-
       - id: pf
         run: |
@@ -64,33 +64,39 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - uses: actions/cache/restore@v4
         with:
-          path: ~/.cache/nfp-voice
-          key: lifemotion-voice-${{ hashFiles('productions/ronaldo-60s/project.json', 'productions/ronaldo-60s/voices.cast.json') }}
+          path: .cache/story
+          key: lifemotion-voice-${{ hashFiles('productions/ronaldo-60s/project.json') }}
           restore-keys: lifemotion-voice-
-      - name: Narration with Gemini free-tier TTS (max 10 requests, 25 s apart, stops on the first 429)
+      - name: Free-tier confirmation gate (same repository variable as the Kim documentary)
+        env:
+          CONFIRM: ${{ vars.GEMINI_FREE_TIER_CONFIRMED }}
+        run: |
+          if [ "$CONFIRM" != "YES" ]; then
+            echo "::error::Stopped before any Gemini request: repository variable GEMINI_FREE_TIER_CONFIRMED is not YES."; exit 1; fi
+      - name: Narration with the core's Gemini TTS (the path used for Kim; cached, at most sentences + 3 requests)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_FREE_TIER_CONFIRMED: "YES"
+          GEMINI_FREE_TIER_CONFIRMED: ${{ vars.GEMINI_FREE_TIER_CONFIRMED }}
         run: python3 -B nfp/orchestrator/cli.py run --project "$PROJECT" --until audio --allow-network
       - name: Narration log (the Voice Engine scrubs the key; GitHub masks secrets)
         if: always()
         run: |
           echo "key present: $([ -n "$GEMINI_API_KEY" ] && echo yes || echo NO)"
-          tail -n 60 build/film/ronaldo-60s/c1/orchestrator/logs/audio.log 2>/dev/null || echo "no audio log"
+          tail -n 80 build/film/ronaldo-60s/c1/orchestrator/logs/audio.log 2>/dev/null || echo "no audio log"
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       - name: Keep the produced sentences (also after a 429, so a later run continues)
         if: always()
         uses: actions/cache/save@v4
         with:
-          path: ~/.cache/nfp-voice
-          key: lifemotion-voice-${{ hashFiles('productions/ronaldo-60s/project.json', 'productions/ronaldo-60s/voices.cast.json') }}-${{ github.run_id }}
+          path: .cache/story
+          key: lifemotion-voice-${{ hashFiles('productions/ronaldo-60s/project.json') }}-${{ github.run_id }}
       - name: Narration sample for the director
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: narration-sample
-          path: build/film/ronaldo-60s/c1/voice/**/*.wav
+          path: build/film/ronaldo-60s/c1/**/*.wav
           retention-days: 3
           if-no-files-found: warn
 
@@ -110,8 +116,8 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - uses: actions/cache/restore@v4
         with:
-          path: ~/.cache/nfp-voice
-          key: lifemotion-voice-${{ hashFiles('productions/ronaldo-60s/project.json', 'productions/ronaldo-60s/voices.cast.json') }}
+          path: .cache/story
+          key: lifemotion-voice-${{ hashFiles('productions/ronaldo-60s/project.json') }}
           restore-keys: lifemotion-voice-
       - uses: actions/cache@v4
         with:

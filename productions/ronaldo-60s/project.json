@@ -9,18 +9,8 @@
   "target_duration": 70
  },
  "voice": {
-  "engine": "nfp.voice/1",
-  "casting": "voices.cast.json",
-  "normalize": {},
-  "qc": {},
-  "cache": true,
-  "providers": {
-   "gemini": {
-    "model": "gemini-3.1-flash-tts-preview",
-    "max_requests": 10,
-    "spacing_s": 25
-   }
-  }
+  "voice": "Charon",
+  "style": "calm, low, cinematic documentary narrator speaking to the viewer in the second person, measured pace, short dramatic pauses"
  },
  "audio": {
   "lead_in_ms": 400,
