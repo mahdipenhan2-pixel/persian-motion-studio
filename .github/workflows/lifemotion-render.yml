@@ -5,7 +5,7 @@ on:
   push:
     branches: [feature/voice-engine]
     paths:
-      - "productions/**"
+      - "productions/ronaldo-60s/**"
       - ".github/workflows/lifemotion-render.yml"
 
 permissions:

@@ -1,0 +1,233 @@
+name: DARK FILES Render (NFP Film, 16:9 1080p30)
+
+# Runs only on the production branch, never on main. No pull_request triggers (forks never see secrets).
+on:
+  push:
+    branches: [feature/voice-engine]
+    paths:
+      - "productions/darkfiles-001/**"
+      - ".github/workflows/darkfiles-render.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: darkfiles-render
+  cancel-in-progress: false
+
+env:
+  PROJECT: productions/darkfiles-001
+  HF_VERSION: "0.9.83"
+
+jobs:
+  # 1. Cost check - no secret, sends nothing. Says how many Gemini requests the narration still needs.
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      gemini_requests: ${{ steps.pf.outputs.gemini_requests }}
+      until: ${{ steps.pf.outputs.until }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - uses: actions/cache/restore@v4
+        with:
+          path: .cache/story
+          key: darkfiles-voice-${{ hashFiles('productions/darkfiles-001/project.json') }}
+          restore-keys: darkfiles-voice-
+      - id: pf
+        run: |
+          python3 -B nfp/orchestrator/cli.py preflight --project "$PROJECT" > preflight.json || true
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          t = open("preflight.json", encoding="utf-8").read()
+          d = json.loads(t[t.index("{"):])
+          print("gemini_requests=%d" % int(d.get("cost", {}).get("gemini_requests", 0)))
+          print("until=%s" % json.load(open("productions/darkfiles-001/run.json"))["until"])
+          PY
+          cat "$GITHUB_OUTPUT"
+
+  # 2. Narration - only when uncached sentences remain. Waits for the director's approval (environment), holds the key.
+  narration:
+    needs: plan
+    if: needs.plan.outputs.gemini_requests != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: gemini-free-tier
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - uses: actions/cache/restore@v4
+        with:
+          path: .cache/story
+          key: darkfiles-voice-${{ hashFiles('productions/darkfiles-001/project.json') }}
+          restore-keys: darkfiles-voice-
+      - name: Free-tier confirmation gate (same repository variable as the Kim documentary)
+        env:
+          CONFIRM: ${{ vars.GEMINI_FREE_TIER_CONFIRMED }}
+        run: |
+          if [ "$CONFIRM" != "YES" ]; then
+            echo "::error::Stopped before any Gemini request: repository variable GEMINI_FREE_TIER_CONFIRMED is not YES."; exit 1; fi
+      - name: Narration with the core's Gemini TTS (the path used for Kim; cached, at most sentences + 3 requests)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_FREE_TIER_CONFIRMED: ${{ vars.GEMINI_FREE_TIER_CONFIRMED }}
+        run: python3 -B nfp/orchestrator/cli.py run --project "$PROJECT" --until audio --allow-network
+      - name: Narration log (the Voice Engine scrubs the key; GitHub masks secrets)
+        if: always()
+        run: |
+          echo "key present: $([ -n "$GEMINI_API_KEY" ] && echo yes || echo NO)"
+          tail -n 80 build/film/darkfiles-001/c1/orchestrator/logs/audio.log 2>/dev/null || echo "no audio log"
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - name: Keep the produced sentences (also after a 429, so a later run continues)
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/story
+          key: darkfiles-voice-${{ hashFiles('productions/darkfiles-001/project.json') }}-${{ github.run_id }}
+
+  # 3. Production - no secret, no network for the engines (cost guard on). Timing only, or the full film.
+  render:
+    needs: [plan, narration]
+    permissions:
+      contents: write          # only used by the last step: push the ENCRYPTED delivery to its own darkfiles-deliveries branch
+    if: always() && needs.plan.result == 'success' && (needs.narration.result == 'success' || needs.narration.result == 'skipped')
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      # NFP's text measuring writes its Playwright script to a temp folder; let Node find the repo's playwright there.
+      NODE_PATH: ${{ github.workspace }}/node_modules
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: true }   # needed only to push the delivery branch
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - uses: actions/cache/restore@v4
+        with:
+          path: .cache/story
+          key: darkfiles-voice-${{ hashFiles('productions/darkfiles-001/project.json') }}
+          restore-keys: darkfiles-voice-
+      - uses: actions/cache@v4
+        with:
+          path: |
+            assets
+            ~/.cache/huggingface/hub
+          key: nfp-free-assets-v1
+      - name: Free tools (pinned versions from nfp/setup)
+        run: |
+          python3 -m pip install -r nfp/setup/requirements.txt
+          npm install --no-save playwright@1.49.1
+          npx playwright install --with-deps chromium
+          npx --yes hyperframes@"$HF_VERSION" --version
+      - name: Free assets (fonts, GSAP, Piper voices, Whisper model)
+        run: |
+          # fetch_assets' final check always lists the Piper voices too; this film does not use them,
+          # so verify only the fonts and GSAP it needs.
+          python3 -B nfp/setup/fetch_assets.py --only fonts,gsap,whisper || true
+          ls assets/fonts/*.woff2 assets/vendor/gsap/gsap.min.js
+      - name: Narration timing (cached audio only - no key in this job, cost guard on)
+        run: python3 -B nfp/orchestrator/cli.py run --project "$PROJECT" --until align
+      - name: Place every Timeline clip on the real word timing (NFP timeline resolve)
+        if: hashFiles('productions/darkfiles-001/timeline.json') != ''
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          sys.path[:0] = ["nfp/film/engine", "scripts"]
+          import compose
+          P = "productions/darkfiles-001"
+          proj = json.load(open(f"{P}/project.json", encoding="utf-8"))
+          timing = json.load(open("build/film/darkfiles-001/c1/timing.json", encoding="utf-8"))
+          target = float(proj["meta"]["target_duration"])
+          json.dump(compose.words_data(proj, timing, target), open("build/words.pre.json", "w"), indent=1)
+          PY
+          python3 -B nfp/timeline/cli.py resolve "$PROJECT/timeline.json" --words build/words.pre.json --out build/timeline.resolved.json
+          cp build/timeline.resolved.json "$PROJECT/timeline.json"
+          python3 -B nfp/timeline/cli.py check "$PROJECT/timeline.json" --assets "$PROJECT/assets.json" --words build/words.pre.json
+      - name: Produce the film with the NFP Orchestrator (cost guard on, no key in this job)
+        run: |
+          set +e
+          python3 -B nfp/orchestrator/cli.py run --project "$PROJECT" --until "${{ needs.plan.outputs.until }}"
+          code=$?
+          python3 -B nfp/orchestrator/cli.py report --project "$PROJECT" || true
+          exit $([ $code -eq 0 ] || [ $code -eq 4 ] && echo 0 || echo $code)
+      - name: Encrypted delivery (only the director's session can open it; nothing readable is published)
+        if: always()
+        env:
+          DELIVERY_PUBKEY: |
+            -----BEGIN PUBLIC KEY-----
+            MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAsLHYCnB1J5gsFSvKXfje
+            agU9KuRimqypts+y86IhSoet/ZMOcw+/gMEqHoT4fFkbSghR7277sKJjDjz4bpJv
+            NGuLIsi+G8DsrAiWod6Uo6/2JrGwn1Q0NHpiwwpM/LkYU/mi9N5Xeov5E/sTv0t5
+            8jNIEERSh8wN0Iv10I5cvEDJWbE9nESvfrn66EY09jXkwLWY5ZHW4F9xYO2XR7JV
+            jTynzC2t8MYZb1NvZ72ffzwLa/RzMRf96O3DesbnZeNmBPPTCD+9o81q2xi8OGb9
+            IEKEUAGtCc/Pi+E/EwHbPoYpS31Evqs4reMalhLrujrOtausNsKlapCQE6ZFfz6L
+            gNNl9PMnP385SZSfUvMzMkiPA8Obf5bOdGgcfXiUx96wwAAhoh1l9tusab3FVXnQ
+            vv8emchHM5t2J8xeM54QWXrqpStPRsEWHadYTtaVSY4gJPyt63HSsqiUglzcpU7W
+            cYTr3Rfmo6HD3J0HC5JgX0XtyJCRiu00GxhFX6WjvRSbAgMBAAE=
+            -----END PUBLIC KEY-----
+        run: |
+          B=build/film/darkfiles-001/c1
+          mkdir -p /tmp/deliver/pack
+          if [ -f $B/story.mp4 ]; then
+            Q=$(python3 -c "import json;print(json.load(open('productions/darkfiles-001/run.json')).get('quality','preview'))")
+            if [ "$Q" = "final" ]; then
+              ffmpeg -v error -y -i $B/story.mp4 -c:v libx264 -preset medium -b:v 7M -maxrate 9M -bufsize 18M -pix_fmt yuv420p -r 30 -c:a aac -b:a 192k -movflags +faststart /tmp/deliver/pack/darkfiles-001.mp4
+            else   # preview: small and fast to check, final quality only after the director's approval
+              ffmpeg -v error -y -i $B/story.mp4 -vf scale=960:540 -c:v libx264 -preset veryfast -b:v 1500k -maxrate 2M -bufsize 4M -pix_fmt yuv420p -r 30 -c:a aac -b:a 128k -movflags +faststart /tmp/deliver/pack/darkfiles-001-preview.mp4
+            fi
+          fi
+          # what each stage delivers: align = timing + narration (for building the scenes), preview = 540p MP4 + report,
+          # final = the final MP4 only
+          STAGE=$(python3 -c "import json;r=json.load(open('productions/darkfiles-001/run.json'));print('align' if r['until']!='output' else r.get('quality','preview'))")
+          echo "delivery stage: $STAGE"
+          case "$STAGE" in
+            align)   EXTRA="timing.json words.json narration.wav" ;;
+            preview) EXTRA="production_report.md" ;;
+            *)       EXTRA="" ;;
+          esac
+          for f in $EXTRA; do [ -f "$B/$f" ] && cp "$B/$f" /tmp/deliver/pack/ || true; done
+          ls -la /tmp/deliver/pack
+          [ -n "$(ls -A /tmp/deliver/pack)" ] || { echo "nothing to deliver"; exit 0; }
+          tar -C /tmp/deliver/pack -cf /tmp/deliver/pack.tar .
+          printf '%s\n' "$DELIVERY_PUBKEY" > /tmp/deliver/pub.pem
+          openssl rand -hex 32 > /tmp/deliver/k.bin
+          openssl enc -aes-256-cbc -pbkdf2 -iter 100000 -salt -in /tmp/deliver/pack.tar -out /tmp/deliver/pack.tar.enc -pass file:/tmp/deliver/k.bin
+          openssl pkeyutl -encrypt -pubin -inkey /tmp/deliver/pub.pem -pkeyopt rsa_padding_mode:oaep -in /tmp/deliver/k.bin -out /tmp/deliver/k.bin.enc
+          rm -f /tmp/deliver/k.bin /tmp/deliver/pack.tar
+          size=$(stat -c %s /tmp/deliver/pack.tar.enc); echo "encrypted size: $size bytes"
+          # GitHub refuses files over 100 MB: split the encrypted pack into 90 MB parts (1080p quality kept)
+          (cd /tmp/deliver && split -b 90M -d -a 2 pack.tar.enc pack.tar.enc.part- && rm pack.tar.enc && sha256sum pack.tar.enc.part-* > parts.sha256)
+          ls -la /tmp/deliver
+          git config user.name "darkfiles-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout -q --orphan darkfiles-deliveries
+          git rm -rqf --cached .
+          git clean -fdxq -e build
+          cp /tmp/deliver/pack.tar.enc.part-* /tmp/deliver/parts.sha256 /tmp/deliver/k.bin.enc .
+          git add pack.tar.enc.part-* parts.sha256 k.bin.enc
+          git commit -q -m "darkfiles-001 encrypted delivery (run ${{ github.run_id }})"
+          git push -f origin darkfiles-deliveries
+      - name: Summary
+        if: always()
+        run: |
+          B=build/film/darkfiles-001/c1
+          { echo "## DARK FILES render"; echo; [ -f $B/production_report.md ] && head -60 $B/production_report.md; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: darkfiles-001-reports
+          path: |
+            build/film/darkfiles-001/c1/production_report.md
+            build/film/darkfiles-001/c1/production_report.json
+            build/film/darkfiles-001/c1/orchestrator/logs/*.log
+          retention-days: 7
+          if-no-files-found: warn

@@ -1,0 +1,107 @@
+{
+ "meta": {
+  "title": "Dark Files - Case File 00_1: The Unabomber",
+  "lang": "en",
+  "format": "16:9",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "target_duration": 190
+ },
+ "voice": {
+  "voice": "Algenib",
+  "style": "a deep, warm, low male voice telling a true crime story in a quiet, intimate, serious tone; real and grounded, never theatrical; slow measured pace with tense pauses, like a seasoned investigator remembering the case late at night"
+ },
+ "audio": {
+  "lead_in_ms": 5000,
+  "gap_ms": 650,
+  "tail_ms": 3000
+ },
+ "subtitles": {
+  "mode": "karaoke"
+ },
+ "shots": "shots.js",
+ "chapters": [
+  {
+   "id": "c1",
+   "sentences": [
+    {
+     "id": "s1",
+     "text": "For seventeen years, someone in America was sending death through the mail."
+    },
+    {
+     "id": "s2",
+     "text": "Neat brown packages. Hand-carved wood. Careful handwriting. And inside each one, a bomb."
+    },
+    {
+     "id": "s3",
+     "text": "The FBI had a name for him long before it had a face. The Unabomber."
+    },
+    {
+     "id": "s4",
+     "text": "This is the hunt, from both sides."
+    },
+    {
+     "id": "s5",
+     "text": "Montana. A ten-by-twelve cabin in the woods. No electricity. No running water. No neighbors."
+    },
+    {
+     "id": "s6",
+     "text": "Inside, a former mathematics professor works by lamplight, slowly, patiently, one piece at a time."
+    },
+    {
+     "id": "s7",
+     "text": "He carves his own parts. He leaves no fingerprints. He even plants false clues, to send the hunters the wrong way."
+    },
+    {
+     "id": "s8",
+     "text": "Nineteen seventy-eight. The first bomb goes off at a university near Chicago."
+    },
+    {
+     "id": "s9",
+     "text": "A year later, another one smokes inside the cargo hold of a passenger jet, high above the clouds."
+    },
+    {
+     "id": "s10",
+     "text": "Universities. Airlines. The investigators give the case a name: UNABOM."
+    },
+    {
+     "id": "s11",
+     "text": "Chicago. Nashville. Berkeley. Salt Lake City. Sacramento. New Jersey."
+    },
+    {
+     "id": "s12",
+     "text": "Three people killed. Twenty-three wounded. And still, no face."
+    },
+    {
+     "id": "s13",
+     "text": "The task force chases thousands of leads. It becomes one of the longest manhunts in FBI history."
+    },
+    {
+     "id": "s14",
+     "text": "Then, in nineteen ninety-five, he makes a demand. Publish my manifesto, he writes, and the bombings will stop."
+    },
+    {
+     "id": "s15",
+     "text": "The FBI makes a choice no one expects. It tells the newspapers to print it."
+    },
+    {
+     "id": "s16",
+     "text": "Thirty-five thousand words. Read by millions."
+    },
+    {
+     "id": "s17",
+     "text": "And in a quiet house in New York, one man reads a few lines, and goes cold."
+    },
+    {
+     "id": "s18",
+     "text": "Because he knows these words. He has read them before, in letters from his own brother."
+    },
+    {
+     "id": "s19",
+     "text": "Case file zero zero one. To be continued."
+    }
+   ]
+  }
+ ]
+}
