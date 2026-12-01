@@ -172,13 +172,17 @@ jobs:
           B=build/film/ronaldo-60s/c1
           [ -f $B/story.mp4 ] || { echo "no MP4 to deliver"; exit 0; }
           mkdir -p /tmp/deliver
-          ffmpeg -v error -y -i $B/story.mp4 -c:v libx264 -preset medium -crf 21 -pix_fmt yuv420p -r 30 -c:a aac -b:a 160k -movflags +faststart /tmp/deliver/ronaldo-60s.mp4
+          # GitHub refuses files over 100 MB: cap the video bitrate (6 Mbit/s, about 70 MB for 90 s) and check the size.
+          ffmpeg -v error -y -i $B/story.mp4 -c:v libx264 -preset medium -b:v 6M -maxrate 8M -bufsize 16M -pix_fmt yuv420p -r 30 -c:a aac -b:a 160k -movflags +faststart /tmp/deliver/ronaldo-60s.mp4
+          size=$(stat -c %s /tmp/deliver/ronaldo-60s.mp4); echo "delivery size: $size bytes"
+          [ "$size" -lt 95000000 ] || { echo "delivery copy is still too big for git"; exit 1; }
           cp $B/production_report.md /tmp/deliver/ 2>/dev/null || true
           ls -la /tmp/deliver
           git config user.name "lifemotion-bot"
           git config user.email "actions@users.noreply.github.com"
           git checkout -q --orphan lifemotion-deliveries
-          git rm -rq --cached . && git clean -fdxq -e build
+          git rm -rqf --cached .
+          git clean -fdxq -e build
           cp /tmp/deliver/* .
           git add ronaldo-60s.mp4 production_report.md 2>/dev/null || git add ronaldo-60s.mp4
           git commit -q -m "ronaldo-60s delivery (run ${{ github.run_id }})"
