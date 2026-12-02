@@ -1,0 +1,30 @@
+{
+ "schema": "nfp.graphics/1",
+ "id": "lt-toll",
+ "mode": "final",
+ "lang": "en",
+ "kind": "lower-third",
+ "style": {
+  "preset": "documentary-dark",
+  "accent": "#c0262d",
+  "panel_opacity": 0.92,
+  "scale": 1.25
+ },
+ "place": {
+  "anchor": "top"
+ },
+ "content": {
+  "title": "3 killed \u00b7 more than 20 injured",
+  "subtitle": "16 bombs \u00b7 1978 \u2013 1995"
+ },
+ "animation": {
+  "in": {
+   "type": "wipe",
+   "frames": 10
+  },
+  "out": {
+   "type": "fade",
+   "frames": 8
+  }
+ }
+}

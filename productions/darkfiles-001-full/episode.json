@@ -1,0 +1,259 @@
+{
+ "meta": {
+  "title": "Dark Files - Case File 001: The Unabomber (full episode)",
+  "lang": "en",
+  "format": "16:9",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "target_duration": 480
+ },
+ "voice": {
+  "voice": "Charon",
+  "style": "a deep, calm, serious documentary narrator telling a true-crime case: low and steady, measured and unhurried, natural and human, never theatrical; clear precise pronunciation; a short pause between sentences and a slightly longer pause before each key fact. Pronounce Kaczynski as ka-ZIN-skee, Schenectady as skuh-NEK-tuh-dee, Scrutton as SKRUT-n, Mosser as MOSS-er, Patrik as PAT-rick, UNABOM as YOO-nuh-bom."
+ },
+ "audio": {
+  "lead_in_ms": 5000,
+  "gap_ms": 900,
+  "tail_ms": 3000
+ },
+ "subtitles": {
+  "mode": "karaoke"
+ },
+ "shots": "shots.js",
+ "chapters": [
+  {
+   "id": "c1",
+   "sentences": [
+    {
+     "id": "s1",
+     "text": "May 1978. A package sits in a parking lot in Chicago. No one knows it is the first of sixteen."
+    },
+    {
+     "id": "s2",
+     "text": "For seventeen years, someone would send death in packages, and leave almost nothing behind."
+    },
+    {
+     "id": "s3",
+     "text": "This is Case File 001. The Unabomber. Told from both sides: the man who built the bombs, and the people hunting him."
+    },
+    {
+     "id": "s4",
+     "text": "It carries the return address of a professor at Northwestern University, so someone takes it back to him."
+    },
+    {
+     "id": "s5",
+     "text": "May 26. At Northwestern, a campus security officer opens it, and it explodes."
+    },
+    {
+     "id": "s6",
+     "text": "A year later, a second bomb at Northwestern injures a graduate student."
+    },
+    {
+     "id": "s7",
+     "text": "November 1979. A bomb in the cargo hold of American Airlines Flight 444 fills the cabin with smoke."
+    },
+    {
+     "id": "s8",
+     "text": "The device only partly works. The plane lands safely, and twelve people are treated for the smoke."
+    },
+    {
+     "id": "s9",
+     "text": "A bomb on an airliner is a federal crime. Now the FBI is in."
+    },
+    {
+     "id": "s10",
+     "text": "In 1980, the president of United Airlines opens a book at his home near Chicago. The book is a bomb."
+    },
+    {
+     "id": "s11",
+     "text": "Universities. Airlines. The investigators give the case a name: UNABOM."
+    },
+    {
+     "id": "s12",
+     "text": "Far from Chicago, in the mountains near Lincoln, Montana, a man lives in a ten-by-fourteen-foot cabin."
+    },
+    {
+     "id": "s13",
+     "text": "No electricity. No running water. He and his brother built it in the early 1970s."
+    },
+    {
+     "id": "s14",
+     "text": "His name is Ted Kaczynski. At sixteen, he went to Harvard. By 1967, he was a young math professor at Berkeley."
+    },
+    {
+     "id": "s15",
+     "text": "Then, in 1969, he quit without explanation, and turned his back on the modern world."
+    },
+    {
+     "id": "s16",
+     "text": "Inside the cabin, he works by lamplight. He carves parts from wood, files them, and builds each bomb by hand."
+    },
+    {
+     "id": "s17",
+     "text": "He avoids fingerprints. He hides false clues inside his bombs, and engraves the letters FC into the metal."
+    },
+    {
+     "id": "s18",
+     "text": "His bombs reach universities, airlines, businesses and private homes."
+    },
+    {
+     "id": "s18a",
+     "text": "Investigators later learn that his victims were chosen at random, from library research."
+    },
+    {
+     "id": "s19",
+     "text": "On the other side, the hunt grows: the FBI, the ATF and the Postal Inspection Service, working as one task force."
+    },
+    {
+     "id": "s20",
+     "text": "At its peak, more than one hundred fifty investigators. Endless leads. Almost no evidence."
+    },
+    {
+     "id": "s21",
+     "text": "The bombs keep coming. Salt Lake City. Nashville. Berkeley, twice. A Boeing plant. Ann Arbor."
+    },
+    {
+     "id": "s21a",
+     "text": "At the Boeing plant, the bomb is made safe, but most of the forensic evidence is lost."
+    },
+    {
+     "id": "s22",
+     "text": "December 1985, Sacramento. Hugh Scrutton, who owns a computer store, picks up a package behind it. He is the first to die."
+    },
+    {
+     "id": "s23",
+     "text": "In 1987, in Salt Lake City, a store employee sees a man leave something behind a computer store."
+    },
+    {
+     "id": "s24",
+     "text": "That account becomes a composite sketch: a man in a hood and dark glasses."
+    },
+    {
+     "id": "s25",
+     "text": "And then, silence. For six years, nothing."
+    },
+    {
+     "id": "s26",
+     "text": "In June 1993 he returns. Two bombs in two days: a geneticist in California, a computer scientist at Yale."
+    },
+    {
+     "id": "s26a",
+     "text": "From now on, every package is mailed from the San Francisco Bay Area."
+    },
+    {
+     "id": "s27",
+     "text": "December 1994. Thomas Mosser, an advertising executive, opens a package at home in New Jersey. He is killed."
+    },
+    {
+     "id": "s28",
+     "text": "April 1995. Gilbert Murray, head of the California Forestry Association, opens a package at his office in Sacramento."
+    },
+    {
+     "id": "s29",
+     "text": "Three people killed. More than twenty injured. And still, no face."
+    },
+    {
+     "id": "s29a",
+     "text": "Seventeen years. Three victims. No one knew who was behind it. Subscribe, and stay for the next file."
+    },
+    {
+     "id": "s30",
+     "text": "Then, in June 1995, the bomber writes to the newspapers."
+    },
+    {
+     "id": "s31",
+     "text": "Publish my manifesto, thirty-five thousand words, he says, and I will stop killing."
+    },
+    {
+     "id": "s32",
+     "text": "Inside the FBI, the debate is hard. Giving in to a killer is dangerous. But somewhere, someone might recognize his voice."
+    },
+    {
+     "id": "s32a",
+     "text": "First, on August 2, both papers print three thousand words of excerpts."
+    },
+    {
+     "id": "s33",
+     "text": "The Attorney General and the FBI agree. On September 19, 1995, The Washington Post prints it, with The New York Times sharing the cost."
+    },
+    {
+     "id": "s34",
+     "text": "Across the country, people read it. Thousands suggest possible suspects. One name will be different."
+    },
+    {
+     "id": "s35",
+     "text": "In Schenectady, New York, philosophy professor Linda Patrik already suspects her brother-in-law. The manifesto sounds familiar."
+    },
+    {
+     "id": "s36",
+     "text": "She asks her husband a question he does not want to hear: could your brother be the Unabomber?"
+    },
+    {
+     "id": "s37",
+     "text": "Her husband is David Kaczynski, Ted's younger brother."
+    },
+    {
+     "id": "s38",
+     "text": "Together they go through Ted's old letters and an essay from 1971. The ideas, the phrases, even some spellings look alike."
+    },
+    {
+     "id": "s38a",
+     "text": "Then a darker thought: twice they had sent Ted money, each time about two months before a bombing."
+    },
+    {
+     "id": "s39",
+     "text": "It is the hardest choice of his life. If he stays silent, more people may die. If he speaks, his brother could face death."
+    },
+    {
+     "id": "s40",
+     "text": "In early 1996, through a lawyer, the family takes its fears to the FBI. The FBI's language analysis does the rest: same author."
+    },
+    {
+     "id": "s41",
+     "text": "On April 3, 1996, agents surround a small cabin near Lincoln, Montana."
+    },
+    {
+     "id": "s42",
+     "text": "Inside: bomb parts, forty thousand pages of handwritten journals, and one bomb, finished and ready to mail."
+    },
+    {
+     "id": "s42a",
+     "text": "The FBI's analysis had been right: the letters and the manifesto came from the same man."
+    },
+    {
+     "id": "s43",
+     "text": "Seventeen years of hunting ended because a family recognized familiar words, and chose to speak."
+    },
+    {
+     "id": "s44",
+     "text": "In January 1998, Ted Kaczynski pleads guilty. On May 4, 1998, he is sentenced to four life terms plus thirty years."
+    },
+    {
+     "id": "s45",
+     "text": "He dies in federal prison in 2023."
+    },
+    {
+     "id": "s46",
+     "text": "David later says turning in his brother was painful, but the right thing to do."
+    },
+    {
+     "id": "s47",
+     "text": "We remember Hugh Scrutton, Thomas Mosser and Gilbert Murray, and everyone injured by these bombs."
+    },
+    {
+     "id": "s48",
+     "text": "Every criminal has a case. Every case tells a life story. Case File 001. Closed."
+    },
+    {
+     "id": "s49",
+     "text": "Who should be our next case? Tell us in the comments."
+    }
+   ]
+  }
+ ],
+ "timeline": {
+  "file": "timeline.json",
+  "assets": "assets.json"
+ }
+}

@@ -1,0 +1,120 @@
+{
+ "meta": {
+  "title": "Dark Files - Case File 001: The Unabomber (full episode)",
+  "lang": "en",
+  "format": "16:9",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "target_duration": 167.5
+ },
+ "voice": {
+  "voice": "Achird",
+  "style": "a young, warm male narrator telling a true-crime mystery late at night: close to the microphone and intimate, curious and quietly thrilled by every discovery, with suspense in the voice; natural and human, never dry and never theatrical; an unhurried pace with a short dramatic pause before each key revelation"
+ },
+ "audio": {
+  "lead_in_ms": 5000,
+  "gap_ms": 900,
+  "tail_ms": 3000
+ },
+ "subtitles": {
+  "mode": "karaoke"
+ },
+ "shots": "shots.js",
+ "chapters": [
+  {
+   "id": "c2",
+   "target_duration": 167.5,
+   "sentences": [
+    {
+     "id": "s12",
+     "text": "Far from Chicago, in the mountains near Lincoln, Montana, a man lives in a ten-by-fourteen-foot cabin."
+    },
+    {
+     "id": "s13",
+     "text": "No electricity. No running water. He and his brother built it in the early 1970s."
+    },
+    {
+     "id": "s14",
+     "text": "His name is Ted Kaczynski. At sixteen, he went to Harvard. By 1967, he was a young math professor at Berkeley."
+    },
+    {
+     "id": "s15",
+     "text": "Then, in 1969, he quit without explanation, and turned his back on the modern world."
+    },
+    {
+     "id": "s16",
+     "text": "Inside the cabin, he works by lamplight. He carves parts from wood, files them, and builds each bomb by hand."
+    },
+    {
+     "id": "s17",
+     "text": "He avoids fingerprints. He hides false clues inside his bombs, and engraves the letters FC into the metal."
+    },
+    {
+     "id": "s18",
+     "text": "His bombs reach universities, airlines, businesses and private homes."
+    },
+    {
+     "id": "s18a",
+     "text": "Investigators later learn that his victims were chosen at random, from library research."
+    },
+    {
+     "id": "s19",
+     "text": "On the other side, the hunt grows: the FBI, the ATF and the Postal Inspection Service, working as one task force."
+    },
+    {
+     "id": "s20",
+     "text": "At its peak, more than one hundred fifty investigators. Endless leads. Almost no evidence."
+    },
+    {
+     "id": "s21",
+     "text": "The bombs keep coming. Salt Lake City. Nashville. Berkeley, twice. A Boeing plant. Ann Arbor."
+    },
+    {
+     "id": "s21a",
+     "text": "At the Boeing plant, the bomb is made safe, but most of the forensic evidence is lost."
+    },
+    {
+     "id": "s22",
+     "text": "December 1985, Sacramento. Hugh Scrutton, who owns a computer store, picks up a package behind it. He is the first to die."
+    },
+    {
+     "id": "s23",
+     "text": "In 1987, in Salt Lake City, a store employee sees a man leave something behind a computer store."
+    },
+    {
+     "id": "s24",
+     "text": "That account becomes a composite sketch: a man in a hood and dark glasses."
+    },
+    {
+     "id": "s25",
+     "text": "And then, silence. For six years, nothing."
+    },
+    {
+     "id": "s26",
+     "text": "In June 1993 he returns. Two bombs in two days: a geneticist in California, a computer scientist at Yale."
+    },
+    {
+     "id": "s26a",
+     "text": "From now on, every package is mailed from the San Francisco Bay Area."
+    },
+    {
+     "id": "s27",
+     "text": "December 1994. Thomas Mosser, an advertising executive, opens a package at home in New Jersey. He is killed."
+    },
+    {
+     "id": "s28",
+     "text": "April 1995. Gilbert Murray, head of the California Forestry Association, opens a package at his office in Sacramento."
+    },
+    {
+     "id": "s29",
+     "text": "Three people killed. More than twenty injured. And still, no face."
+    }
+   ]
+  }
+ ],
+ "timeline": {
+  "file": "timeline_c2.json",
+  "assets": "assets.json"
+ }
+}

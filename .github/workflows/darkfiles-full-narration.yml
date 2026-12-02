@@ -1,0 +1,141 @@
+name: DARK FILES 001 full episode - narration only (one Gemini request, no render)
+
+# Narration ONLY for productions/darkfiles-001-full: exactly ONE free-tier Gemini TTS request for the whole episode
+# (skipped when that take is already cached), then Whisper cuts it into the 56 lines. No render here, ever.
+# The result leaves GitHub only ENCRYPTED (darkfiles-deliveries branch, opened by the director's session).
+# Runs only on the production branch, never on main; only when the narration request file changes.
+on:
+  push:
+    branches: [feature/voice-engine]
+    paths:
+      - "productions/darkfiles-001-full/narration.request.json"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: darkfiles-full-narration
+  cancel-in-progress: false
+
+env:
+  PROJECT: productions/darkfiles-001-full
+
+jobs:
+  # 1. Cost check - no secret, sends nothing: one request, or none when the take is cached.
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      digest: ${{ steps.d.outputs.digest }}
+      request: ${{ steps.d.outputs.request }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - id: dg
+        run: echo "digest=$(python3 -B $PROJECT/tools/one_take_full.py digest)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@v4
+        with:
+          path: .cache/story/one_take_full
+          key: darkfiles-full-take-${{ steps.dg.outputs.digest }}
+      - id: d
+        run: |
+          D="${{ steps.dg.outputs.digest }}"
+          WANT=$(python3 -c "import json;print(json.load(open('$PROJECT/narration.request.json'))['digest'])")
+          if [ "$WANT" != "$D" ]; then echo "::error::narration.request.json asks for $WANT but the script digest is $D - no request"; exit 1; fi
+          if [ -f ".cache/story/one_take_full/$D.wav" ]; then R=0; else R=1; fi
+          echo "digest=$D" >> "$GITHUB_OUTPUT"; echo "request=$R" >> "$GITHUB_OUTPUT"
+          echo "Gemini requests planned: $R (digest $D)"
+
+  # 2. The ONE request - holds the key, nothing else.
+  narration:
+    needs: plan
+    if: needs.plan.outputs.request == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment: gemini-free-tier
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Free-tier confirmation gate
+        env:
+          CONFIRM: ${{ vars.GEMINI_FREE_TIER_CONFIRMED }}
+        run: |
+          if [ "$CONFIRM" != "YES" ]; then
+            echo "::error::Stopped before any Gemini request: repository variable GEMINI_FREE_TIER_CONFIRMED is not YES."; exit 1; fi
+      - name: ONE TAKE - the whole episode in exactly ONE Gemini request (NFP's Gemini provider; no retry, ever)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_FREE_TIER_CONFIRMED: ${{ vars.GEMINI_FREE_TIER_CONFIRMED }}
+        run: python3 -B "$PROJECT/tools/one_take_full.py" tts
+      - name: Keep the take (so no later run asks again)
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/story/one_take_full
+          key: darkfiles-full-take-${{ needs.plan.outputs.digest }}
+
+  # 3. Whisper split + encrypted delivery - no secret, no network for Gemini; no render.
+  split:
+    needs: [plan, narration]
+    if: always() && needs.plan.result == 'success' && (needs.narration.result == 'success' || needs.narration.result == 'skipped')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write          # only used by the last step: push the ENCRYPTED delivery to its own darkfiles-deliveries branch
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: true }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - uses: actions/cache/restore@v4
+        with:
+          path: .cache/story/one_take_full
+          key: darkfiles-full-take-${{ needs.plan.outputs.digest }}
+      - name: Free tools (pinned versions from nfp/setup)
+        run: python3 -m pip install -r nfp/setup/requirements.txt numpy
+      - name: Whisper - cut the take into the 56 lines, word times per line
+        run: python3 -B "$PROJECT/tools/one_take_full.py" split /tmp/deliver/pack
+      - name: Encrypted delivery (only the director's session can open it; nothing readable is published)
+        if: always()
+        env:
+          DELIVERY_PUBKEY: |
+            -----BEGIN PUBLIC KEY-----
+            MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAsLHYCnB1J5gsFSvKXfje
+            agU9KuRimqypts+y86IhSoet/ZMOcw+/gMEqHoT4fFkbSghR7277sKJjDjz4bpJv
+            NGuLIsi+G8DsrAiWod6Uo6/2JrGwn1Q0NHpiwwpM/LkYU/mi9N5Xeov5E/sTv0t5
+            8jNIEERSh8wN0Iv10I5cvEDJWbE9nESvfrn66EY09jXkwLWY5ZHW4F9xYO2XR7JV
+            jTynzC2t8MYZb1NvZ72ffzwLa/RzMRf96O3DesbnZeNmBPPTCD+9o81q2xi8OGb9
+            IEKEUAGtCc/Pi+E/EwHbPoYpS31Evqs4reMalhLrujrOtausNsKlapCQE6ZFfz6L
+            gNNl9PMnP385SZSfUvMzMkiPA8Obf5bOdGgcfXiUx96wwAAhoh1l9tusab3FVXnQ
+            vv8emchHM5t2J8xeM54QWXrqpStPRsEWHadYTtaVSY4gJPyt63HSsqiUglzcpU7W
+            cYTr3Rfmo6HD3J0HC5JgX0XtyJCRiu00GxhFX6WjvRSbAgMBAAE=
+            -----END PUBLIC KEY-----
+        run: |
+          D="${{ needs.plan.outputs.digest }}"
+          mkdir -p /tmp/deliver/pack
+          # the raw take too: if the cut failed, the director still has the narration (no second request needed)
+          [ -f ".cache/story/one_take_full/$D.wav" ] && cp ".cache/story/one_take_full/$D.wav" /tmp/deliver/pack/take_raw.wav || true
+          [ -f ".cache/story/one_take_full/$D.json" ] && cp ".cache/story/one_take_full/$D.json" /tmp/deliver/pack/take_info.json || true
+          ls -la /tmp/deliver/pack
+          [ -n "$(ls -A /tmp/deliver/pack)" ] || { echo "nothing to deliver"; exit 0; }
+          tar -C /tmp/deliver/pack -cf /tmp/deliver/pack.tar .
+          printf '%s\n' "$DELIVERY_PUBKEY" > /tmp/deliver/pub.pem
+          openssl rand -hex 32 > /tmp/deliver/k.bin
+          openssl enc -aes-256-cbc -pbkdf2 -iter 100000 -salt -in /tmp/deliver/pack.tar -out /tmp/deliver/pack.tar.enc -pass file:/tmp/deliver/k.bin
+          openssl pkeyutl -encrypt -pubin -inkey /tmp/deliver/pub.pem -pkeyopt rsa_padding_mode:oaep -in /tmp/deliver/k.bin -out /tmp/deliver/k.bin.enc
+          rm -f /tmp/deliver/k.bin /tmp/deliver/pack.tar
+          (cd /tmp/deliver && split -b 90M -d -a 2 pack.tar.enc pack.tar.enc.part- && rm pack.tar.enc && sha256sum pack.tar.enc.part-* > parts.sha256)
+          git config user.name "darkfiles-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout -q --orphan darkfiles-deliveries
+          git rm -rqf --cached .
+          git clean -fdxq
+          cp /tmp/deliver/pack.tar.enc.part-* /tmp/deliver/parts.sha256 /tmp/deliver/k.bin.enc .
+          git add pack.tar.enc.part-* parts.sha256 k.bin.enc
+          git commit -q -m "darkfiles-001-full narration, encrypted (run ${{ github.run_id }})"
+          git push -f origin darkfiles-deliveries

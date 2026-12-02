@@ -1,0 +1,104 @@
+{
+ "meta": {
+  "title": "Dark Files - Case File 001: The Unabomber (full episode)",
+  "lang": "en",
+  "format": "16:9",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "target_duration": 141.3
+ },
+ "voice": {
+  "voice": "Achird",
+  "style": "a young, warm male narrator telling a true-crime mystery late at night: close to the microphone and intimate, curious and quietly thrilled by every discovery, with suspense in the voice; natural and human, never dry and never theatrical; an unhurried pace with a short dramatic pause before each key revelation"
+ },
+ "audio": {
+  "lead_in_ms": 5000,
+  "gap_ms": 900,
+  "tail_ms": 3000
+ },
+ "subtitles": {
+  "mode": "karaoke"
+ },
+ "shots": "shots.js",
+ "chapters": [
+  {
+   "id": "c4",
+   "target_duration": 141.3,
+   "sentences": [
+    {
+     "id": "s35",
+     "text": "In Schenectady, New York, philosophy professor Linda Patrik already suspects her brother-in-law. The manifesto sounds familiar."
+    },
+    {
+     "id": "s36",
+     "text": "She asks her husband a question he does not want to hear: could your brother be the Unabomber?"
+    },
+    {
+     "id": "s37",
+     "text": "Her husband is David Kaczynski, Ted's younger brother."
+    },
+    {
+     "id": "s38",
+     "text": "Together they go through Ted's old letters and an essay from 1971. The ideas, the phrases, even some spellings look alike."
+    },
+    {
+     "id": "s38a",
+     "text": "Then a darker thought: twice they had sent Ted money, each time about two months before a bombing."
+    },
+    {
+     "id": "s39",
+     "text": "It is the hardest choice of his life. If he stays silent, more people may die. If he speaks, his brother could face death."
+    },
+    {
+     "id": "s40",
+     "text": "In early 1996, through a lawyer, the family takes its fears to the FBI. The FBI's language analysis does the rest: same author."
+    },
+    {
+     "id": "s41",
+     "text": "On April 3, 1996, agents surround a small cabin near Lincoln, Montana."
+    },
+    {
+     "id": "s42",
+     "text": "Inside: bomb parts, forty thousand pages of handwritten journals, and one bomb, finished and ready to mail."
+    },
+    {
+     "id": "s42a",
+     "text": "The FBI's analysis had been right: the letters and the manifesto came from the same man."
+    },
+    {
+     "id": "s43",
+     "text": "Seventeen years of hunting ended because a family recognized familiar words, and chose to speak."
+    },
+    {
+     "id": "s44",
+     "text": "In January 1998, Ted Kaczynski pleads guilty. On May 4, 1998, he is sentenced to four life terms plus thirty years."
+    },
+    {
+     "id": "s45",
+     "text": "He dies in federal prison in 2023."
+    },
+    {
+     "id": "s46",
+     "text": "David later says turning in his brother was painful, but the right thing to do."
+    },
+    {
+     "id": "s47",
+     "text": "We remember Hugh Scrutton, Thomas Mosser and Gilbert Murray, and everyone injured by these bombs."
+    },
+    {
+     "id": "s48",
+     "text": "Every criminal has a case. Every case tells a life story. Case File 001. Closed."
+    },
+    {
+     "id": "s49",
+     "text": "Who should be our next case? Tell us in the comments."
+    }
+   ]
+  }
+ ],
+ "timeline": {
+  "file": "timeline_c4.json",
+  "assets": "assets.json"
+ }
+}

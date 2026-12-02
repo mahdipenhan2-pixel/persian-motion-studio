@@ -1,0 +1,137 @@
+{
+ "schema": "nfp.mapmotion/1",
+ "id": "unabom-m29",
+ "mode": "final",
+ "window": {
+  "start": 4852,
+  "end": 4957
+ },
+ "labels": {
+  "lang": "en",
+  "year": null
+ },
+ "viewport": {
+  "bounds": {
+   "north": 50.5,
+   "south": 24.0,
+   "west": -126.0,
+   "east": -66.0
+  }
+ },
+ "points": [
+  {
+   "id": "d01",
+   "location": "d01",
+   "start": 4852,
+   "end": 4957,
+   "label": false
+  },
+  {
+   "id": "d02",
+   "location": "d02",
+   "start": 4852,
+   "end": 4957,
+   "label": false
+  },
+  {
+   "id": "d03",
+   "location": "d03",
+   "start": 4852,
+   "end": 4957,
+   "label": false
+  },
+  {
+   "id": "d04",
+   "location": "d04",
+   "start": 4852,
+   "end": 4957,
+   "label": false
+  },
+  {
+   "id": "d05",
+   "location": "d05",
+   "start": 4852,
+   "end": 4957,
+   "label": false
+  },
+  {
+   "id": "d06",
+   "location": "d06",
+   "start": 4852,
+   "end": 4957,
+   "label": false
+  },
+  {
+   "id": "d07",
+   "location": "d07",
+   "start": 4852,
+   "end": 4957,
+   "label": false
+  },
+  {
+   "id": "d08",
+   "location": "d08",
+   "start": 4852,
+   "end": 4957,
+   "label": false
+  },
+  {
+   "id": "d09",
+   "location": "d09",
+   "start": 4852,
+   "end": 4957,
+   "label": false
+  },
+  {
+   "id": "d10",
+   "location": "d10",
+   "start": 4852,
+   "end": 4957,
+   "label": false
+  },
+  {
+   "id": "d11",
+   "location": "d11",
+   "start": 4852,
+   "end": 4957,
+   "label": false
+  },
+  {
+   "id": "d12",
+   "location": "d12",
+   "start": 4852,
+   "end": 4957,
+   "label": false
+  },
+  {
+   "id": "d13",
+   "location": "d13",
+   "start": 4852,
+   "end": 4957,
+   "label": false
+  },
+  {
+   "id": "d14",
+   "location": "d14",
+   "start": 4852,
+   "end": 4957,
+   "label": false
+  },
+  {
+   "id": "d15",
+   "location": "d15",
+   "start": 4863,
+   "end": 4957,
+   "label": true
+  },
+  {
+   "id": "d16",
+   "location": "d16",
+   "start": 4875,
+   "end": 4957,
+   "label": true
+  }
+ ],
+ "routes": [],
+ "areas": []
+}

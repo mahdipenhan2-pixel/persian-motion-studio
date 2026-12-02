@@ -1,0 +1,38 @@
+{
+ "schema": "nfp.timeline/1",
+ "fps": 30,
+ "duration": 2878,
+ "mode": "final",
+ "tracks": [
+  {
+   "id": "pictures",
+   "kind": "visual"
+  },
+  {
+   "id": "over",
+   "kind": "overlay"
+  }
+ ],
+ "clips": [
+  {
+   "id": "lt-nu",
+   "track": "over",
+   "kind": "graphic",
+   "start": 1316,
+   "end": 1442,
+   "anchors": {
+    "start": [
+     "s5",
+     "w",
+     2
+    ],
+    "end": [
+     "s5",
+     "w",
+     11
+    ]
+   },
+   "ref": "graphics/lt-nu.json"
+  }
+ ]
+}

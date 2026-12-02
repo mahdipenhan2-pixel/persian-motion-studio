@@ -1,0 +1,95 @@
+{
+ "schema": "nfp.mapmotion/1",
+ "id": "unabom-m21",
+ "mode": "final",
+ "window": {
+  "start": 2555,
+  "end": 2789
+ },
+ "labels": {
+  "lang": "en",
+  "year": null
+ },
+ "viewport": {
+  "bounds": {
+   "north": 50.5,
+   "south": 24.0,
+   "west": -126.0,
+   "east": -66.0
+  }
+ },
+ "points": [
+  {
+   "id": "d01",
+   "location": "d01",
+   "start": 2555,
+   "end": 2789,
+   "label": false
+  },
+  {
+   "id": "d02",
+   "location": "d02",
+   "start": 2555,
+   "end": 2789,
+   "label": false
+  },
+  {
+   "id": "d03",
+   "location": "d03",
+   "start": 2555,
+   "end": 2789,
+   "label": false
+  },
+  {
+   "id": "d04",
+   "location": "d04",
+   "start": 2555,
+   "end": 2789,
+   "label": false
+  },
+  {
+   "id": "d05",
+   "location": "d05",
+   "start": 2605,
+   "end": 2789,
+   "label": true
+  },
+  {
+   "id": "d06",
+   "location": "d06",
+   "start": 2639,
+   "end": 2789,
+   "label": true
+  },
+  {
+   "id": "d07",
+   "location": "d07",
+   "start": 2665,
+   "end": 2789,
+   "label": true
+  },
+  {
+   "id": "d08",
+   "location": "d08",
+   "start": 2689,
+   "end": 2789,
+   "label": true
+  },
+  {
+   "id": "d09",
+   "location": "d09",
+   "start": 2707,
+   "end": 2789,
+   "label": true
+  },
+  {
+   "id": "d10",
+   "location": "d10",
+   "start": 2738,
+   "end": 2789,
+   "label": true
+  }
+ ],
+ "routes": [],
+ "areas": []
+}

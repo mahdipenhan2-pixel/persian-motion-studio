@@ -1,0 +1,629 @@
+{
+ "schema": "nfp.locations/1",
+ "locations": [
+  {
+   "id": "d01",
+   "kind": "city",
+   "point": {
+    "lat": 42.0565,
+    "lon": -87.6753
+   },
+   "datum": "WGS84",
+   "precision": "centroid",
+   "uncertainty_m": 5000,
+   "names": [
+    {
+     "text": "Evanston",
+     "lang": "en",
+     "type": "current"
+    }
+   ],
+   "sources": [
+    {
+     "type": "gazetteer",
+     "title": "GeoNames (city centre coordinates)",
+     "author": null,
+     "url": "https://www.geonames.org/",
+     "accessed": "2026-12-02",
+     "page": null,
+     "license": "CC BY 4.0",
+     "citation": null
+    }
+   ],
+   "reviewed": {
+    "by": "Dark Files production",
+    "date": "2026-12-02"
+   },
+   "confidence": {
+    "level": "high",
+    "reason": "city of a documented UNABOM device (FBI case history)"
+   },
+   "notes": "UNABOM device 1"
+  },
+  {
+   "id": "d02",
+   "kind": "city",
+   "point": {
+    "lat": 42.0565,
+    "lon": -87.6753
+   },
+   "datum": "WGS84",
+   "precision": "centroid",
+   "uncertainty_m": 5000,
+   "names": [
+    {
+     "text": "Evanston",
+     "lang": "en",
+     "type": "current"
+    }
+   ],
+   "sources": [
+    {
+     "type": "gazetteer",
+     "title": "GeoNames (city centre coordinates)",
+     "author": null,
+     "url": "https://www.geonames.org/",
+     "accessed": "2026-12-02",
+     "page": null,
+     "license": "CC BY 4.0",
+     "citation": null
+    }
+   ],
+   "reviewed": {
+    "by": "Dark Files production",
+    "date": "2026-12-02"
+   },
+   "confidence": {
+    "level": "high",
+    "reason": "city of a documented UNABOM device (FBI case history)"
+   },
+   "notes": "UNABOM device 2"
+  },
+  {
+   "id": "d03",
+   "kind": "city",
+   "point": {
+    "lat": 38.9531,
+    "lon": -77.4565
+   },
+   "datum": "WGS84",
+   "precision": "centroid",
+   "uncertainty_m": 5000,
+   "names": [
+    {
+     "text": "Dulles Airport",
+     "lang": "en",
+     "type": "current"
+    }
+   ],
+   "sources": [
+    {
+     "type": "gazetteer",
+     "title": "GeoNames (city centre coordinates)",
+     "author": null,
+     "url": "https://www.geonames.org/",
+     "accessed": "2026-12-02",
+     "page": null,
+     "license": "CC BY 4.0",
+     "citation": null
+    }
+   ],
+   "reviewed": {
+    "by": "Dark Files production",
+    "date": "2026-12-02"
+   },
+   "confidence": {
+    "level": "high",
+    "reason": "city of a documented UNABOM device (FBI case history)"
+   },
+   "notes": "UNABOM device 3"
+  },
+  {
+   "id": "d04",
+   "kind": "city",
+   "point": {
+    "lat": 42.2586,
+    "lon": -87.8406
+   },
+   "datum": "WGS84",
+   "precision": "centroid",
+   "uncertainty_m": 5000,
+   "names": [
+    {
+     "text": "Lake Forest",
+     "lang": "en",
+     "type": "current"
+    }
+   ],
+   "sources": [
+    {
+     "type": "gazetteer",
+     "title": "GeoNames (city centre coordinates)",
+     "author": null,
+     "url": "https://www.geonames.org/",
+     "accessed": "2026-12-02",
+     "page": null,
+     "license": "CC BY 4.0",
+     "citation": null
+    }
+   ],
+   "reviewed": {
+    "by": "Dark Files production",
+    "date": "2026-12-02"
+   },
+   "confidence": {
+    "level": "high",
+    "reason": "city of a documented UNABOM device (FBI case history)"
+   },
+   "notes": "UNABOM device 4"
+  },
+  {
+   "id": "d05",
+   "kind": "city",
+   "point": {
+    "lat": 40.7649,
+    "lon": -111.8421
+   },
+   "datum": "WGS84",
+   "precision": "centroid",
+   "uncertainty_m": 5000,
+   "names": [
+    {
+     "text": "Salt Lake City",
+     "lang": "en",
+     "type": "current"
+    }
+   ],
+   "sources": [
+    {
+     "type": "gazetteer",
+     "title": "GeoNames (city centre coordinates)",
+     "author": null,
+     "url": "https://www.geonames.org/",
+     "accessed": "2026-12-02",
+     "page": null,
+     "license": "CC BY 4.0",
+     "citation": null
+    }
+   ],
+   "reviewed": {
+    "by": "Dark Files production",
+    "date": "2026-12-02"
+   },
+   "confidence": {
+    "level": "high",
+    "reason": "city of a documented UNABOM device (FBI case history)"
+   },
+   "notes": "UNABOM device 5"
+  },
+  {
+   "id": "d06",
+   "kind": "city",
+   "point": {
+    "lat": 36.1447,
+    "lon": -86.8027
+   },
+   "datum": "WGS84",
+   "precision": "centroid",
+   "uncertainty_m": 5000,
+   "names": [
+    {
+     "text": "Nashville",
+     "lang": "en",
+     "type": "current"
+    }
+   ],
+   "sources": [
+    {
+     "type": "gazetteer",
+     "title": "GeoNames (city centre coordinates)",
+     "author": null,
+     "url": "https://www.geonames.org/",
+     "accessed": "2026-12-02",
+     "page": null,
+     "license": "CC BY 4.0",
+     "citation": null
+    }
+   ],
+   "reviewed": {
+    "by": "Dark Files production",
+    "date": "2026-12-02"
+   },
+   "confidence": {
+    "level": "high",
+    "reason": "city of a documented UNABOM device (FBI case history)"
+   },
+   "notes": "UNABOM device 6"
+  },
+  {
+   "id": "d07",
+   "kind": "city",
+   "point": {
+    "lat": 37.8716,
+    "lon": -122.2727
+   },
+   "datum": "WGS84",
+   "precision": "centroid",
+   "uncertainty_m": 5000,
+   "names": [
+    {
+     "text": "Berkeley",
+     "lang": "en",
+     "type": "current"
+    }
+   ],
+   "sources": [
+    {
+     "type": "gazetteer",
+     "title": "GeoNames (city centre coordinates)",
+     "author": null,
+     "url": "https://www.geonames.org/",
+     "accessed": "2026-12-02",
+     "page": null,
+     "license": "CC BY 4.0",
+     "citation": null
+    }
+   ],
+   "reviewed": {
+    "by": "Dark Files production",
+    "date": "2026-12-02"
+   },
+   "confidence": {
+    "level": "high",
+    "reason": "city of a documented UNABOM device (FBI case history)"
+   },
+   "notes": "UNABOM device 7"
+  },
+  {
+   "id": "d08",
+   "kind": "city",
+   "point": {
+    "lat": 37.8716,
+    "lon": -122.2727
+   },
+   "datum": "WGS84",
+   "precision": "centroid",
+   "uncertainty_m": 5000,
+   "names": [
+    {
+     "text": "Berkeley",
+     "lang": "en",
+     "type": "current"
+    }
+   ],
+   "sources": [
+    {
+     "type": "gazetteer",
+     "title": "GeoNames (city centre coordinates)",
+     "author": null,
+     "url": "https://www.geonames.org/",
+     "accessed": "2026-12-02",
+     "page": null,
+     "license": "CC BY 4.0",
+     "citation": null
+    }
+   ],
+   "reviewed": {
+    "by": "Dark Files production",
+    "date": "2026-12-02"
+   },
+   "confidence": {
+    "level": "high",
+    "reason": "city of a documented UNABOM device (FBI case history)"
+   },
+   "notes": "UNABOM device 8"
+  },
+  {
+   "id": "d09",
+   "kind": "city",
+   "point": {
+    "lat": 47.3073,
+    "lon": -122.2285
+   },
+   "datum": "WGS84",
+   "precision": "centroid",
+   "uncertainty_m": 5000,
+   "names": [
+    {
+     "text": "Boeing, Auburn",
+     "lang": "en",
+     "type": "current"
+    }
+   ],
+   "sources": [
+    {
+     "type": "gazetteer",
+     "title": "GeoNames (city centre coordinates)",
+     "author": null,
+     "url": "https://www.geonames.org/",
+     "accessed": "2026-12-02",
+     "page": null,
+     "license": "CC BY 4.0",
+     "citation": null
+    }
+   ],
+   "reviewed": {
+    "by": "Dark Files production",
+    "date": "2026-12-02"
+   },
+   "confidence": {
+    "level": "high",
+    "reason": "city of a documented UNABOM device (FBI case history)"
+   },
+   "notes": "UNABOM device 9"
+  },
+  {
+   "id": "d10",
+   "kind": "city",
+   "point": {
+    "lat": 42.278,
+    "lon": -83.7382
+   },
+   "datum": "WGS84",
+   "precision": "centroid",
+   "uncertainty_m": 5000,
+   "names": [
+    {
+     "text": "Ann Arbor",
+     "lang": "en",
+     "type": "current"
+    }
+   ],
+   "sources": [
+    {
+     "type": "gazetteer",
+     "title": "GeoNames (city centre coordinates)",
+     "author": null,
+     "url": "https://www.geonames.org/",
+     "accessed": "2026-12-02",
+     "page": null,
+     "license": "CC BY 4.0",
+     "citation": null
+    }
+   ],
+   "reviewed": {
+    "by": "Dark Files production",
+    "date": "2026-12-02"
+   },
+   "confidence": {
+    "level": "high",
+    "reason": "city of a documented UNABOM device (FBI case history)"
+   },
+   "notes": "UNABOM device 10"
+  },
+  {
+   "id": "d11",
+   "kind": "city",
+   "point": {
+    "lat": 38.5816,
+    "lon": -121.4944
+   },
+   "datum": "WGS84",
+   "precision": "centroid",
+   "uncertainty_m": 5000,
+   "names": [
+    {
+     "text": "Sacramento",
+     "lang": "en",
+     "type": "current"
+    }
+   ],
+   "sources": [
+    {
+     "type": "gazetteer",
+     "title": "GeoNames (city centre coordinates)",
+     "author": null,
+     "url": "https://www.geonames.org/",
+     "accessed": "2026-12-02",
+     "page": null,
+     "license": "CC BY 4.0",
+     "citation": null
+    }
+   ],
+   "reviewed": {
+    "by": "Dark Files production",
+    "date": "2026-12-02"
+   },
+   "confidence": {
+    "level": "high",
+    "reason": "city of a documented UNABOM device (FBI case history)"
+   },
+   "notes": "UNABOM device 11"
+  },
+  {
+   "id": "d12",
+   "kind": "city",
+   "point": {
+    "lat": 40.7608,
+    "lon": -111.891
+   },
+   "datum": "WGS84",
+   "precision": "centroid",
+   "uncertainty_m": 5000,
+   "names": [
+    {
+     "text": "Salt Lake City",
+     "lang": "en",
+     "type": "current"
+    }
+   ],
+   "sources": [
+    {
+     "type": "gazetteer",
+     "title": "GeoNames (city centre coordinates)",
+     "author": null,
+     "url": "https://www.geonames.org/",
+     "accessed": "2026-12-02",
+     "page": null,
+     "license": "CC BY 4.0",
+     "citation": null
+    }
+   ],
+   "reviewed": {
+    "by": "Dark Files production",
+    "date": "2026-12-02"
+   },
+   "confidence": {
+    "level": "high",
+    "reason": "city of a documented UNABOM device (FBI case history)"
+   },
+   "notes": "UNABOM device 12"
+  },
+  {
+   "id": "d13",
+   "kind": "city",
+   "point": {
+    "lat": 37.8735,
+    "lon": -122.4566
+   },
+   "datum": "WGS84",
+   "precision": "centroid",
+   "uncertainty_m": 5000,
+   "names": [
+    {
+     "text": "California",
+     "lang": "en",
+     "type": "current"
+    }
+   ],
+   "sources": [
+    {
+     "type": "gazetteer",
+     "title": "GeoNames (city centre coordinates)",
+     "author": null,
+     "url": "https://www.geonames.org/",
+     "accessed": "2026-12-02",
+     "page": null,
+     "license": "CC BY 4.0",
+     "citation": null
+    }
+   ],
+   "reviewed": {
+    "by": "Dark Files production",
+    "date": "2026-12-02"
+   },
+   "confidence": {
+    "level": "high",
+    "reason": "city of a documented UNABOM device (FBI case history)"
+   },
+   "notes": "UNABOM device 13"
+  },
+  {
+   "id": "d14",
+   "kind": "city",
+   "point": {
+    "lat": 41.3163,
+    "lon": -72.9223
+   },
+   "datum": "WGS84",
+   "precision": "centroid",
+   "uncertainty_m": 5000,
+   "names": [
+    {
+     "text": "New Haven",
+     "lang": "en",
+     "type": "current"
+    }
+   ],
+   "sources": [
+    {
+     "type": "gazetteer",
+     "title": "GeoNames (city centre coordinates)",
+     "author": null,
+     "url": "https://www.geonames.org/",
+     "accessed": "2026-12-02",
+     "page": null,
+     "license": "CC BY 4.0",
+     "citation": null
+    }
+   ],
+   "reviewed": {
+    "by": "Dark Files production",
+    "date": "2026-12-02"
+   },
+   "confidence": {
+    "level": "high",
+    "reason": "city of a documented UNABOM device (FBI case history)"
+   },
+   "notes": "UNABOM device 14"
+  },
+  {
+   "id": "d15",
+   "kind": "city",
+   "point": {
+    "lat": 40.864,
+    "lon": -74.2582
+   },
+   "datum": "WGS84",
+   "precision": "centroid",
+   "uncertainty_m": 5000,
+   "names": [
+    {
+     "text": "New Jersey",
+     "lang": "en",
+     "type": "current"
+    }
+   ],
+   "sources": [
+    {
+     "type": "gazetteer",
+     "title": "GeoNames (city centre coordinates)",
+     "author": null,
+     "url": "https://www.geonames.org/",
+     "accessed": "2026-12-02",
+     "page": null,
+     "license": "CC BY 4.0",
+     "citation": null
+    }
+   ],
+   "reviewed": {
+    "by": "Dark Files production",
+    "date": "2026-12-02"
+   },
+   "confidence": {
+    "level": "high",
+    "reason": "city of a documented UNABOM device (FBI case history)"
+   },
+   "notes": "UNABOM device 15"
+  },
+  {
+   "id": "d16",
+   "kind": "city",
+   "point": {
+    "lat": 38.5816,
+    "lon": -121.4944
+   },
+   "datum": "WGS84",
+   "precision": "centroid",
+   "uncertainty_m": 5000,
+   "names": [
+    {
+     "text": "Sacramento",
+     "lang": "en",
+     "type": "current"
+    }
+   ],
+   "sources": [
+    {
+     "type": "gazetteer",
+     "title": "GeoNames (city centre coordinates)",
+     "author": null,
+     "url": "https://www.geonames.org/",
+     "accessed": "2026-12-02",
+     "page": null,
+     "license": "CC BY 4.0",
+     "citation": null
+    }
+   ],
+   "reviewed": {
+    "by": "Dark Files production",
+    "date": "2026-12-02"
+   },
+   "confidence": {
+    "level": "high",
+    "reason": "city of a documented UNABOM device (FBI case history)"
+   },
+   "notes": "UNABOM device 16"
+  }
+ ]
+}

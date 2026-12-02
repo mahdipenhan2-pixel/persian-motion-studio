@@ -1,0 +1,110 @@
+{
+ "schema": "nfp.mapmotion.scene/1",
+ "id": "unabom-m26-scene",
+ "mode": "final",
+ "map": "unabom-m26",
+ "graticule": {
+  "show": false,
+  "step_deg": 10
+ },
+ "style": {
+  "preset": "documentary-dark",
+  "colors": {
+   "background": "#030406",
+   "land": "#121820",
+   "lakes": "#030406",
+   "coastline": "#3c4652",
+   "borders": "#262e38",
+   "point": "#ff2e3a",
+   "point_stroke": "#030406",
+   "route": "#e0222d",
+   "label": "#f1ece3"
+  }
+ },
+ "basemap": [
+  {
+   "id": "na",
+   "asset": "na",
+   "role": "land"
+  }
+ ],
+ "labels": {
+  "size": 34,
+  "weight": 700
+ },
+ "points": {
+  "d01": {
+   "marker": "dot",
+   "size": 24
+  },
+  "d02": {
+   "marker": "dot",
+   "size": 24
+  },
+  "d03": {
+   "marker": "dot",
+   "size": 24
+  },
+  "d04": {
+   "marker": "dot",
+   "size": 24
+  },
+  "d05": {
+   "marker": "dot",
+   "size": 24
+  },
+  "d06": {
+   "marker": "dot",
+   "size": 24
+  },
+  "d07": {
+   "marker": "dot",
+   "size": 24
+  },
+  "d08": {
+   "marker": "dot",
+   "size": 24
+  },
+  "d09": {
+   "marker": "dot",
+   "size": 24
+  },
+  "d10": {
+   "marker": "dot",
+   "size": 24
+  },
+  "d11": {
+   "marker": "dot",
+   "size": 24
+  },
+  "d12": {
+   "marker": "dot",
+   "size": 24
+  },
+  "d13": {
+   "marker": "dot",
+   "size": 24
+  },
+  "d14": {
+   "marker": "dot",
+   "size": 24
+  }
+ },
+ "camera": {
+  "keyframes": [
+   {
+    "frame": 3857,
+    "view": {
+     "full": true
+    }
+   },
+   {
+    "frame": 4117,
+    "view": {
+     "full": true
+    },
+    "ease": "linear"
+   }
+  ]
+ }
+}

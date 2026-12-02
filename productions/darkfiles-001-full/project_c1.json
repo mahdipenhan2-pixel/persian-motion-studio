@@ -1,0 +1,80 @@
+{
+ "meta": {
+  "title": "Dark Files - Case File 001: The Unabomber (full episode)",
+  "lang": "en",
+  "format": "16:9",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "target_duration": 95.93333333333334
+ },
+ "voice": {
+  "voice": "Achird",
+  "style": "a young, warm male narrator telling a true-crime mystery late at night: close to the microphone and intimate, curious and quietly thrilled by every discovery, with suspense in the voice; natural and human, never dry and never theatrical; an unhurried pace with a short dramatic pause before each key revelation"
+ },
+ "audio": {
+  "lead_in_ms": 5000,
+  "gap_ms": 900,
+  "tail_ms": 3000
+ },
+ "subtitles": {
+  "mode": "karaoke"
+ },
+ "shots": "shots.js",
+ "chapters": [
+  {
+   "id": "c1",
+   "target_duration": 95.93333333333334,
+   "sentences": [
+    {
+     "id": "s1",
+     "text": "May 1978. A package sits in a parking lot in Chicago. No one knows it is the first of sixteen."
+    },
+    {
+     "id": "s2",
+     "text": "For seventeen years, someone would send death in packages, and leave almost nothing behind."
+    },
+    {
+     "id": "s3",
+     "text": "This is Case File 001. The Unabomber. Told from both sides: the man who built the bombs, and the people hunting him."
+    },
+    {
+     "id": "s4",
+     "text": "It carries the return address of a professor at Northwestern University, so someone takes it back to him."
+    },
+    {
+     "id": "s5",
+     "text": "May 26. At Northwestern, a campus security officer opens it, and it explodes."
+    },
+    {
+     "id": "s6",
+     "text": "A year later, a second bomb at Northwestern injures a graduate student."
+    },
+    {
+     "id": "s7",
+     "text": "November 1979. A bomb in the cargo hold of American Airlines Flight 444 fills the cabin with smoke."
+    },
+    {
+     "id": "s8",
+     "text": "The device only partly works. The plane lands safely, and twelve people are treated for the smoke."
+    },
+    {
+     "id": "s9",
+     "text": "A bomb on an airliner is a federal crime. Now the FBI is in."
+    },
+    {
+     "id": "s10",
+     "text": "In 1980, the president of United Airlines opens a book at his home near Chicago. The book is a bomb."
+    },
+    {
+     "id": "s11",
+     "text": "Universities. Airlines. The investigators give the case a name: UNABOM."
+    }
+   ]
+  }
+ ],
+ "timeline": {
+  "file": "timeline_c1.json",
+  "assets": "assets.json"
+ }
+}

@@ -1,0 +1,112 @@
+{
+ "schema": "nfp.timeline/1",
+ "fps": 30,
+ "duration": 5025,
+ "mode": "final",
+ "tracks": [
+  {
+   "id": "pictures",
+   "kind": "visual"
+  },
+  {
+   "id": "over",
+   "kind": "overlay"
+  }
+ ],
+ "clips": [
+  {
+   "id": "m21",
+   "track": "pictures",
+   "kind": "map",
+   "start": 2555,
+   "end": 2789,
+   "anchors": {
+    "start": [
+     "s21",
+     0
+    ],
+    "end": [
+     "s21a",
+     0
+    ]
+   },
+   "ref": "maps/m21.clip.json"
+  },
+  {
+   "id": "m26",
+   "track": "pictures",
+   "kind": "map",
+   "start": 3857,
+   "end": 4118,
+   "anchors": {
+    "start": [
+     "s26",
+     0
+    ],
+    "end": [
+     "s26a",
+     0
+    ]
+   },
+   "ref": "maps/m26.clip.json"
+  },
+  {
+   "id": "m29",
+   "track": "pictures",
+   "kind": "map",
+   "start": 4852,
+   "end": 4957,
+   "anchors": {
+    "start": [
+     "s29",
+     0
+    ],
+    "end": [
+     "s29",
+     "w",
+     7
+    ]
+   },
+   "ref": "maps/m29.clip.json"
+  },
+  {
+   "id": "lt-montana",
+   "track": "over",
+   "kind": "graphic",
+   "start": 106,
+   "end": 257,
+   "anchors": {
+    "start": [
+     "s12",
+     "w",
+     6
+    ],
+    "end": [
+     "s12",
+     1
+    ]
+   },
+   "ref": "graphics/lt-montana.json"
+  },
+  {
+   "id": "lt-toll",
+   "track": "over",
+   "kind": "graphic",
+   "start": 4852,
+   "end": 4957,
+   "anchors": {
+    "start": [
+     "s29",
+     "w",
+     0
+    ],
+    "end": [
+     "s29",
+     "w",
+     7
+    ]
+   },
+   "ref": "graphics/lt-toll.json"
+  }
+ ]
+}

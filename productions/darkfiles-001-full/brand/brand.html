@@ -1,0 +1,139 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:I;src:url(fonts/inter-latin-400-normal.woff2)}@font-face{font-family:I;font-weight:700;src:url(fonts/inter-latin-700-normal.woff2)}@font-face{font-family:I;font-weight:800;src:url(fonts/inter-latin-800-normal.woff2)}
+html,body{margin:0;background:#000}#st{position:relative;width:1920px;height:1080px;overflow:hidden;background:#000;font-family:I}
+.abs{position:absolute}.cam{position:absolute;inset:0;transform-origin:50% 45%}
+#ext{left:0;top:-420px;width:1920px;height:1920px;background:url(logo_master.jpg) center/cover;filter:blur(30px) brightness(.32) saturate(.8)}
+#main{left:420px;top:0;width:1080px;height:1080px;background:url(logo_master.jpg) center/cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+#lamp{left:430px;top:-40px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(255,200,120,.55),rgba(255,170,90,0) 65%);mix-blend-mode:screen}
+#sweepbox{left:483px;top:337px;width:1000px;height:450px;overflow:hidden;-webkit-mask-image:radial-gradient(ellipse at center,#000 55%,transparent 75%)}
+#sweep{left:-500px;top:-200px;width:260px;height:900px;background:linear-gradient(90deg,transparent,rgba(255,240,220,.28),transparent);transform:rotate(18deg);mix-blend-mode:screen}
+#shade{left:0;top:0;width:1920px;height:1080px;background:linear-gradient(180deg,rgba(0,0,0,0) 62%,rgba(0,0,0,.88) 80%,rgba(0,0,0,.95))}
+.dust{width:4px;height:4px;border-radius:50%;background:rgba(255,230,200,.5)}
+.t{position:absolute;left:0;width:1920px;text-align:center;color:#eee}
+#cf{top:842px;font-weight:700;font-size:28px;letter-spacing:10px;color:#c0262d}
+#ti{top:880px;font-weight:800;font-size:76px;letter-spacing:6px;color:#f1ece2;text-shadow:0 4px 18px #000}
+#sl{top:990px;font-weight:400;font-size:31px;letter-spacing:2px;color:#b9b2a6;font-style:italic}
+#rule{left:760px;top:978px;height:2px;width:400px;background:#7a1a1e;transform-origin:50% 50%}
+#blk{inset:0;background:#000}
+/* CTA */
+#cta{inset:0;display:none}
+#logoc{left:580px;top:40px;width:760px;height:330px;background:url(logo_master.jpg) -20px -232px/800px 800px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(180deg,transparent,#000 10%,#000 88%,transparent);-webkit-mask-composite:source-in}
+#q{top:395px;font-weight:800;font-size:72px;letter-spacing:4px;color:#f1ece2;text-shadow:0 4px 18px #000}
+#q2{top:490px;font-size:34px;color:#c8c1b4;letter-spacing:1px}
+.tag{position:absolute;top:590px;width:330px;height:84px;border:4px solid #c0262d;color:#e8473f;font-weight:800;font-size:38px;letter-spacing:6px;display:flex;align-items:center;justify-content:center;background:rgba(10,5,5,.55);transform-origin:50% 50%}
+#fileline{top:712px;font-size:24px;letter-spacing:6px;color:#8d867b;font-weight:700}
+
+#mid{inset:0;display:none}
+#folder{left:610px;top:170px;width:700px;height:520px;transform-origin:50% 60%}
+#mlogo{left:56px;top:40px;width:280px;height:125px;background:url(logo_master.jpg) -14px -88px/290px 290px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 10%,#000 88%,transparent)}
+.ms{position:absolute;top:760px;width:250px;height:62px;border:3px solid #c0262d;color:#e8473f;font-weight:800;font-size:28px;letter-spacing:5px;display:flex;align-items:center;justify-content:center;background:rgba(10,5,5,.6)}
+#sub{position:absolute;left:0;width:1920px;top:930px;text-align:center;font-weight:700;font-size:40px;color:#fff;text-shadow:0 2px 6px #000,0 0 3px #000}
+#sub .w{opacity:.55}#sub .on{opacity:1;color:#fff;background:#c0262d;border-radius:4px;padding:0 6px}
+
+#i2{inset:0;display:none;overflow:hidden}
+#wall{left:0;top:0;width:1920px;height:1080px;background:url(wall_text.jpg) center/cover}
+#wlamp{left:1110px;top:-20px;width:300px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(255,205,140,.5),rgba(255,180,100,0) 65%);mix-blend-mode:screen}
+#plateL{left:50px;top:360px;width:1010px;height:400px;background:#050404;filter:blur(26px)}
+#plateR{left:1175px;top:370px;width:745px;height:350px;background:#040404;filter:blur(26px)}
+#lg2{left:110px;top:388px;width:880px;height:398px;background:url(logo_master.jpg) -56px -299px/957px 957px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(180deg,transparent,#000 9%,#000 90%,transparent);-webkit-mask-composite:source-in}
+#lg2s{left:96px;top:345px;width:908px;height:470px;overflow:hidden}
+#sw2{left:-400px;top:-150px;width:220px;height:800px;background:linear-gradient(90deg,transparent,rgba(255,240,220,.26),transparent);transform:rotate(18deg);mix-blend-mode:screen}
+.r2{position:absolute;left:1180px;width:700px;text-align:center}
+#c2a{top:395px;font-weight:700;font-size:36px;letter-spacing:10px;color:#c0262d}
+#c2b{top:445px;font-weight:800;font-size:110px;letter-spacing:2px;color:#f1ece2;text-shadow:0 4px 20px #000}
+#c2c{top:585px;font-weight:700;font-size:40px;letter-spacing:7px;color:#e6dfd2}
+#c2r{left:1330px;top:650px;width:400px;height:3px;background:#7a1a1e}
+#c2s{position:absolute;left:110px;width:880px;top:800px;text-align:center;font-size:30px;font-style:italic;color:#cfc7b9;text-shadow:0 2px 8px #000}
+</style></head><body><div id="st">
+<div class="cam" id="cam"><div class="abs" id="ext"></div><div class="abs" id="main"></div><div class="abs" id="lamp"></div>
+<div class="abs" id="sweepbox"><div class="abs" id="sweep"></div></div><div id="dusts"></div></div>
+<div class="abs" id="shade"></div>
+<div class="t" id="cf"></div><div class="t" id="ti"></div><div class="abs" id="rule"></div><div class="t" id="sl"></div>
+<div class="abs" id="cta"><div class="abs" id="logoc"></div><div class="t" id="q"></div><div class="t" id="q2"></div>
+<div class="tag" id="g1" style="left:405px">SUBSCRIBE</div><div class="tag" id="g2" style="left:795px">LIKE</div><div class="tag" id="g3" style="left:1185px">COMMENT</div>
+<div class="t" id="fileline">DARK FILES · NEW CASE FILES</div></div>
+<div class="abs" id="mid"><div class="abs" id="mlogo"></div>
+<svg class="abs" id="folder" viewBox="0 0 700 520"><path d="M20 60h220l30 -36h410v470H20z" fill="#b08a4e" stroke="#000" stroke-width="5"/><rect x="20" y="70" width="660" height="424" fill="#c9a463" stroke="#000" stroke-width="5"/>
+<text x="60" y="130" font-family="I" font-weight="800" font-size="34" letter-spacing="6" fill="#2a1e10">FBI · UNABOM</text><text x="60" y="172" font-family="I" font-weight="700" font-size="24" letter-spacing="4" fill="#4a3a22">1978 — 1995</text>
+<rect x="430" y="110" width="210" height="260" fill="#1a1714" stroke="#000" stroke-width="4"/><path d="M535 150c-48 0-70 38-70 86 0 30 10 54 22 70h96c12-16 22-40 22-70 0-48-22-86-70-86z" fill="#050505"/><path d="M470 370c6-42 32-64 65-64s59 22 65 64z" fill="#050505"/><text x="535" y="262" text-anchor="middle" font-family="I" font-weight="800" font-size="90" fill="#c0262d" id="qm">?</text>
+<line x1="60" y1="230" x2="390" y2="230" stroke="#6e5530" stroke-width="3"/><line x1="60" y1="270" x2="360" y2="270" stroke="#6e5530" stroke-width="3"/><line x1="60" y1="310" x2="380" y2="310" stroke="#6e5530" stroke-width="3"/>
+<g id="unk" transform="translate(300 430) rotate(-8)"><rect x="-235" y="-40" width="470" height="80" fill="none" stroke="#a3191f" stroke-width="6"/><text x="0" y="16" text-anchor="middle" font-family="I" font-weight="800" font-size="40" letter-spacing="6" fill="#a3191f">SUBJECT: UNKNOWN</text></g></svg>
+<div class="ms" id="m1" style="left:555px">SUBSCRIBE</div><div class="ms" id="m2" style="left:835px">LIKE</div><div class="ms" id="m3" style="left:1115px">COMMENT</div>
+<div id="sub"></div></div>
+<div class="abs" id="i2"><div class="abs" id="wallcam" style="inset:0;transform-origin:30% 45%"><div class="abs" id="wall"></div><div class="abs" id="wlamp"></div><div class="abs" id="plateL"></div><div class="abs" id="plateR"></div></div>
+<div class="abs" id="lg2"></div><div class="abs" id="lg2s"><div class="abs" id="sw2"></div></div>
+<div class="r2" id="c2a"></div><div class="r2" id="c2b"></div><div class="r2" id="c2c"></div><div class="abs" id="c2r"></div><div id="c2s"></div><div id="dusts2"></div></div>
+<div class="abs" id="blk"></div></div>
+<script>
+const $=id=>document.getElementById(id);
+let s=7;const rnd=()=>{s=(s*16807)%2147483647;return s/2147483647};
+const D=[];for(let i=0;i<46;i++){const d=document.createElement('div');d.className='abs dust';$('dusts').appendChild(d);D.push({d,x:rnd()*1920,y:rnd()*1080,v:6+rnd()*14,p:rnd()*6,a:.25+rnd()*.6})}
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2,ramp=(t,a,b)=>ease(cl((t-a)/(b-a)));
+const typed=(txt,t,t0,cps)=>txt.slice(0,Math.max(0,Math.floor((t-t0)*cps)));
+const SLOGAN='Every Criminal Has a Case. Every Case Tells a Life Story.';
+let MODE='int',INFO={file:'CASE FILE 001',ch:'CHAPTER 02',title:'THE MAN IN THE WOODS'},DUR=5;
+function common(t,blkIn,blkOut){
+  D.forEach(o=>{o.d.style.left=(o.x+Math.sin(t*.6+o.p)*20)+'px';o.d.style.top=((o.y-t*o.v)%1080+1080)%1080+'px';o.d.style.opacity=o.a*(.6+.4*Math.sin(t*2+o.p))});
+  $('lamp').style.opacity=.75+.18*Math.sin(t*9.1)*Math.sin(t*3.7)+(Math.sin(t*23)>0.97?-.4:0);
+  $('blk').style.opacity=Math.max(1-ramp(t,0,blkIn),ramp(t,DUR-blkOut,DUR));
+}
+function setInt(t){
+  if(MODE==='int'){
+    $('cta').style.display='none';$('i2').style.display='none';$('main').style.opacity=1;$('ext').style.filter='';
+    $('cam').style.transform=`scale(${1.10-0.07*ramp(t,0,DUR)}) translateY(${-10*ramp(t,0,DUR)}px)`;
+    $('sweep').style.left=(-500+1700*ramp(t,0.9,2.1))+'px';
+    $('cf').textContent=INFO.file+(INFO.ch?'   ·   '+INFO.ch:''); $('cf').style.opacity=ramp(t,1.5,2.0); $('cf').style.letterSpacing=(16-6*ramp(t,1.5,2.4))+'px';
+    $('ti').textContent=typed(INFO.title,t,2.0,20); 
+    $('rule').style.transform=`scaleX(${ramp(t,2.6,3.3)})`;
+    $('sl').textContent=SLOGAN; $('sl').style.opacity=ramp(t,3.0,3.6);
+    common(t,0.7,0.6);
+  } else {
+    $('cta').style.display='block';['cf','ti','sl','rule'].forEach(k=>$(k).style.opacity=0);
+    $('main').style.opacity=1-ramp(t,0.2,1.4);$('ext').style.filter=`blur(30px) brightness(${.32-.12*ramp(t,0.2,1.4)}) saturate(.8)`;
+    $('cam').style.transform=`scale(${1.04+0.04*ramp(t,0,DUR)})`;
+    $('logoc').style.opacity=ramp(t,0.8,1.8);$('logoc').style.transform=`scale(${1.06-0.06*ramp(t,0.8,2.2)})`;
+    $('sweep').style.left='-600px';
+    $('q').textContent=typed('WHO SHOULD BE THE NEXT CASE?',t,2.2,22);
+    $('q2').textContent='Which case should we investigate next?';$('q2').style.opacity=ramp(t,3.8,4.5);
+    [['g1',5.2],['g2',5.9],['g3',6.6]].forEach(([k,a])=>{const p=cl((t-a)/.18);$(k).style.opacity=p>0?1:0;$(k).style.transform=`scale(${1.9-0.9*ease(p)}) rotate(${-4+(k==='g2'?3:0)}deg)`});
+    $('fileline').style.opacity=ramp(t,7.6,8.4);
+    // end-screen room: from 10 s the block glides up and shrinks, freeing the lower 60% for YouTube's elements
+    const u=ramp(t,10,11.2);
+    $('cta').style.transform=`scale(${1-0.42*u})`;$('cta').style.transformOrigin='50% 3%';
+    common(t,0.8,1.2);
+  }
+}
+
+const MW=[['Seventeen',0.45],['years.',0.85],['Three',1.45],['victims.',1.8],['No',2.45],['one',2.65],['knew',2.85],['who',3.15],['was',3.35],['behind',3.55],['it.',3.9],['Subscribe,',4.5],['and',5.1],['stay',5.3],['for',5.55],['the',5.7],['next',5.85],['file.',6.15]];
+function setMid(t){
+  $('cta').style.display='none';$('mid').style.display='block';['cf','ti','sl','rule'].forEach(k=>$(k).style.opacity=0);
+  $('main').style.opacity=0;$('ext').style.filter='blur(30px) brightness(.2) saturate(.7)';$('sweep').style.left='-600px';
+  $('cam').style.transform=`scale(${1.04+0.03*ramp(t,0,DUR)})`;
+  const f=ramp(t,0.2,1.1);$('folder').style.opacity=f;$('folder').style.transform=`translateY(${60*(1-f)}px) rotate(${-2+2*f}deg) scale(${1+0.04*ramp(t,1.1,DUR)})`;
+  const u=cl((t-2.45)/.16);$('unk').style.opacity=u>0?1:0;$('unk').setAttribute('transform',`translate(300 430) rotate(-8) scale(${1.8-0.8*ease(u)})`);
+  $('qm').style.opacity=.55+.45*Math.abs(Math.sin(t*2.2));
+  $('mlogo').style.opacity=ramp(t,0.6,1.4);
+  [['m1',4.5],['m2',4.85],['m3',5.2]].forEach(([k,a])=>{const p=cl((t-a)/.16);$(k).style.opacity=p>0?1:0;$(k).style.transform=`scale(${1.8-0.8*ease(p)}) rotate(${k==='m2'?-2:-5}deg)`});
+  let line=t<4.3?MW.filter(w=>w[1]<4.3):MW.filter(w=>w[1]>=4.3);
+  $('sub').innerHTML=t>0.35&&t<6.9?line.map(([w,a],i)=>{const nx=(line[i+1]||[0,a+0.5])[1];return `<span class="${t>=a&&t<nx?'on':'w'}">${w}</span>`}).join(' '):'';
+  common(t,0.5,0.7);
+}
+window.setup=(m,info,dur)=>{MODE=m;if(info)INFO=info;DUR=dur;};
+
+function setI2(t){
+  ['cta','mid'].forEach(k=>$(k).style.display='none');$('i2').style.display='block';['cf','ti','sl','rule'].forEach(k=>$(k).style.opacity=0);
+  $('wallcam').style.transform=`scale(${1.0+0.05*ramp(t,0,DUR)}) translateX(${-12*ramp(t,0,DUR)}px)`;
+  $('wlamp').style.opacity=.8+.15*Math.sin(t*8.3)*Math.sin(t*3.1);
+  $('plateL').style.opacity=1;$('plateR').style.opacity=1;
+  const lg=ramp(t,0.25,1.0);$('lg2').style.opacity=lg;$('lg2').style.transform=`scale(${1.04-0.04*lg})`;
+  $('sw2').style.left=(-400+1500*ramp(t,0.9,2.0))+'px';
+  const [a,b,c]=[INFO.file.replace('CASE FILE','CASE'),INFO.ch,INFO.title];
+  $('c2a').textContent=a;$('c2a').style.opacity=ramp(t,1.2,1.7);
+  $('c2b').textContent=b;$('c2b').style.opacity=ramp(t,1.5,2.0);$('c2b').style.transform=`translateY(${14*(1-ramp(t,1.5,2.1))}px)`;
+  $('c2c').textContent=typed(c,t,2.1,22);
+  $('c2r').style.transform=`scaleX(${ramp(t,2.3,3.0)})`;
+  $('c2s').textContent=SLOGAN;$('c2s').style.opacity=ramp(t,2.6,3.2);
+  common(t,0.5,0.55);
+}
+window.setT=t=>MODE==='mid'?setMid(t):MODE==='i2'?setI2(t):setInt(t);
+</script></body></html>

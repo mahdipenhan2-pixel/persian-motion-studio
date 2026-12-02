@@ -1,0 +1,38 @@
+{
+ "schema": "nfp.timeline/1",
+ "fps": 30,
+ "duration": 4239,
+ "mode": "final",
+ "tracks": [
+  {
+   "id": "pictures",
+   "kind": "visual"
+  },
+  {
+   "id": "over",
+   "kind": "overlay"
+  }
+ ],
+ "clips": [
+  {
+   "id": "lt-ny",
+   "track": "over",
+   "kind": "graphic",
+   "start": 41,
+   "end": 185,
+   "anchors": {
+    "start": [
+     "s35",
+     "w",
+     1
+    ],
+    "end": [
+     "s35",
+     "w",
+     9
+    ]
+   },
+   "ref": "graphics/lt-ny.json"
+  }
+ ]
+}

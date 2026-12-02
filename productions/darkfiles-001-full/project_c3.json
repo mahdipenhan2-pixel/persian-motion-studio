@@ -1,0 +1,60 @@
+{
+ "meta": {
+  "title": "Dark Files - Case File 001: The Unabomber (full episode)",
+  "lang": "en",
+  "format": "16:9",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "target_duration": 64.13333333333334
+ },
+ "voice": {
+  "voice": "Achird",
+  "style": "a young, warm male narrator telling a true-crime mystery late at night: close to the microphone and intimate, curious and quietly thrilled by every discovery, with suspense in the voice; natural and human, never dry and never theatrical; an unhurried pace with a short dramatic pause before each key revelation"
+ },
+ "audio": {
+  "lead_in_ms": 5000,
+  "gap_ms": 900,
+  "tail_ms": 3000
+ },
+ "subtitles": {
+  "mode": "karaoke"
+ },
+ "shots": "shots.js",
+ "chapters": [
+  {
+   "id": "c3",
+   "target_duration": 64.13333333333334,
+   "sentences": [
+    {
+     "id": "s29a",
+     "text": "Seventeen years. Three victims. No one knew who was behind it. Subscribe, and stay for the next file."
+    },
+    {
+     "id": "s30",
+     "text": "Then, in June 1995, the bomber writes to the newspapers."
+    },
+    {
+     "id": "s31",
+     "text": "Publish my manifesto, thirty-five thousand words, he says, and I will stop killing."
+    },
+    {
+     "id": "s32",
+     "text": "Inside the FBI, the debate is hard. Giving in to a killer is dangerous. But somewhere, someone might recognize his voice."
+    },
+    {
+     "id": "s32a",
+     "text": "First, on August 2, both papers print three thousand words of excerpts."
+    },
+    {
+     "id": "s33",
+     "text": "The Attorney General and the FBI agree. On September 19, 1995, The Washington Post prints it, with The New York Times sharing the cost."
+    },
+    {
+     "id": "s34",
+     "text": "Across the country, people read it. Thousands suggest possible suspects. One name will be different."
+    }
+   ]
+  }
+ ]
+}
