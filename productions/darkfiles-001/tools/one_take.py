@@ -200,8 +200,7 @@ def cmd_split(proj, ch, tts):
 
     from faster_whisper import WhisperModel
     model = WhisperModel("small", device="cpu", compute_type="int8")
-    segs, _ = model.transcribe(str(fx), language=proj["meta"]["lang"], word_timestamps=True, beam_size=5,
-                               initial_prompt=" ".join(s["text"] for s in ch["sentences"][:4]))
+    segs, _ = model.transcribe(str(fx), language=proj["meta"]["lang"], word_timestamps=True, beam_size=5)
     heard = []
     for sg in segs:
         for w in sg.words or []:
