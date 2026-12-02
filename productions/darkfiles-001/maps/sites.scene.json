@@ -79,13 +79,13 @@
  "camera": {
   "keyframes": [
    {
-    "frame": 2299,
+    "frame": 2374,
     "view": {
      "full": true
     }
    },
    {
-    "frame": 2391,
+    "frame": 2470,
     "view": {
      "points": [
       "chicago",
@@ -100,7 +100,7 @@
     "ease": "linear"
    },
    {
-    "frame": 2483,
+    "frame": 2565,
     "view": {
      "points": [
       "chicago",

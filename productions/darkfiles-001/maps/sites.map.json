@@ -3,8 +3,8 @@
  "id": "unabom-sites",
  "mode": "final",
  "window": {
-  "start": 2299,
-  "end": 2484
+  "start": 2374,
+  "end": 2566
  },
  "labels": {
   "lang": "en",
@@ -22,38 +22,38 @@
   {
    "id": "chicago",
    "location": "chicago",
-   "start": 2299,
-   "end": 2484
+   "start": 2374,
+   "end": 2566
   },
   {
    "id": "nashville",
    "location": "nashville",
-   "start": 2320,
-   "end": 2484
+   "start": 2395,
+   "end": 2566
   },
   {
    "id": "berkeley",
    "location": "berkeley",
-   "start": 2347,
-   "end": 2484
+   "start": 2422,
+   "end": 2566
   },
   {
    "id": "slc",
    "location": "slc",
-   "start": 2372,
-   "end": 2484
+   "start": 2447,
+   "end": 2566
   },
   {
    "id": "sacramento",
    "location": "sacramento",
-   "start": 2407,
-   "end": 2484
+   "start": 2482,
+   "end": 2566
   },
   {
    "id": "newjersey",
    "location": "newjersey",
-   "start": 2437,
-   "end": 2484
+   "start": 2512,
+   "end": 2566
   }
  ],
  "routes": [
@@ -67,8 +67,8 @@
     "sacramento",
     "newjersey"
    ],
-   "start": 2299,
-   "end": 2437,
+   "start": 2374,
+   "end": 2512,
    "samples": 24
   }
  ],

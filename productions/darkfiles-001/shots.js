@@ -68,23 +68,48 @@ function bigCounter(S, name, value, x, y, t0, dur, label, color, fmt) { fmt = fm
 /* ---------- the criminal as a cutout puppet (his Flow parts sheet: head, torso, arms, legs) ----------
    joints: neck, shoulders, elbows, hips, knees; every joint is a Director part (data-p) that turns around its pivot */
 const JT = {"thigh_l": {"t": 68.0, "lt": 79.5, "jx": -28.5, "jy": 204, "uy": -14, "ly": -12, "base": -7.95}, "thigh_r": {"t": 41.5, "lt": 42.5, "jx": 29.0, "jy": 204, "uy": -14, "ly": -12, "base": 8.09}, "uarm_l": {"t": 33.0, "lt": 34.0, "jx": 0.5, "jy": 130, "uy": -16, "ly": -14, "base": 0}, "uarm_r": {"t": 34.0, "lt": 39.0, "jx": 0.0, "jy": 130, "uy": -16, "ly": -14, "base": 0}};
-function rigSVG(N, x, y, s) { const im = (k, ix, iy) => { const c = CAST["rig_" + k]; return `<image href="${c.src}" x="${ix}" y="${iy}" width="${c.w}" height="${c.h}"/>`; };
-  const limb = (id, tx, ty, up, lo) => { const j = JT[up];
-    return `<g transform="translate(${tx} ${ty})"><g transform="rotate(${j.base})"><g data-p="${N}-${id}"><g transform="translate(${j.jx} ${j.jy})"><g transform="rotate(${-j.base})"><g data-p="${N}-${id}2">${im(lo, -j.lt, j.ly)}</g></g></g>${im(up, -j.t, j.uy)}</g></g></g>`; };
+function rigSVG(N, x, y, s, only, extra) { const im = (k, ix, iy) => { const c = CAST["rig_" + k]; return `<image href="${c.src}" x="${ix}" y="${iy}" width="${c.w}" height="${c.h}"/>`; };
+  const limb = (id, tx, ty, up, lo, inHand) => { const j = JT[up];
+    return `<g transform="translate(${tx} ${ty})"><g transform="rotate(${j.base})"><g data-p="${N}-${id}"><g transform="translate(${j.jx} ${j.jy})"><g transform="rotate(${-j.base})"><g data-p="${N}-${id}2">${inHand || ""}${im(lo, -j.lt, j.ly)}</g></g></g>${im(up, -j.t, j.uy)}</g></g></g>`; };
   const hd = CAST.rig_head;
-  return `<g transform="translate(${x} ${y}) scale(${s})">${limb("legR", 66, 292, "thigh_l", "shin_l")}${limb("legL", 177, 292, "thigh_r", "shin_r")}
-    <g transform="translate(121 372)"><g data-p="${N}-body"><g transform="translate(-121 -372)">${im("torso", 0, 0)}</g></g></g>
-    ${limb("armR", 30, 88, "uarm_l", "farm_l")}${limb("armL", 214, 88, "uarm_r", "farm_r")}
-    <g transform="translate(121 40)"><g data-p="${N}-head">${im("head", -hd.w / 2, -hd.h + 18)}</g></g></g>`; }
+  const body = `${limb("legR", 66, 292, "thigh_l", "shin_l")}${limb("legL", 177, 292, "thigh_r", "shin_r")}
+    <g transform="translate(121 372)"><g data-p="${N}-body"><g transform="translate(-121 -372)">${im("torso", 0, 0)}</g></g></g>`;
+  const head = `<g transform="translate(121 40)"><g data-p="${N}-head">${im("head", -hd.w / 2, -hd.h + 18)}</g></g>`;
+  /* a small screwdriver held in the working fist (rotates with the forearm) */
+  const tool = `<path d="M2 196L2 246" stroke="#aab3bd" stroke-width="5" stroke-linecap="round"/><path d="M2 246l0 6" stroke="#dfe5ea" stroke-width="3"/>`;
+  const arms = `${extra || ""}${limb("armR", 30, 88, "uarm_l", "farm_l")}${limb("armL", 214, 88, "uarm_r", "farm_r", tool)}`;
+  const inner = only === "body" ? body + head : only === "arms" ? arms : body + arms + head;
+  return `<g transform="translate(${x} ${y}) scale(${s})">${inner}</g>`; }
 /* breathing for the whole shot */
 function rigBreath(S, N, t0, t1) { const e = S.q(N + "-body"); for (let t = t0; t < t1 - 1.6; t += 1.6) { S.D.key(e, "--sy", t, 1.012, 0.8, "sine.inOut"); S.D.key(e, "--sy", t + 0.8, 1, 0.8, "sine.inOut"); } }
-/* hands at work in front of the chest: shoulders forward, forearms bent, small repeated movements */
-function rigWork(S, N, t0, t1) { const q = (k) => S.q(N + "-" + k);
-  S.D.key(q("armR"), "--r", t0, 16, 0.7, "sine.inOut"); S.D.key(q("armL"), "--r", t0, -16, 0.7, "sine.inOut");
-  S.D.key(q("armR2"), "--r", t0, -100, 0.7, "sine.inOut"); S.D.key(q("armL2"), "--r", t0, 96, 0.7, "sine.inOut");
-  S.D.key(q("head"), "--r", t0, 6, 0.8, "sine.inOut"); let k = 0;
-  for (let t = t0 + 0.8; t < t1 - 0.6; t += 0.55, k++) { S.D.key(q("armR2"), "--r", t, k % 2 ? -100 : -86, 0.5, "sine.inOut"); S.D.key(q("armL2"), "--r", t + 0.05, k % 2 ? 96 : 110, 0.5, "sine.inOut"); }
-  for (let t = t0 + 1.6, d = 1; t < t1 - 1.4; t += 1.7, d = -d) S.D.key(q("head"), "--r", t, 6 + 4 * d, 1.2, "sine.inOut"); }
+/* two-joint arm: joint angles (deg, clockwise, 0 = hanging down) that put the fist on point h; out = -1 elbow to the left, +1 to the right */
+const RIG_SH = { armR: [30, 88], armL: [214, 88] }, RIG_FK = 0.68, RIG_L1 = 130, RIG_L2 = 178 * RIG_FK;   // forearms come toward the camera: drawn shorter
+function rigIK(side, h, out) { const [sx, sy] = RIG_SH[side], dx = h[0] - sx, dy = h[1] - sy;
+  const d = Math.min(Math.hypot(dx, dy), RIG_L1 + RIG_L2 - 1), th = Math.atan2(-dx, dy);
+  const al = Math.acos((RIG_L1 * RIG_L1 + d * d - RIG_L2 * RIG_L2) / (2 * RIG_L1 * d)), be = Math.acos((RIG_L2 * RIG_L2 + d * d - RIG_L1 * RIG_L1) / (2 * RIG_L2 * d));
+  const cand = [[th + al, th - be], [th - al, th + be]].map(([a, f]) => ({ a, f, ex: sx - RIG_L1 * Math.sin(a) }));
+  const c = cand.sort((p, q) => out * (q.ex - p.ex))[0]; const deg = (r) => r * 180 / Math.PI;
+  return [deg(c.a), deg(c.f - c.a)]; }
+function rigHand(S, N, side, t, h, dur, ease) { const [a, b] = rigIK(side, h, side === "armR" ? -1 : 1);
+  S.D.key(S.q(N + "-" + side), "--r", t, a, dur, ease || "sine.inOut"); S.D.key(S.q(N + "-" + side + "2"), "--r", t, b, dur, ease || "sine.inOut"); }
+/* at the bench: one hand holds the box, the other works on it with the screwdriver, picks a part off the desk and puts it in.
+   parts = [[name, [x, y]] ...] in the rig's own coordinates (drawn in the arms layer, under the fists) */
+const BOX_L = [84, 282], BOX_W = [150, 258];
+function rigBench(S, N, t0, t1, parts) { const q = (k) => S.q(N + "-" + k);
+  S.D.key(q("armR2"), "--sy", t0, RIG_FK, 0); S.D.key(q("armL2"), "--sy", t0, RIG_FK, 0);
+  rigHand(S, N, "armR", t0, BOX_L, 0); rigHand(S, N, "armL", t0, BOX_W, 0);
+  S.D.key(q("head"), "--y", t0, 7, 0); S.D.key(q("head"), "--r", t0, 3, 0);
+  let t = t0 + 0.25, k = 0, pi = 0; const tap = (n) => { for (let i = 0; i < n && t < t1 - 0.5; i++, k++) { rigHand(S, N, "armL", t, k % 2 ? BOX_W : [158, 270], 0.36); t += 0.4; } };
+  while (t < t1 - 0.6) {
+    tap(4); if (t > t1 - 2.2 || pi >= parts.length) { tap(99); break; }
+    const [pn, pp] = parts[pi++], grip = [pp[0], pp[1] - 14], e = S.q(pn);
+    rigHand(S, N, "armL", t, grip, 0.55); t += 0.75;                                     // reach and close the fist
+    S.D.key(e, "--x", t, BOX_W[0] - grip[0], 0.55, "sine.inOut"); S.D.key(e, "--y", t, BOX_W[1] - grip[1], 0.55, "sine.inOut");
+    rigHand(S, N, "armL", t, BOX_W, 0.55); t += 0.6;                                      // carry it to the box
+    S.D.key(e, "--y", t, BOX_W[1] - grip[1] + 22, 0.25, "power2.in"); S.D.key(e, "opacity", t, 0, 0.25, "power2.in"); t += 0.3; }
+  /* the holding hand only settles a little; the head follows the work */
+  for (let u = t0 + 0.9, d = 1; u < t1 - 1; u += 1.3, d = -d) rigHand(S, N, "armR", u, [BOX_L[0] + d, BOX_L[1] - d], 1.2);
+  for (let u = t0 + 1.2, d = 1; u < t1 - 1.2; u += 1.8, d = -d) S.D.key(q("head"), "--r", u, 3 + 2.5 * d, 1.4, "sine.inOut"); }
 
 /* ---------- shadow people: pure black puppets, round head, arms and legs (any number, fully coded) ---------- */
 const INK = "#000000", RIM = "#3b4656";
@@ -156,23 +181,35 @@ const LETTER = (x, y, w, h, rot, seed) => { let s = seed || 2; const r = () => (
   for (let i = 0; i < 13; i++) { let d = `M${x + 40} ${y + 80 + i * 50}`; for (let k = 0; k < 9; k++) d += `q${12 + r() * 14} ${-16 - r() * 10} ${30 + r() * 24} ${r() * 6 - 3}`; m += `<path d="${d}" stroke="#22303f" stroke-width="4" fill="none" opacity=".85"/>`; }
   return `<g transform="rotate(${rot} ${x + w / 2} ${y + h / 2})"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#ece3cc" stroke="#000" stroke-width="5"/>${m}</g>`; };
 
+/* ---------- soft cuts: every shot rises out of black and sinks back into black (applied after all shots) ----------
+   a cut on a new sentence breathes longer than a cut inside a sentence; o.fade = [in, out] overrides a shot. */
+const _shot = D.shot;
+D.shot = (o) => { const S = _shot(o); S.fadeSpec = o.fade || [
+  Array.isArray(o.a) && o.a.length === 2 ? 0.55 : typeof o.a === "number" ? 0 : 0.3,
+  Array.isArray(o.b) && o.b.length === 2 ? 0.4 : o.b === "end" ? 1.6 : 0.22]; return S; };
+function softCuts() { D.shots.forEach((S) => { const [fi, fo] = S.fadeSpec; const n = "blk-" + S.id;
+  S.layer(`<g data-p="${n}">${rect(-400, -400, 2720, 1880, "#000")}</g>`, 0); const e = S.q(n);
+  S.D.key(e, "opacity", S.t0, fi > 0 ? 1 : 0, 0);
+  if (fi > 0) S.D.key(e, "opacity", S.t0, 0, fi, "sine.out");
+  S.D.key(e, "opacity", S.t1 - fo, 1, fo, "sine.in"); }); }
+
 /* =================================== SHOTS =================================== */
 
 /* 1. Cold open: black, typewriter, case file number, stamp */
-D.shot({ id: "intro", a: 0, b: ["s1", 0], bg: { layers: [{ depth: 0, svg: BG("#030304") }] },
+D.shot({ id: "intro", a: 0, b: ["s1", 0], fade: [0, 1.1], bg: { layers: [{ depth: 0, svg: BG("#030304") }] },
   build(S) {
     S.layer(glow(960, 470, 900, 360, "#2a3446", .35), 0);
-    const t1 = typed(S, "t-brand", "DARK FILES", 960, 390, 120, "#e9e2d2", S.t0 + 0.35, 11, { ls: 26, w: 800 });
+    const t1 = typed(S, "t-brand", "DARK FILES", 960, 390, 120, "#e9e2d2", S.t0 + 0.3, 14, { ls: 26, w: 800 });
     S.layer(`<g transform="translate(560 0)"><g data-p="ul2"><g transform="translate(-560 0)">${rect(560, 425, 800, 4, PAL.red)}</g></g></g>`, 1);
     S.D.key(S.q("ul2"), "--sx", S.t0, 0, 0); S.D.key(S.q("ul2"), "--sx", t1, 1, 0.5, "power3.out");
-    const t2 = typed(S, "t-case", "CASE FILE 00_1", 960, 530, 54, PAL.paper, t1 + 0.35, 16, { ls: 14, w: 700 });
-    typed(S, "t-name", "THE UNABOMBER", 960, 640, 76, "#f2ece0", t2 + 0.25, 15, { ls: 16, w: 800 });
-    stamp(S, "st-class", "CLASSIFIED", 1360, 760, S.t1 - 0.75, -9, 58);
+    const t2 = typed(S, "t-case", "CASE FILE 00_1", 960, 530, 54, PAL.paper, t1 + 0.25, 20, { ls: 14, w: 700 });
+    const t3 = typed(S, "t-name", "THE UNABOMBER", 960, 640, 76, "#f2ece0", t2 + 0.15, 18, { ls: 16, w: 800 });
+    stamp(S, "st-class", "CLASSIFIED", 1360, 760, t3 + 0.35, -9, 58);
     S.layer(vign(.9), 1);
   } });
 
 /* 2. "...sending death through the mail." - a package under the lamp */
-D.shot({ id: "package", a: ["s1", 0], b: W("s2", 3), bg: { layers: [{ depth: 0.2, svg: DESK(1180) }] }, cam: { from: [0, 0, 0.02], to: [40, 30, 0.16] },
+D.shot({ id: "package", a: ["s1", 0], b: W("s2", 3), fade: [1.0, 0.22], bg: { layers: [{ depth: 0.2, svg: DESK(1180) }] }, cam: { from: [0, 0, 0.02], to: [40, 30, 0.16] },
   build(S) {
     S.layer(part("pkg", 980, 600, PACKAGE(980, 600, 1.25)), 0.6);
     S.layer(`<g data-p="lamp">${glow(1180, 330, 240, 120, PAL.amber, .45)}</g>`, 0.3); flicker(S, "lamp", S.t0, S.t1, 3);
@@ -239,13 +276,17 @@ D.shot({ id: "cabin", a: W("s5", 7), b: ["s6", 0], cam: { from: [0, 0, 0.08], to
 /* 10. inside: a former mathematics professor works by lamplight - the cutout puppet at his workbench */
 D.shot({ id: "inside", a: ["s6", 0], b: ["s7", 0], cam: { from: [0, 0, 0.04], to: [-50, -20, 0.2] },
   bg: { layers: [{ depth: 0.15, svg: `${BG("#0b0806")}${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => `<path d="M-200 ${80 + i * 100}H2120" stroke="#1a120c" stroke-width="40"/>`).join("")}${glow(760, 520, 760, 520, PAL.amber, .34)}` }] },
-  build(S) { S.layer(rigSVG("cr", 800, 232, 1.2), 0.55); rigBreath(S, "cr", S.t0, S.t1); rigWork(S, "cr", S.t0 + 0.3, S.t1);
+  build(S) { S.layer(rigSVG("cr", 800, 232, 1.2, "body"), 0.55); rigBreath(S, "cr", S.t0, S.t1);
     S.layer(`<path d="M-200 610H2120V1300H-200Z" fill="#140d08"/><path d="M-200 610H2120" stroke="#4a3220" stroke-width="8"/>
       <g transform="translate(946 572)"><rect x="-70" y="-10" width="140" height="50" fill="#6f4e2c" stroke="#000" stroke-width="5"/><path d="M-70 -10L-50 -30H90L70 -10Z" fill="#8a6237" stroke="#000" stroke-width="5"/></g>
       <path d="M850 610C890 585 910 630 940 602S1000 585 1030 610" stroke="#b33" stroke-width="4" fill="none"/><path d="M870 610c20-14 40 6 60-8" stroke="#3a6ea8" stroke-width="4" fill="none"/>
       ${[0, 1, 2, 3].map((i) => `<rect x="${330 + i * 60}" y="${580 - i * 6}" width="44" height="60" fill="#5a4630" stroke="#000" stroke-width="4"/>`).join("")}
-      <g transform="translate(640 580)"><path d="M-70 0H70L40 -60H-40Z" fill="#20262e" stroke="#000" stroke-width="5"/><path d="M0 -60V-200" stroke="#14181d" stroke-width="14"/></g>`, 0.6);
+      <g transform="translate(640 580)"><path d="M-70 0H70L40 -60H-40Z" fill="#20262e" stroke="#000" stroke-width="5"/><path d="M0 -60V-200" stroke="#14181d" stroke-width="14"/></g>`, 0.55);
     S.layer(`<g data-p="lmp">${glow(640, 530, 360, 220, PAL.amber, .55)}</g>`, 0.6); flicker(S, "lmp", S.t0, S.t1, 8);
+    const PIPE = part("cr-p1", 212, 300, `<rect x="198" y="293" width="30" height="15" rx="3" fill="#7d8790" stroke="#000" stroke-width="3"/><rect x="194" y="291" width="6" height="19" fill="#5d666e" stroke="#000" stroke-width="2"/><rect x="226" y="291" width="6" height="19" fill="#5d666e" stroke="#000" stroke-width="2"/>`);
+    const BATT = part("cr-p2", 246, 299, `<rect x="238" y="288" width="16" height="22" fill="#b8892e" stroke="#000" stroke-width="3"/><rect x="238" y="288" width="16" height="7" fill="#2a2a2a"/>`);
+    S.layer(rigSVG("cr", 800, 232, 1.2, "arms", PIPE + BATT), 0.55);
+    rigBench(S, "cr", S.t0, S.t1, [["cr-p1", [212, 300]], ["cr-p2", [246, 299]]]);
     S.layer(part("prof", 420, 150, text("FORMER MATH PROFESSOR", 420, 165, 40, PAL.paper, { ls: 8 })), 0); popIn(S, "prof", D.W("s6", 2));
     S.layer(vign(.92), 1); } });
 
@@ -287,7 +328,7 @@ D.shot({ id: "office78", a: W("s8", 7), b: ["s9", 0], cam: { from: [0, 0, 0.03],
   bg: { layers: [{ depth: 0.1, svg: `${BG("#070b11")}<rect x="1180" y="120" width="560" height="520" fill="#24405f"/>${[...Array(12)].map((_, i) => `<rect x="1180" y="${130 + i * 42}" width="560" height="18" fill="#0b121c"/>`).join("")}` },
                      { depth: 0.2, svg: `<g opacity=".55">${rain(60, 21, .5)}</g>` }, { depth: 0.35, svg: DESK(640).replace(BG(PAL.ink), "") }] },
   build(S) { S.layer(`<defs>${tint("tC", .8, .9, 1.1, .9)}</defs>`, 0);
-    S.layer(part("det", 1000, 1000, img("det_pockets", 1000, 1120, 900, { filter: "tC" })), 0.6); drift(S, "det", S.t0, S.t1, -20, 0, 1.03);
+    S.layer(part("det", 1460, 1000, img("det_pockets", 1460, 1120, 900, { filter: "tC" })), 0.6); drift(S, "det", S.t0, S.t1, -20, 0, 1.03);
     S.layer(`${NEWSPAPER(330, 540, 420, 260, "BOMB AT UNIVERSITY", -6)}`, 0.7);
     S.layer(vign(.9), 1); } });
 
@@ -382,8 +423,10 @@ D.shot({ id: "letters", a: ["s18", 0], b: ["s19", 0], bg: { layers: [{ depth: 0.
     S.layer(`<defs>${tint("tC", .8, .9, 1.1, .9)}</defs>`, 0); S.layer(vign(.9), 1); } });
 
 /* 27. outro: to be continued */
-D.shot({ id: "outro", a: ["s19", 0], b: "end", bg: { layers: [{ depth: 0, svg: BG("#030304") }] },
+D.shot({ id: "outro", a: ["s19", 0], b: "end", fade: [0.8, 1.6], bg: { layers: [{ depth: 0, svg: BG("#030304") }] },
   build(S) { S.layer(glow(960, 470, 900, 360, "#2a3446", .3), 0);
     const t1 = typed(S, "o1", "CASE FILE 00_1", 960, 470, 70, PAL.paper, S.t0 + 0.2, 14, { ls: 16 });
     typed(S, "o2", "TO BE CONTINUED...", 960, 590, 50, "#f2ece0", t1 + 0.4, 14, { ls: 12, w: 600 });
     stamp(S, "st-open", "CASE OPEN", 960, 760, S.t0 + 2.6, -6, 84); S.layer(vign(.9), 1); } });
+
+softCuts();

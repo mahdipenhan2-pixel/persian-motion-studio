@@ -6,15 +6,15 @@
   "width": 1920,
   "height": 1080,
   "fps": 30,
-  "target_duration": 140
+  "target_duration": 150
  },
  "voice": {
-  "voice": "Algenib",
-  "style": "a deep, warm, low male voice telling a true crime story in a quiet, intimate, serious tone; real and grounded, never theatrical; slow measured pace with tense pauses, like a seasoned investigator remembering the case late at night"
+  "voice": "Achird",
+  "style": "a young, warm male narrator telling a true-crime mystery late at night: close to the microphone and intimate, curious and quietly thrilled by every discovery, with suspense in the voice; natural and human, never dry and never theatrical; an unhurried pace with a short dramatic pause before each key revelation"
  },
  "audio": {
   "lead_in_ms": 5000,
-  "gap_ms": 650,
+  "gap_ms": 900,
   "tail_ms": 3000
  },
  "subtitles": {

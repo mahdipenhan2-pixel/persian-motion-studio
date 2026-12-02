@@ -1,10 +1,16 @@
 #!/bin/bash
-# DARK FILES - silent mode (no TTS, no music, no sound effects): NFP's synth_timing + silent_wav, Timeline resolve,
+# DARK FILES - build after the timing (silent mode: estimated timing; VOICED=1: the real narration timing).
+# Silent mode (no TTS, no music, no sound effects): NFP's synth_timing + silent_wav, Timeline resolve,
 # Map Motion bundle, shots, subtitles and composition with the unchanged NFP engines. Rendering is done by the caller.
 # Usage (from the repository root): silent_build.sh <build dir> <local gsap.min.js>
 set -euo pipefail
 P=productions/darkfiles-001; B="$1"; GSAP="$2"
-python3 -B $P/tools/silent_timing.py $P "$B"
+if [ "${VOICED:-0}" = "1" ]; then
+  # narrated: timing.json and narration.wav come from NFP's own prepare / Whisper / align (real word times)
+  test -f "$B/timing.json" && test -f "$B/narration.wav"
+else
+  python3 -B $P/tools/silent_timing.py $P "$B"
+fi
 python3 - "$B" <<'PY'
 import json, sys
 sys.path[:0] = ["nfp/film/engine", "scripts"]
