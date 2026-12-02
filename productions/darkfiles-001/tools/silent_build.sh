@@ -16,7 +16,7 @@ import json, sys
 sys.path[:0] = ["nfp/film/engine", "scripts"]
 import compose
 P, B = "productions/darkfiles-001", sys.argv[1]
-proj = json.load(open(f"{P}/project.json", encoding="utf-8")); timing = json.load(open(f"{B}/timing.json", encoding="utf-8"))
+proj = json.load(open(f"{P}/project.json", encoding="utf-8")); timing = compose.estimate_untimed(json.load(open(f"{B}/timing.json", encoding="utf-8")))  # same word times as compose
 json.dump(compose.words_data(proj, timing, float(proj["meta"]["target_duration"])), open(f"{B}/words.pre.json", "w"), indent=1)
 PY
 python3 -B nfp/timeline/cli.py resolve $P/timeline.json --words "$B/words.pre.json" --out "$B/timeline.resolved.json"
