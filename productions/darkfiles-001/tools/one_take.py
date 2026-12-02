@@ -230,8 +230,13 @@ def cmd_split(proj, ch, tts):
     for si in range(n - 1):
         end_i = heard[match[per[si][-1]]][2]
         start_j = heard[match[per[si + 1][0]]][1]
-        if start_j <= end_i:
-            sys.exit(f"sentence boundary {ch['sentences'][si]['id']}|{ch['sentences'][si + 1]['id']} overlaps; nothing written")
+        if start_j <= end_i:     # Whisper gave the two edge words touching / overlapping times: look ~0.3 s around them
+            a0, b0 = min(start_j, end_i) - 0.3, max(start_j, end_i) + 0.3
+            c = quietest_cut(x, rate, a0, b0)
+            print(f"  boundary {ch['sentences'][si]['id']}|{ch['sentences'][si + 1]['id']}: word times touch "
+                  f"({end_i:.2f}/{start_j:.2f} s) - cut at the quietest point {c:.2f} s in [{a0:.2f}, {b0:.2f}]")
+            cuts.append(c)
+            continue
         cuts.append(quietest_cut(x, rate, end_i, start_j))
     cuts.append(len(x) / rate)
     audio = CACHE / "audio"
