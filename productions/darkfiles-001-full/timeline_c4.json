@@ -1,7 +1,7 @@
 {
  "schema": "nfp.timeline/1",
  "fps": 30,
- "duration": 4239,
+ "duration": 4238,
  "mode": "final",
  "tracks": [
   {
@@ -18,8 +18,8 @@
    "id": "lt-ny",
    "track": "over",
    "kind": "graphic",
-   "start": 41,
-   "end": 185,
+   "start": 43,
+   "end": 159,
    "anchors": {
     "start": [
      "s35",

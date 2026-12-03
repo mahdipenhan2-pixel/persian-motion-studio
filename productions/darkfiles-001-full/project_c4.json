@@ -6,11 +6,11 @@
   "width": 1920,
   "height": 1080,
   "fps": 30,
-  "target_duration": 141.3
+  "target_duration": 141.26666666666668
  },
  "voice": {
-  "voice": "Achird",
-  "style": "a young, warm male narrator telling a true-crime mystery late at night: close to the microphone and intimate, curious and quietly thrilled by every discovery, with suspense in the voice; natural and human, never dry and never theatrical; an unhurried pace with a short dramatic pause before each key revelation"
+  "voice": "Charon",
+  "style": "a deep, calm, serious documentary narrator telling a true-crime case: low and steady, measured and unhurried, natural and human, never theatrical; clear precise pronunciation; a short pause between sentences and a slightly longer pause before each key fact. Pronounce Kaczynski as ka-ZIN-skee, Schenectady as skuh-NEK-tuh-dee, Scrutton as SKRUT-n, Mosser as MOSS-er, Patrik as PAT-rick, UNABOM as YOO-nuh-bom."
  },
  "audio": {
   "lead_in_ms": 5000,
@@ -24,7 +24,7 @@
  "chapters": [
   {
    "id": "c4",
-   "target_duration": 141.3,
+   "target_duration": 141.26666666666668,
    "sentences": [
     {
      "id": "s35",

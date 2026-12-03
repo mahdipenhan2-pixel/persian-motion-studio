@@ -5,7 +5,11 @@
 # Usage (from the repository root): build_full.sh <build dir> <local gsap.min.js>
 set -euo pipefail
 P=productions/darkfiles-001-full; B="$1"; GSAP="$2"
-python3 -B $P/tools/silent_timing_full.py $P "$B"
+if [ -n "${NARRATION:-}" ]; then   # voiced: the approved narration (one_take_full.py split delivery)
+  python3 -B $P/tools/voiced_timing_full.py $P "$B" "$NARRATION"
+else
+  python3 -B $P/tools/silent_timing_full.py $P "$B"
+fi
 python3 -B $P/tools/split_chapters.py $P "$B"
 python3 -B $P/tools/assemble_src.py $P
 python3 -B $P/tools/build_shots.py $P

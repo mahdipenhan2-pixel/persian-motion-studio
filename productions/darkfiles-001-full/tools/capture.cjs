@@ -5,7 +5,7 @@ const [page, out, fps, a, b] = process.argv.slice(2);
 let br;
 (async () => {
   br = await chromium.launch({ args: ['--disable-gpu', '--disable-dev-shm-usage', '--js-flags=--max-old-space-size=3072'] });
-  const p = await br.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 0.5 });   // 540p (zoom:0.5 stalls on this page)
+  const p = await br.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: +(process.env.DF_SCALE || 0.5) });   // 0.5 = 540p preview, 1 = 1080p final (zoom:0.5 stalls on this page)
   const errs = []; p.on('pageerror', e => errs.push(String(e).slice(0, 300))); p.on('crash', () => console.log('PAGE CRASH'));
   await p.route('**/*', r => r.request().url().startsWith('file:') ? r.continue() : r.abort());
   await p.goto('file://' + require('path').resolve(page), { waitUntil: 'domcontentloaded' });
@@ -19,7 +19,7 @@ let br;
   let n = 0;
   for (const t of ts) {
     await p.evaluate(t => { window.__timelines.main.seek(+t, false); }, t);   // return nothing: Playwright would try to serialise the timeline
-    await p.screenshot({ path: `${out}/${String(fps === 'list' ? n : Math.round(t * +fps)).padStart(5, '0')}.jpg`, type: 'jpeg', quality: 80, timeout: 60000 }); n++;
+    await p.screenshot({ path: `${out}/${String(fps === 'list' ? n : Math.round(t * +fps)).padStart(5, '0')}.jpg`, type: 'jpeg', quality: +(process.env.DF_JPEG || 80), timeout: 60000 }); n++;
   }
   if (errs.length) console.log('errors after', JSON.stringify(errs.slice(0, 5)));
   await br.close();

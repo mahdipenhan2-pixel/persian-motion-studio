@@ -333,7 +333,8 @@ function agentSVG(N, x, y, s, dir, hat) {
   const arm = (id) => `<g data-p="${N}-${id}"><path d="M-15 -8h30l-3 80h-24z" ${f}/><g transform="translate(0 70)"><g data-p="${N}-${id}2"><path d="M-12 -6h24l-2 66h-20z" ${f}/><ellipse cx="1" cy="66" rx="12" ry="14" ${f}/></g></g></g>`;
   const coat = `<path d="M-38 -170C-52 -150 -60 -60 -62 44L56 44C54 -60 48 -150 34 -170C20 -178 -24 -178 -38 -170Z" ${f}/><path d="M-10 -178L20 -182L30 -160L6 -150Z" ${f}/>`;
   const head = `<path d="M-8 -184h18v16h-18z" ${f}/><path d="M-22 -214C-22 -236 -8 -246 6 -246C22 -246 30 -232 30 -218L37 -206L30 -202C30 -188 18 -180 4 -180C-12 -180 -22 -192 -22 -214Z" ${f}/>
-    ${hat !== false ? `<path d="M-44 -232C-20 -238 30 -238 50 -230C46 -225 -38 -224 -44 -232Z" ${f}/><path d="M-22 -233C-22 -256 -12 -266 6 -266C26 -266 32 -256 30 -233Z" ${f}/>` : ""}`;
+    ${hat === "hood" ? `<path d="M-34 -176C-44 -206 -36 -248 4 -252C40 -252 50 -222 44 -196L34 -200C34 -226 22 -238 4 -238C-16 -238 -24 -222 -22 -196L-14 -170Z" ${f}/>`
+      : hat !== false ? `<path d="M-44 -232C-20 -238 30 -238 50 -230C46 -225 -38 -224 -44 -232Z" ${f}/><path d="M-22 -233C-22 -256 -12 -266 6 -266C26 -266 32 -256 30 -233Z" ${f}/>` : ""}`;
   return `<defs>${AG_FILTER}</defs><g data-p="${N}"><g transform="translate(${x} ${y}) scale(${dir * s} ${s})" filter="url(#agRim)"><g data-p="${N}-bob">
     <g transform="translate(-6 -150)">${arm("aB")}</g><g transform="translate(-8 0)">${leg("lB")}</g>${coat}<g transform="translate(8 0)">${leg("lF")}</g>${head}<g transform="translate(8 -150)">${arm("aF")}</g></g></g></g>`; }
 /* a flashlight beam held in the front hand (drawn under the agent) */
@@ -344,11 +345,13 @@ const KT = { chairX: 1200, edge: 700 };
 function kitchenFront(id) { return `<defs><clipPath id="${id}"><polygon points="586,696 1580,696 1700,985 1700,1080 228,1080 228,985"/><rect x="958" y="652" width="122" height="60"/><rect x="1126" y="664" width="134" height="50"/></clipPath></defs><g clip-path="url(#${id})">${FLOWBG("f13", { exact: 1 })}</g>`; }
 /* Linda: only seen from behind, a quiet silhouette in the foreground (head, hair, shoulders), rim-lit by the lamp */
 const LINDA = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})">
-  <path d="M-250 330C-240 200 -170 150 -78 132L-40 70H40L78 132C170 150 240 200 250 330Z" fill="#050506"/>
-  <path d="M-34 40h68v80h-68z" fill="#050506"/>
-  <path d="M-96 -10C-104 -110 -60 -170 0 -170C60 -170 104 -110 96 -10C94 30 84 66 70 92C40 104 -40 104 -70 92C-84 66 -94 30 -96 -10Z" fill="#070708"/>
-  <path d="M-92 -40C-90 -130 -50 -168 0 -168C50 -168 90 -130 92 -40" fill="none" stroke="#e6b46a" stroke-width="6" opacity=".85"/>
-  <path d="M-230 300C-220 210 -160 166 -76 148M230 300C220 210 160 166 76 148" fill="none" stroke="#e6b46a" stroke-width="5" opacity=".6"/></g>`;
+  <path d="M-260 330C-250 205 -175 150 -80 136L-44 84H44L80 136C175 150 250 205 260 330Z" fill="#050506"/>
+  <path d="M-124 128C-140 70 -142 -10 -128 -70C-114 -142 -64 -186 2 -186C70 -186 118 -142 130 -70C142 -10 140 70 122 128C104 142 74 146 52 140L40 96H-40L-54 140C-76 146 -106 142 -124 128Z" fill="#0a0806"/>
+  <path d="M-124 128C-140 70 -142 -10 -128 -70C-114 -142 -64 -186 2 -186C70 -186 118 -142 130 -70C142 -10 140 70 122 128" fill="none" stroke="#e8b56c" stroke-width="5" opacity=".75"/>
+  ${[[-96, -120, -112, 40], [-60, -160, -82, 60], [-20, -176, -36, 80], [24, -176, 30, 80], [62, -160, 80, 60], [98, -120, 110, 40]].map(([x1, y1, x2, y2]) =>
+    `<path d="M${x1} ${y1}C${(x1 + x2) / 2 - 6} ${(y1 + y2) / 2} ${x2} ${y2 - 40} ${x2} ${y2}" fill="none" stroke="#c9975a" stroke-width="2.2" opacity=".35"/>`).join("")}
+  <path d="M-4 -184C-2 -150 0 -120 2 -96" fill="none" stroke="#000" stroke-width="3" opacity=".6"/>
+  <path d="M-240 300C-228 210 -165 168 -82 152M240 300C228 210 165 168 82 152" fill="none" stroke="#e8b56c" stroke-width="4" opacity=".5"/></g>`;
 /* the official 16:9 logo picture, full frame */
 const LOGO169 = () => { const c = CAST.logo169; return `<image href="${c.src}" x="0" y="0" width="1920" height="1080" preserveAspectRatio="xMidYMid slice"/>`; };
 
@@ -572,7 +575,23 @@ D.shot({ id: "store", a: ["s22", 0], b: W_("s22", 16), cam: { from: [-30, 0, 0.0
 D.shot({ id: "name22", a: W_("s22", 16), b: ["s23", 0], fade: [0.6, 0.5], bg: { layers: [{ depth: 0, svg: BG("#020202") }] }, build(S) { NAMECARD(S, "n22", "HUGH SCRUTTON", "SACRAMENTO · DECEMBER 11, 1985"); } });
 
 /* 23. Salt Lake City 1987: a witness at a window (scene: window) - identity and gender never shown */
-D.shot({ id: "witness", a: ["s23", 0], b: ["s24", 0], cam: { from: [0, 0, 0.02], to: [20, 0, 0.1] }, bg: { layers: [{ depth: 0.3, svg: SCN.window() }] }, build(S) { RECON(S); } });
+D.shot({ id: "witness", a: ["s23", 0], b: ["s24", 0], cam: { from: [0, 0, 0.02], to: [20, 0, 0.1] },
+  bg: { layers: [{ depth: 0.2, svg: `${BG("#0b1019")}${glow(960, 300, 1300, 600, "#1c2a40", .5)}<rect x="1080" y="190" width="620" height="440" fill="#14130f" stroke="#000" stroke-width="8"/><rect x="1100" y="210" width="580" height="400" fill="#e6c27a" opacity=".86"/>
+      ${text("COMPUTERS", 1390, 290, 54, "#4a3010", { ls: 10 })}<defs><filter id="wbl"><feGaussianBlur stdDeviation="9"/></filter></defs>
+      <g filter="url(#wbl)" opacity=".7"><ellipse cx="1560" cy="430" rx="44" ry="52" fill="#3a2a16"/><path d="M1470 610C1474 520 1510 490 1560 486C1610 490 1646 520 1650 610Z" fill="#3a2a16"/></g>
+      ${glow(1390, 640, 760, 380, PAL.amber, .26)}` },
+    { depth: 0.45, svg: `${rect(-300, 760, 2520, 600, "#07090c")}<path d="M-300 760H2220" stroke="#1c2530" stroke-width="4"/>${[0, 1, 2, 3, 4, 5].map((i) => `<path d="M${100 + i * 330} 850L${170 + i * 330} 1080" stroke="#d8d0b0" stroke-width="5" opacity=".3"/>`).join("")}` }] },
+  build(S) { RECON(S); DATELINE(S, "dl23", "SALT LAKE CITY · FEBRUARY 1987", S.t0 + 0.2, 110);
+    const tBox = D.W("s23", 13), X0 = -200, X1 = 640, GY = 850;
+    S.layer(`${glow(560, 760, 760, 240, "#5d6f8a", .35)}${glow(1300, 700, 700, 200, PAL.amber, .2)}`, 0.45);   /* light on the ground so the figure reads */
+    S.layer(`<g data-p="bx" style="opacity:0"><rect x="${X1 + 60}" y="${GY - 58}" width="96" height="60" fill="#6b4c2c" stroke="#000" stroke-width="5"/><path d="M${X1 + 60} ${GY - 58}l14-14h96l-14 14z" fill="#7f5a34" stroke="#000" stroke-width="5"/></g>`, 0.45);
+    S.layer(agentSVG("hm", X0, GY, 1.15, 1, "hood"), 0.45);
+    shadowWalk(S, "hm", S.t0 + 0.2, tBox - 0.3, X1 - X0, 0.42);
+    S.D.key(S.q("hm-bob"), "--r", tBox - 0.3, 14, 0.35, "power2.out"); S.D.key(S.q("hm-aF"), "--r", tBox - 0.3, 30, 0.35, "power2.out");
+    S.D.key(S.q("bx"), "opacity", tBox, 1, 0.15, "none");
+    S.D.key(S.q("hm-bob"), "--r", tBox + 0.25, 0, 0.35, "power2.out"); S.D.key(S.q("hm-aF"), "--r", tBox + 0.25, 0, 0.35, "power2.out");
+    shadowWalk(S, "hm", tBox + 0.6, S.t1, X1 - X0 + 520, 0.42);
+    S.layer(vign(.85), 1); } });
 /* 24. the composite sketch, drawn line by line (F9) */
 D.shot({ id: "sketch", a: ["s24", 0], b: ["s25", 0], cam: { from: [0, 0, 0.0], to: [0, -20, 0.16] }, bg: { layers: [{ depth: 0.2, svg: FLOWBG("f09") }] },
   build(S) { S.layer(`<g transform="translate(0 150)"><g data-p="wipe"><rect x="400" y="0" width="1240" height="1100" fill="#ece6da"/></g></g>`, 0.2);
@@ -702,8 +721,11 @@ D.shot({ id: "tags", a: ["s42", 0], b: ["s42a", 0], cam: { from: [0, 0, 0.02], t
 D.shot({ id: "same", a: ["s42a", 0], b: ["s43", 0], cam: { from: [0, 0, 0.02], to: [0, 0, 0.1] }, bg: { layers: [{ depth: 0.3, svg: SCN.same() }] }, build() {} });
 /* 43. seventeen years ended because a family chose to speak (the brother reads, F13) */
 D.shot({ id: "spoke", a: ["s43", 0], b: ["s44", 0], cam: { from: [0, 0, 0.02], to: [0, -30, 0.2] }, bg: { layers: [{ depth: 0.15, svg: FLOWBG("f13", { exact: 1 }) }] },
-  build(S) { RECON(S); seated(S, "b43", "read", (lx, ly) => `<g data-p="lt43"><rect x="${lx - 105}" y="${ly}" width="210" height="150" fill="#e9e1cf" stroke="#000" stroke-width="4"/>${[0, 1, 2, 3, 4].map((i) => `<path d="M${lx - 86} ${ly + 26 + i * 23}q42 -6 84 0t84 0" stroke="#4a4a7a" stroke-width="3" fill="none"/>`).join("")}</g>`);
-    S.D.key(S.q("b43-head"), "--r", D.W("s43", 11), -3, 0.8, "power2.out");
+  build(S) { RECON(S); seated(S, "b43", "table", (lx, ly) => { const y0 = KT.edge + 26;
+      return `<g><path d="M${lx - 92} ${y0}L${lx + 96} ${y0 + 4}L${lx + 122} ${y0 + 96}L${lx - 120} ${y0 + 92}Z" fill="#ece4d2" stroke="#2a2a2a" stroke-width="3"/>
+      ${[0, 1, 2, 3, 4].map((i) => `<path d="M${lx - 84 - i * 5} ${y0 + 18 + i * 16}L${lx + 90 + i * 5} ${y0 + 21 + i * 16}" stroke="#4a4a7a" stroke-width="2.6" opacity=".8"/>`).join("")}</g>`; });
+    S.D.key(S.q("b43-head"), "--r", S.t0 + 0.2, 9, 0.8, "sine.inOut");
+    S.D.key(S.q("b43-head"), "--r", D.W("s43", 11), 2, 0.9, "power2.out");
     S.layer(GRADE(.12) + vign(.86), 1); } });
 
 /* ---------------- ENDING ---------------- */

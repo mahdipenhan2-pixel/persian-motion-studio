@@ -13,7 +13,7 @@
    "uncertainty_m": 5000,
    "names": [
     {
-     "text": "Evanston",
+     "text": "Chicago area \u00b7 1978\u201380",
      "lang": "en",
      "type": "current"
     }
@@ -91,7 +91,7 @@
    "uncertainty_m": 5000,
    "names": [
     {
-     "text": "Dulles Airport",
+     "text": "Dulles \u00b7 1979",
      "lang": "en",
      "type": "current"
     }
@@ -624,6 +624,45 @@
     "reason": "city of a documented UNABOM device (FBI case history)"
    },
    "notes": "UNABOM device 16"
+  },
+  {
+   "id": "cabin",
+   "kind": "site",
+   "point": {
+    "lat": 46.9666,
+    "lon": -112.6326
+   },
+   "datum": "WGS84",
+   "precision": "centroid",
+   "uncertainty_m": 10000,
+   "names": [
+    {
+     "text": "The cabin \u00b7 Lincoln, Montana",
+     "lang": "en",
+     "type": "current"
+    }
+   ],
+   "sources": [
+    {
+     "type": "gazetteer",
+     "title": "GeoNames (city centre coordinates)",
+     "author": null,
+     "url": "https://www.geonames.org/",
+     "accessed": "2026-12-02",
+     "page": null,
+     "license": "CC BY 4.0",
+     "citation": null
+    }
+   ],
+   "reviewed": {
+    "by": "Dark Files production",
+    "date": "2026-12-02"
+   },
+   "confidence": {
+    "level": "medium",
+    "reason": "the cabin stood in the hills near Lincoln, Montana (FBI case history); town centre used"
+   },
+   "notes": "Kaczynski's cabin"
   }
  ]
 }

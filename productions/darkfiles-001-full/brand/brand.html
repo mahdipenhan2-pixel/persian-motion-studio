@@ -110,12 +110,13 @@ function setMid(t){
   $('main').style.opacity=0;$('ext').style.filter='blur(30px) brightness(.2) saturate(.7)';$('sweep').style.left='-600px';
   $('cam').style.transform=`scale(${1.04+0.03*ramp(t,0,DUR)})`;
   const f=ramp(t,0.2,1.1);$('folder').style.opacity=f;$('folder').style.transform=`translateY(${60*(1-f)}px) rotate(${-2+2*f}deg) scale(${1+0.04*ramp(t,1.1,DUR)})`;
-  const u=cl((t-2.45)/.16);$('unk').style.opacity=u>0?1:0;$('unk').setAttribute('transform',`translate(300 430) rotate(-8) scale(${1.8-0.8*ease(u)})`);
+  const MX0=(INFO&&INFO.words)||MW;const u=cl((t-MX0[4][1])/.16);$('unk').style.opacity=u>0?1:0;$('unk').setAttribute('transform',`translate(300 430) rotate(-8) scale(${1.8-0.8*ease(u)})`);
   $('qm').style.opacity=.55+.45*Math.abs(Math.sin(t*2.2));
   $('mlogo').style.opacity=ramp(t,0.6,1.4);
-  [['m1',4.5],['m2',4.85],['m3',5.2]].forEach(([k,a])=>{const p=cl((t-a)/.16);$(k).style.opacity=p>0?1:0;$(k).style.transform=`scale(${1.8-0.8*ease(p)}) rotate(${k==='m2'?-2:-5}deg)`});
-  let line=t<4.3?MW.filter(w=>w[1]<4.3):MW.filter(w=>w[1]>=4.3);
-  $('sub').innerHTML=t>0.35&&t<6.9?line.map(([w,a],i)=>{const nx=(line[i+1]||[0,a+0.5])[1];return `<span class="${t>=a&&t<nx?'on':'w'}">${w}</span>`}).join(' '):'';
+  [['m1',0],['m2',0.35],['m3',0.7]].map(([k,d])=>[k,MX0[11][1]+d]).forEach(([k,a])=>{const p=cl((t-a)/.16);$(k).style.opacity=p>0?1:0;$(k).style.transform=`scale(${1.8-0.8*ease(p)}) rotate(${k==='m2'?-2:-5}deg)`});
+  const MX=(INFO&&INFO.words)||MW, SUB=MX[11][1], END=MX[MX.length-1][1]+0.75;   // real narration word times when given
+  let line=t<SUB-0.2?MX.filter(w=>w[1]<SUB-0.2):MX.filter(w=>w[1]>=SUB-0.2);
+  $('sub').innerHTML=t>0.35&&t<END?line.map(([w,a],i)=>{const nx=(line[i+1]||[0,a+0.5])[1];return `<span class="${t>=a&&t<nx?'on':'w'}">${w}</span>`}).join(' '):'';
   common(t,0.5,0.7);
 }
 window.setup=(m,info,dur)=>{MODE=m;if(info)INFO=info;DUR=dur;};

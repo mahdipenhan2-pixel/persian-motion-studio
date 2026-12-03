@@ -218,7 +218,23 @@ D.shot({ id: "store", a: ["s22", 0], b: W_("s22", 16), cam: { from: [-30, 0, 0.0
 D.shot({ id: "name22", a: W_("s22", 16), b: ["s23", 0], fade: [0.6, 0.5], bg: { layers: [{ depth: 0, svg: BG("#020202") }] }, build(S) { NAMECARD(S, "n22", "HUGH SCRUTTON", "SACRAMENTO · DECEMBER 11, 1985"); } });
 
 /* 23. Salt Lake City 1987: a witness at a window (scene: window) - identity and gender never shown */
-D.shot({ id: "witness", a: ["s23", 0], b: ["s24", 0], cam: { from: [0, 0, 0.02], to: [20, 0, 0.1] }, bg: { layers: [{ depth: 0.3, svg: SCN.window() }] }, build(S) { RECON(S); } });
+D.shot({ id: "witness", a: ["s23", 0], b: ["s24", 0], cam: { from: [0, 0, 0.02], to: [20, 0, 0.1] },
+  bg: { layers: [{ depth: 0.2, svg: `${BG("#0b1019")}${glow(960, 300, 1300, 600, "#1c2a40", .5)}<rect x="1080" y="190" width="620" height="440" fill="#14130f" stroke="#000" stroke-width="8"/><rect x="1100" y="210" width="580" height="400" fill="#e6c27a" opacity=".86"/>
+      ${text("COMPUTERS", 1390, 290, 54, "#4a3010", { ls: 10 })}<defs><filter id="wbl"><feGaussianBlur stdDeviation="9"/></filter></defs>
+      <g filter="url(#wbl)" opacity=".7"><ellipse cx="1560" cy="430" rx="44" ry="52" fill="#3a2a16"/><path d="M1470 610C1474 520 1510 490 1560 486C1610 490 1646 520 1650 610Z" fill="#3a2a16"/></g>
+      ${glow(1390, 640, 760, 380, PAL.amber, .26)}` },
+    { depth: 0.45, svg: `${rect(-300, 760, 2520, 600, "#07090c")}<path d="M-300 760H2220" stroke="#1c2530" stroke-width="4"/>${[0, 1, 2, 3, 4, 5].map((i) => `<path d="M${100 + i * 330} 850L${170 + i * 330} 1080" stroke="#d8d0b0" stroke-width="5" opacity=".3"/>`).join("")}` }] },
+  build(S) { RECON(S); DATELINE(S, "dl23", "SALT LAKE CITY · FEBRUARY 1987", S.t0 + 0.2, 110);
+    const tBox = D.W("s23", 13), X0 = -200, X1 = 640, GY = 850;
+    S.layer(`${glow(560, 760, 760, 240, "#5d6f8a", .35)}${glow(1300, 700, 700, 200, PAL.amber, .2)}`, 0.45);   /* light on the ground so the figure reads */
+    S.layer(`<g data-p="bx" style="opacity:0"><rect x="${X1 + 60}" y="${GY - 58}" width="96" height="60" fill="#6b4c2c" stroke="#000" stroke-width="5"/><path d="M${X1 + 60} ${GY - 58}l14-14h96l-14 14z" fill="#7f5a34" stroke="#000" stroke-width="5"/></g>`, 0.45);
+    S.layer(agentSVG("hm", X0, GY, 1.15, 1, "hood"), 0.45);
+    shadowWalk(S, "hm", S.t0 + 0.2, tBox - 0.3, X1 - X0, 0.42);
+    S.D.key(S.q("hm-bob"), "--r", tBox - 0.3, 14, 0.35, "power2.out"); S.D.key(S.q("hm-aF"), "--r", tBox - 0.3, 30, 0.35, "power2.out");
+    S.D.key(S.q("bx"), "opacity", tBox, 1, 0.15, "none");
+    S.D.key(S.q("hm-bob"), "--r", tBox + 0.25, 0, 0.35, "power2.out"); S.D.key(S.q("hm-aF"), "--r", tBox + 0.25, 0, 0.35, "power2.out");
+    shadowWalk(S, "hm", tBox + 0.6, S.t1, X1 - X0 + 520, 0.42);
+    S.layer(vign(.85), 1); } });
 /* 24. the composite sketch, drawn line by line (F9) */
 D.shot({ id: "sketch", a: ["s24", 0], b: ["s25", 0], cam: { from: [0, 0, 0.0], to: [0, -20, 0.16] }, bg: { layers: [{ depth: 0.2, svg: FLOWBG("f09") }] },
   build(S) { S.layer(`<g transform="translate(0 150)"><g data-p="wipe"><rect x="400" y="0" width="1240" height="1100" fill="#ece6da"/></g></g>`, 0.2);
@@ -348,8 +364,11 @@ D.shot({ id: "tags", a: ["s42", 0], b: ["s42a", 0], cam: { from: [0, 0, 0.02], t
 D.shot({ id: "same", a: ["s42a", 0], b: ["s43", 0], cam: { from: [0, 0, 0.02], to: [0, 0, 0.1] }, bg: { layers: [{ depth: 0.3, svg: SCN.same() }] }, build() {} });
 /* 43. seventeen years ended because a family chose to speak (the brother reads, F13) */
 D.shot({ id: "spoke", a: ["s43", 0], b: ["s44", 0], cam: { from: [0, 0, 0.02], to: [0, -30, 0.2] }, bg: { layers: [{ depth: 0.15, svg: FLOWBG("f13", { exact: 1 }) }] },
-  build(S) { RECON(S); seated(S, "b43", "read", (lx, ly) => `<g data-p="lt43"><rect x="${lx - 105}" y="${ly}" width="210" height="150" fill="#e9e1cf" stroke="#000" stroke-width="4"/>${[0, 1, 2, 3, 4].map((i) => `<path d="M${lx - 86} ${ly + 26 + i * 23}q42 -6 84 0t84 0" stroke="#4a4a7a" stroke-width="3" fill="none"/>`).join("")}</g>`);
-    S.D.key(S.q("b43-head"), "--r", D.W("s43", 11), -3, 0.8, "power2.out");
+  build(S) { RECON(S); seated(S, "b43", "table", (lx, ly) => { const y0 = KT.edge + 26;
+      return `<g><path d="M${lx - 92} ${y0}L${lx + 96} ${y0 + 4}L${lx + 122} ${y0 + 96}L${lx - 120} ${y0 + 92}Z" fill="#ece4d2" stroke="#2a2a2a" stroke-width="3"/>
+      ${[0, 1, 2, 3, 4].map((i) => `<path d="M${lx - 84 - i * 5} ${y0 + 18 + i * 16}L${lx + 90 + i * 5} ${y0 + 21 + i * 16}" stroke="#4a4a7a" stroke-width="2.6" opacity=".8"/>`).join("")}</g>`; });
+    S.D.key(S.q("b43-head"), "--r", S.t0 + 0.2, 9, 0.8, "sine.inOut");
+    S.D.key(S.q("b43-head"), "--r", D.W("s43", 11), 2, 0.9, "power2.out");
     S.layer(GRADE(.12) + vign(.86), 1); } });
 
 /* ---------------- ENDING ---------------- */

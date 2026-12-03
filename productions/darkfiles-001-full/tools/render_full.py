@@ -2,7 +2,8 @@
 (tools/capture.cjs, 30 fps), renders the approved brand-kit cards (brand/brand.html, brand/cap2.cjs), joins the chapters
 frame-exactly (as nfp/film/engine/assemble.py plans them: whole frames per chapter) and lays the brand cards over
 their pauses (brand_plan.json). No audio, no TTS, no network.
-Usage: render_full.py <project folder> <build dir> <out.mp4>"""
+Usage: render_full.py <project folder> <build dir> <out.mp4>
+Final 1080p: DF_SCALE=1 DF_JPEG=95 DF_CRF=17 (same pages, same frames, full resolution)."""
 import json, os, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -22,7 +23,7 @@ def encode(frames_dir, out, n_expected):
     if n != n_expected:
         raise SystemExit(f"{frames_dir}: {n} frames, expected {n_expected}")
     run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", f"{frames_dir}/%05d.jpg", "-c:v", "libx264", "-preset", "veryfast",
-         "-crf", "19", "-pix_fmt", "yuv420p", "-r", str(FPS), str(out)])
+         "-crf", os.environ.get("DF_CRF", "19"), "-pix_fmt", "yuv420p", "-r", str(FPS), str(out)])
 
 
 def main(project, build, out):
@@ -61,8 +62,8 @@ def main(project, build, out):
         flt.append(f"[{i + 1}:v]setpts=PTS-STARTPTS+{p['start']:.4f}/TB[b{i}]")
         flt.append(f"[{last}][b{i}]overlay=eof_action=pass:enable='between(t,{p['start']:.4f},{p['start'] + p['dur'] - 0.001:.4f})'[v{i}]")
         last = f"v{i}"
-    run(["ffmpeg", "-y", "-loglevel", "error", *inputs, "-filter_complex", ";".join(flt), "-map", f"[{last}]", "-c:v", "libx264", "-preset", "veryfast",
-         "-crf", "20", "-pix_fmt", "yuv420p", "-r", str(FPS), "-movflags", "+faststart", str(out)])
+    run(["ffmpeg", "-y", "-loglevel", "error", *inputs, "-filter_complex", ";".join(flt), "-map", f"[{last}]", "-c:v", "libx264", "-preset", os.environ.get("DF_PRESET", "veryfast"),
+         "-crf", os.environ.get("DF_CRF", "20"), "-pix_fmt", "yuv420p", "-r", str(FPS), "-movflags", "+faststart", str(out)])
     print("done", out, run(["ffprobe", "-v", "error", "-show_entries", "format=duration:stream=width,height,nb_frames", "-of", "csv=p=0", str(out)]).strip(), flush=True)
 
 

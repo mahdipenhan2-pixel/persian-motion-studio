@@ -3,8 +3,8 @@
  "id": "unabom-m26",
  "mode": "final",
  "window": {
-  "start": 3857,
-  "end": 4118
+  "start": 3836,
+  "end": 4141
  },
  "labels": {
   "lang": "en",
@@ -20,104 +20,252 @@
  },
  "points": [
   {
+   "id": "cabin",
+   "location": "cabin",
+   "start": 3836,
+   "end": 4141,
+   "label": true
+  },
+  {
    "id": "d01",
    "location": "d01",
-   "start": 3857,
-   "end": 4118,
+   "start": 3836,
+   "end": 4141,
    "label": false
   },
   {
    "id": "d02",
    "location": "d02",
-   "start": 3857,
-   "end": 4118,
+   "start": 3836,
+   "end": 4141,
    "label": false
   },
   {
    "id": "d03",
    "location": "d03",
-   "start": 3857,
-   "end": 4118,
+   "start": 3836,
+   "end": 4141,
    "label": false
   },
   {
    "id": "d04",
    "location": "d04",
-   "start": 3857,
-   "end": 4118,
+   "start": 3836,
+   "end": 4141,
    "label": false
   },
   {
    "id": "d05",
    "location": "d05",
-   "start": 3857,
-   "end": 4118,
+   "start": 3836,
+   "end": 4141,
    "label": false
   },
   {
    "id": "d06",
    "location": "d06",
-   "start": 3857,
-   "end": 4118,
+   "start": 3836,
+   "end": 4141,
    "label": false
   },
   {
    "id": "d07",
    "location": "d07",
-   "start": 3857,
-   "end": 4118,
+   "start": 3836,
+   "end": 4141,
    "label": false
   },
   {
    "id": "d08",
    "location": "d08",
-   "start": 3857,
-   "end": 4118,
+   "start": 3836,
+   "end": 4141,
    "label": false
   },
   {
    "id": "d09",
    "location": "d09",
-   "start": 3857,
-   "end": 4118,
+   "start": 3836,
+   "end": 4141,
    "label": false
   },
   {
    "id": "d10",
    "location": "d10",
-   "start": 3857,
-   "end": 4118,
+   "start": 3836,
+   "end": 4141,
    "label": false
   },
   {
    "id": "d11",
    "location": "d11",
-   "start": 3857,
-   "end": 4118,
+   "start": 3836,
+   "end": 4141,
    "label": false
   },
   {
    "id": "d12",
    "location": "d12",
-   "start": 3857,
-   "end": 4118,
+   "start": 3836,
+   "end": 4141,
    "label": false
   },
   {
    "id": "d13",
    "location": "d13",
-   "start": 3994,
-   "end": 4118,
+   "start": 4020,
+   "end": 4141,
    "label": true
   },
   {
    "id": "d14",
    "location": "d14",
-   "start": 4077,
-   "end": 4118,
+   "start": 4095,
+   "end": 4141,
    "label": true
   }
  ],
- "routes": [],
+ "routes": [
+  {
+   "id": "rd01",
+   "stops": [
+    "cabin",
+    "d01"
+   ],
+   "start": 3840,
+   "end": 3858,
+   "samples": 48
+  },
+  {
+   "id": "rd02",
+   "stops": [
+    "cabin",
+    "d02"
+   ],
+   "start": 3840,
+   "end": 3858,
+   "samples": 48
+  },
+  {
+   "id": "rd03",
+   "stops": [
+    "cabin",
+    "d03"
+   ],
+   "start": 3840,
+   "end": 3858,
+   "samples": 48
+  },
+  {
+   "id": "rd04",
+   "stops": [
+    "cabin",
+    "d04"
+   ],
+   "start": 3840,
+   "end": 3858,
+   "samples": 48
+  },
+  {
+   "id": "rd05",
+   "stops": [
+    "cabin",
+    "d05"
+   ],
+   "start": 3840,
+   "end": 3858,
+   "samples": 48
+  },
+  {
+   "id": "rd06",
+   "stops": [
+    "cabin",
+    "d06"
+   ],
+   "start": 3840,
+   "end": 3858,
+   "samples": 48
+  },
+  {
+   "id": "rd07",
+   "stops": [
+    "cabin",
+    "d07"
+   ],
+   "start": 3840,
+   "end": 3858,
+   "samples": 48
+  },
+  {
+   "id": "rd08",
+   "stops": [
+    "cabin",
+    "d08"
+   ],
+   "start": 3840,
+   "end": 3858,
+   "samples": 48
+  },
+  {
+   "id": "rd09",
+   "stops": [
+    "cabin",
+    "d09"
+   ],
+   "start": 3840,
+   "end": 3858,
+   "samples": 48
+  },
+  {
+   "id": "rd10",
+   "stops": [
+    "cabin",
+    "d10"
+   ],
+   "start": 3840,
+   "end": 3858,
+   "samples": 48
+  },
+  {
+   "id": "rd11",
+   "stops": [
+    "cabin",
+    "d11"
+   ],
+   "start": 3840,
+   "end": 3858,
+   "samples": 48
+  },
+  {
+   "id": "rd12",
+   "stops": [
+    "cabin",
+    "d12"
+   ],
+   "start": 3840,
+   "end": 3858,
+   "samples": 48
+  },
+  {
+   "id": "rd13",
+   "stops": [
+    "cabin",
+    "d13"
+   ],
+   "start": 4004,
+   "end": 4020,
+   "samples": 48
+  },
+  {
+   "id": "rd14",
+   "stops": [
+    "cabin",
+    "d14"
+   ],
+   "start": 4079,
+   "end": 4095,
+   "samples": 48
+  }
+ ],
  "areas": []
 }

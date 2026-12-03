@@ -11,10 +11,10 @@
   "preset": "documentary-dark",
   "colors": {
    "background": "#030406",
-   "land": "#121820",
+   "land": "#18202b",
    "lakes": "#030406",
-   "coastline": "#3c4652",
-   "borders": "#262e38",
+   "coastline": "#55616f",
+   "borders": "#2e3844",
    "point": "#ff2e3a",
    "point_stroke": "#030406",
    "route": "#e0222d",
@@ -33,73 +33,172 @@
   "weight": 700
  },
  "points": {
+  "cabin": {
+   "marker": "ring",
+   "size": 30,
+   "color": "#e8b56c"
+  },
   "d01": {
    "marker": "dot",
-   "size": 24
+   "size": 18,
+   "color": "#8a3036"
   },
   "d02": {
    "marker": "dot",
-   "size": 24
+   "size": 18,
+   "color": "#8a3036"
   },
   "d03": {
    "marker": "dot",
-   "size": 24
+   "size": 18,
+   "color": "#8a3036"
   },
   "d04": {
    "marker": "dot",
-   "size": 24
+   "size": 18,
+   "color": "#8a3036"
   },
   "d05": {
    "marker": "dot",
-   "size": 24
+   "size": 18,
+   "color": "#8a3036"
   },
   "d06": {
    "marker": "dot",
-   "size": 24
+   "size": 18,
+   "color": "#8a3036"
   },
   "d07": {
    "marker": "dot",
-   "size": 24
+   "size": 18,
+   "color": "#8a3036"
   },
   "d08": {
    "marker": "dot",
-   "size": 24
+   "size": 18,
+   "color": "#8a3036"
   },
   "d09": {
    "marker": "dot",
-   "size": 24
+   "size": 18,
+   "color": "#8a3036"
   },
   "d10": {
    "marker": "dot",
-   "size": 24
+   "size": 18,
+   "color": "#8a3036"
   },
   "d11": {
    "marker": "dot",
-   "size": 24
+   "size": 18,
+   "color": "#8a3036"
   },
   "d12": {
    "marker": "dot",
-   "size": 24
+   "size": 18,
+   "color": "#8a3036"
   },
   "d13": {
    "marker": "dot",
-   "size": 24
+   "size": 28,
+   "color": "#ff2e3a"
   },
   "d14": {
    "marker": "dot",
-   "size": 24
+   "size": 28,
+   "color": "#ff2e3a"
+  }
+ },
+ "routes": {
+  "rd01": {
+   "color": "#6e2228",
+   "width": 2.0,
+   "dash": null
+  },
+  "rd02": {
+   "color": "#6e2228",
+   "width": 2.0,
+   "dash": null
+  },
+  "rd03": {
+   "color": "#6e2228",
+   "width": 2.0,
+   "dash": null
+  },
+  "rd04": {
+   "color": "#6e2228",
+   "width": 2.0,
+   "dash": null
+  },
+  "rd05": {
+   "color": "#6e2228",
+   "width": 2.0,
+   "dash": null
+  },
+  "rd06": {
+   "color": "#6e2228",
+   "width": 2.0,
+   "dash": null
+  },
+  "rd07": {
+   "color": "#6e2228",
+   "width": 2.0,
+   "dash": null
+  },
+  "rd08": {
+   "color": "#6e2228",
+   "width": 2.0,
+   "dash": null
+  },
+  "rd09": {
+   "color": "#6e2228",
+   "width": 2.0,
+   "dash": null
+  },
+  "rd10": {
+   "color": "#6e2228",
+   "width": 2.0,
+   "dash": null
+  },
+  "rd11": {
+   "color": "#6e2228",
+   "width": 2.0,
+   "dash": null
+  },
+  "rd12": {
+   "color": "#6e2228",
+   "width": 2.0,
+   "dash": null
+  },
+  "rd13": {
+   "color": "#ff2e3a",
+   "width": 3.4,
+   "dash": null
+  },
+  "rd14": {
+   "color": "#ff2e3a",
+   "width": 3.4,
+   "dash": null
+  }
+ },
+ "animation": {
+  "defaults": {
+   "ease": "in-out",
+   "marker": "none",
+   "appear": "fade",
+   "fade_frames": 8
   }
  },
  "camera": {
   "keyframes": [
    {
-    "frame": 3857,
+    "frame": 3836,
     "view": {
      "full": true
     }
    },
    {
-    "frame": 4117,
+    "frame": 4140,
     "view": {
      "full": true
     },

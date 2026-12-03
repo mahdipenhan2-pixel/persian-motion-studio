@@ -37,13 +37,19 @@ def main(project, build):
         for sid in ids:
             s = json.loads(json.dumps(byid[sid])); s["offset"] = round(s["offset"] - t0, 3)
             for w in s["words"]:
-                w["abs_start"] = round(w["abs_start"] - t0, 3); w["abs_end"] = round(w["abs_end"] - t0, 3)
+                w["abs_start"] = None if w["abs_start"] is None else round(w["abs_start"] - t0, 3); w["abs_end"] = None if w["abs_end"] is None else round(w["abs_end"] - t0, 3)
             sents.append(s)
         frames = int(round((t1 - t0) * FPS)); dur = frames / FPS
         d = B / cid; d.mkdir(parents=True, exist_ok=True)
         (d / "timing.json").write_text(json.dumps({"summary": {"status": "OK"}, "audio": {"total": dur, "gap": T["audio"]["gap"]}, "sentences": sents}, indent=1), encoding="utf-8")
+        pcm = b"\0\0" * (frames * 800)                       # silent mode: silence
+        if (B / "narration.wav").exists():                    # voiced: this chapter's slice of the episode narration
+            with wave.open(str(B / "narration.wav"), "rb") as g:
+                assert g.getframerate() == 24000 and g.getnchannels() == 1
+                g.setpos(min(g.getnframes(), int(round(t0 * FPS)) * 800)); got = g.readframes(frames * 800)
+            pcm = got + b"\0\0" * (frames * 800 - len(got) // 2)
         with wave.open(str(d / "narration.wav"), "wb") as w:
-            w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(b"\0\0" * (frames * 800))
+            w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(pcm)
         proj = {k: v for k, v in ep.items() if k not in ("chapters", "timeline")}
         proj["meta"] = dict(ep["meta"], target_duration=dur)
         proj["chapters"] = [{"id": cid, "target_duration": dur, "sentences": [x for x in ep["chapters"][0]["sentences"] if x["id"] in ids]}]

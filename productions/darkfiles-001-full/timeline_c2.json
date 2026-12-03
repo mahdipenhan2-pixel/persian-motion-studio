@@ -1,7 +1,7 @@
 {
  "schema": "nfp.timeline/1",
  "fps": 30,
- "duration": 5025,
+ "duration": 5105,
  "mode": "final",
  "tracks": [
   {
@@ -18,8 +18,8 @@
    "id": "m21",
    "track": "pictures",
    "kind": "map",
-   "start": 2555,
-   "end": 2789,
+   "start": 2362,
+   "end": 2669,
    "anchors": {
     "start": [
      "s21",
@@ -36,8 +36,8 @@
    "id": "m26",
    "track": "pictures",
    "kind": "map",
-   "start": 3857,
-   "end": 4118,
+   "start": 3836,
+   "end": 4141,
    "anchors": {
     "start": [
      "s26",
@@ -54,8 +54,8 @@
    "id": "m29",
    "track": "pictures",
    "kind": "map",
-   "start": 4852,
-   "end": 4957,
+   "start": 4907,
+   "end": 5008,
    "anchors": {
     "start": [
      "s29",
@@ -73,8 +73,8 @@
    "id": "lt-montana",
    "track": "over",
    "kind": "graphic",
-   "start": 106,
-   "end": 257,
+   "start": 89,
+   "end": 231,
    "anchors": {
     "start": [
      "s12",
@@ -92,8 +92,8 @@
    "id": "lt-toll",
    "track": "over",
    "kind": "graphic",
-   "start": 4852,
-   "end": 4957,
+   "start": 4907,
+   "end": 5008,
    "anchors": {
     "start": [
      "s29",
