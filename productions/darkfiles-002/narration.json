@@ -1,0 +1,308 @@
+{
+ "case": "CASE FILE 002",
+ "title": "WHAT IF YOU WERE SEMION MOGILEVICH?",
+ "voice": "Charon",
+ "model_note": "Gemini TTS free tier, one request per performance block (6 blocks), no retry; every block cached by its own digest",
+ "blocks": [
+  {
+   "id": "B1",
+   "name": "interrogation",
+   "style": "Cinematic true-crime documentary narrator, deep and resonant. Cold, mysterious and controlled, like a quiet voice across an interrogation table at night. Slow pace, low intensity, a held breath before each name; leave a long, deliberate pause between sentences. Crystal-clear diction, natural and human, never robotic, never theatrical.",
+   "lines": [
+    {
+     "id": "i01",
+     "use": "cold open",
+     "text": "Moscow. January, two thousand and eight."
+    },
+    {
+     "id": "i02",
+     "use": "cold open",
+     "text": "A small room. A single bulb. And a file on the table."
+    },
+    {
+     "id": "i03",
+     "use": "cold open",
+     "text": "According to your papers, your name is Sergei Shnaider. A businessman."
+    },
+    {
+     "id": "i04",
+     "use": "cold open",
+     "text": "But the file in front of you carries another name."
+    },
+    {
+     "id": "i05",
+     "use": "cold open",
+     "text": "Semion Mogilevich."
+    },
+    {
+     "id": "i06",
+     "use": "cold open",
+     "text": "A man who never needed a gun, and still became one of the most wanted men in the world."
+    },
+    {
+     "id": "i07",
+     "use": "cold open",
+     "text": "So what if you were Semion Mogilevich?"
+    },
+    {
+     "id": "i08",
+     "use": "cold open",
+     "text": "Let's start from the beginning."
+    },
+    {
+     "id": "i09",
+     "use": "interlude 1",
+     "text": "Back in the room, the file gets thicker."
+    },
+    {
+     "id": "i10",
+     "use": "interlude 1",
+     "text": "An FBI report from nineteen ninety-six. Your name is on the cover."
+    },
+    {
+     "id": "i11",
+     "use": "interlude 2",
+     "text": "Another page slides across the table."
+    },
+    {
+     "id": "i12",
+     "use": "interlude 2",
+     "text": "The name of a company. In Pennsylvania."
+    },
+    {
+     "id": "i13",
+     "use": "interlude 3",
+     "text": "The questions in this room are about taxes."
+    },
+    {
+     "id": "i14",
+     "use": "interlude 3",
+     "text": "But the file is about much more than that."
+    }
+   ]
+  },
+  {
+   "id": "B2",
+   "name": "childhood",
+   "style": "Cinematic documentary narrator, deep but warm and tender. Moving and intimate, like remembering a hard childhood in a ruined city. Slow, gentle pace, soft intensity, a little sadness under the voice; natural pauses after each sentence. Clear diction, natural and human.",
+   "lines": [
+    {
+     "id": "c01",
+     "text": "You are born on the thirtieth of June, nineteen forty-six, in Kyiv."
+    },
+    {
+     "id": "c02",
+     "text": "The war has been over for barely a year. Much of the city is still in ruins."
+    },
+    {
+     "id": "c03",
+     "text": "Your family is Jewish, in a Soviet Union that rarely lets you forget it."
+    },
+    {
+     "id": "c04",
+     "text": "You are not big. You are not violent. But you are good with numbers."
+    },
+    {
+     "id": "c05",
+     "text": "Reports say you study economics in Lviv, and earn a degree."
+    },
+    {
+     "id": "c06",
+     "text": "And in a country where the state decides every price, a man who understands money understands something dangerous."
+    }
+   ]
+  },
+  {
+   "id": "B3",
+   "name": "power",
+   "style": "Cinematic documentary narrator, deep and assured. Power and ambition: confident, steady, rising control, a slight smile of certainty on key words like paper, passports, companies, signatures. Medium pace, firm emphasis, short pauses. Clear diction, natural and human, never shouting.",
+   "lines": [
+    {
+     "id": "p01",
+     "text": "The nineteen seventies and eighties. The shelves are empty. Everything is scarce."
+    },
+    {
+     "id": "p02",
+     "text": "And scarcity creates a second economy: favours, deals, goods that move without paperwork."
+    },
+    {
+     "id": "p03",
+     "text": "Reports say you serve time twice, for currency speculation and fraud."
+    },
+    {
+     "id": "p04",
+     "text": "You learn a lesson there. Muscle can be hired. Paper is what lasts."
+    },
+    {
+     "id": "p05",
+     "text": "Your weapons are not guns. Your weapons are passports, companies, shares and signatures."
+    },
+    {
+     "id": "p06",
+     "text": "According to an FBI report from nineteen ninety-six, you are linked to the Solntsevskaya organization, one of Moscow's most powerful crime groups."
+    },
+    {
+     "id": "p07",
+     "text": "In Budapest, you build something new."
+    },
+    {
+     "id": "p08",
+     "text": "The same report gives it a name: the Semion Mogilevich Organization, based in Budapest, Hungary."
+    },
+    {
+     "id": "p09",
+     "text": "On paper, it is business. Trading companies. Offices. Accounts across Europe."
+    },
+    {
+     "id": "p10",
+     "text": "The report lists connections to Prague, Vienna, Moscow, Israel, Britain and the United States."
+    },
+    {
+     "id": "p11",
+     "text": "Newspapers call you the Brainy Don. Some call you the boss of bosses."
+    },
+    {
+     "id": "p12",
+     "text": "But these are nicknames. Not verdicts. No court has ever given you that title."
+    }
+   ]
+  },
+  {
+   "id": "B4",
+   "name": "danger",
+   "style": "Cinematic documentary narrator, deep and tense. Danger and suspense: quicker pace, tighter breath, pressure building; short sentences delivered crisp and punchy with brief pauses, a sudden stillness on the arrest. Controlled intensity, clear diction, natural and human, never shouting.",
+   "lines": [
+    {
+     "id": "d01",
+     "text": "Nineteen eighty-nine. The Berlin Wall falls. Two years later, the Soviet Union is gone."
+    },
+    {
+     "id": "d02",
+     "text": "Borders open. Money starts to move faster than the law can follow."
+    },
+    {
+     "id": "d03",
+     "text": "Reports say you leave for Israel around nineteen ninety, and take Israeli citizenship."
+    },
+    {
+     "id": "d04",
+     "text": "By nineteen ninety-one, you are in Hungary. You marry a Hungarian woman. New country. New papers."
+    },
+    {
+     "id": "d05",
+     "text": "Over the years, your file collects names. Sergei Shnaider. Seva. And many more."
+    },
+    {
+     "id": "d06",
+     "text": "January, two thousand and eight. Outside Moscow's World Trade Center, armed police surround you."
+    },
+    {
+     "id": "d07",
+     "text": "You are travelling as Sergei Shnaider. With you is the owner of a cosmetics chain called Arbat Prestige."
+    },
+    {
+     "id": "d08",
+     "text": "The charge is Russian. Tax evasion. It has nothing to do with the American case."
+    },
+    {
+     "id": "d09",
+     "text": "You spend about eighteen months in custody. In July two thousand and nine, you walk out."
+    },
+    {
+     "id": "d10",
+     "text": "Russian officials say the charges are not of a particularly grave nature."
+    },
+    {
+     "id": "d11",
+     "text": "In April twenty eleven, the Russian case is closed. Absence of a crime."
+    }
+   ]
+  },
+  {
+   "id": "B5",
+   "name": "accusations",
+   "style": "Cinematic documentary narrator, deep, grave and factual. Accusations and evidence: measured, weighty delivery in a serious documentary tone; land every date, number and charge with clear emphasis and a short pause after it. Neutral and precise, no melodrama. Clear diction, natural and human.",
+   "lines": [
+    {
+     "id": "a01",
+     "text": "Newtown, Pennsylvania. A company called YBM Magnex."
+    },
+    {
+     "id": "a02",
+     "text": "On paper, a Canadian company headquartered in Pennsylvania. It sells industrial magnets. Its shares trade in Toronto."
+    },
+    {
+     "id": "a03",
+     "text": "According to the FBI, between nineteen ninety-three and nineteen ninety-eight, it is a scheme."
+    },
+    {
+     "id": "a04",
+     "text": "Prosecutors allege that its numbers were inflated, its records falsified, and its shares sold to investors on a lie."
+    },
+    {
+     "id": "a05",
+     "text": "In nineteen ninety-eight, it collapses. Investors lose more than one hundred and fifty million dollars."
+    },
+    {
+     "id": "a06",
+     "text": "In April two thousand and three, a federal grand jury in Philadelphia indicts you. Forty-five counts."
+    },
+    {
+     "id": "a07",
+     "text": "Racketeering. Securities fraud. Wire fraud. Mail fraud. Money laundering."
+    },
+    {
+     "id": "a08",
+     "text": "An indictment is an accusation. Not a verdict. And you are never brought to trial."
+    },
+    {
+     "id": "a09",
+     "text": "October, two thousand and nine. The FBI adds you to its Ten Most Wanted list. Number four hundred and ninety-four."
+    },
+    {
+     "id": "a10",
+     "text": "In December twenty fifteen, you are taken off the list. Not because the case is over. The FBI says you are in Russia, and no longer fit the list."
+    },
+    {
+     "id": "a11",
+     "text": "In twenty twenty-two, the United States offers a reward of up to five million dollars for information leading to your arrest."
+    }
+   ]
+  },
+  {
+   "id": "B6",
+   "name": "ending",
+   "style": "Cinematic documentary narrator, deep, soft and resonant. A profound, lingering ending: very slow pace, quiet intensity, long pauses, the weight of an unfinished story; the last line warm and direct to the listener. Clear diction, natural and human, unforgettable.",
+   "lines": [
+    {
+     "id": "e01",
+     "text": "Back in the room, the chair is empty."
+    },
+    {
+     "id": "e02",
+     "text": "The file is still open."
+    },
+    {
+     "id": "e03",
+     "text": "You have never stood trial in the American case. The charges are still there."
+    },
+    {
+     "id": "e04",
+     "text": "No gun. No gunfight. Only paper, passports, companies and signatures."
+    },
+    {
+     "id": "e05",
+     "text": "Whether you were the boss of bosses, or simply the man who knew where the money went, the file does not say."
+    },
+    {
+     "id": "e06",
+     "text": "It only says one thing. Case open."
+    },
+    {
+     "id": "e07",
+     "text": "Who should be the next case? Tell us in the comments."
+    }
+   ]
+  }
+ ]
+}
