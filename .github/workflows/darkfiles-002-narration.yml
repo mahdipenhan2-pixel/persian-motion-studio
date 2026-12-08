@@ -89,7 +89,7 @@ jobs:
     needs: [plan, narration]
     if: always() && needs.plan.result == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     permissions:
       contents: write          # only the last step: push the ENCRYPTED delivery to its own darkfiles-002-deliveries branch
     steps:
@@ -97,15 +97,22 @@ jobs:
         with: { persist-credentials: true }
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
-      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      # the takes first: if anything later hangs, the delivery still carries the raw narration
       - uses: actions/cache/restore@v4
         with:
           path: .cache/story/darkfiles002_blocks
           key: darkfiles002-blocks-${{ github.run_id }}
           restore-keys: darkfiles002-blocks-
+      - name: ffmpeg (bounded - an apt mirror hang must not block the delivery)
+        timeout-minutes: 8
+        continue-on-error: true
+        run: sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=20 update && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ffmpeg
       - name: Free tools (pinned versions from nfp/setup)
+        timeout-minutes: 8
+        continue-on-error: true
         run: python3 -m pip install -r nfp/setup/requirements.txt numpy
       - name: Whisper - cut every block into its lines, word times per line
+        timeout-minutes: 15
         continue-on-error: true
         run: python3 -B "$TOOL" split /tmp/deliver/pack
       - name: Encrypted delivery (only the director's session can open it; nothing readable is published)

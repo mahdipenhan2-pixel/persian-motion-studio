@@ -4,5 +4,6 @@
  "blocks": 6,
  "max_requests": 6,
  "approved_by_director": "2026-12-08",
- "note": "one free-tier Gemini TTS request per emotional block (interrogation, childhood, power, danger, accusations, ending); cached blocks are never requested again; no render in CI"
+ "note": "one free-tier Gemini TTS request per emotional block (interrogation, childhood, power, danger, accusations, ending); cached blocks are never requested again; no render in CI",
+ "delivery_attempt": 2
 }
