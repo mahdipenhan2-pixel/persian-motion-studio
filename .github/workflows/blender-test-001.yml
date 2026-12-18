@@ -1,0 +1,103 @@
+name: BLENDER TEST 001 (3D stick-figure shot, Cycles CPU, free tier)
+
+# Runs only on the blender-test-001 branch. Free and open source only: Blender from download.blender.org,
+# rendered on GitHub-hosted runners (public repo). No secrets, no paid services. main is never touched.
+on:
+  push:
+    branches: [blender-test-001]
+    paths:
+      - "productions/blender-test-001/**"
+      - ".github/workflows/blender-test-001.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: blender-test-001
+  cancel-in-progress: true
+
+env:
+  BLENDER_VERSION: "4.2.3"
+  BLENDER_SERIES: "4.2"
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: true
+      matrix:
+        chunk: ["1 30", "31 60", "61 90", "91 120", "121 150"]
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Cache Blender
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: ~/blender
+          key: blender-${{ env.BLENDER_VERSION }}-linux-x64
+
+      - name: Download Blender (official, free)
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/blender
+          curl -fsSL "https://download.blender.org/release/Blender${BLENDER_SERIES}/blender-${BLENDER_VERSION}-linux-x64.tar.xz" -o /tmp/b.tar.xz
+          tar -xf /tmp/b.tar.xz -C ~/blender --strip-components=1
+
+      - name: System libraries Blender needs (headless)
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6 libegl1
+
+      - name: Render frames
+        run: |
+          set -- ${{ matrix.chunk }}
+          mkdir -p frames
+          ~/blender/blender -b -noaudio --python-exit-code 1 -P productions/blender-test-001/scene.py -- \
+            --out "$PWD/frames" --start "$1" --end "$2" --pct 50 --samples 40
+          ls frames | wc -l
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ strategy.job-index }}
+          path: frames/*.png
+          retention-days: 3
+
+  assemble:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write          # only to push the finished MP4 to the separate delivery branch
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frames-*
+          path: frames
+          merge-multiple: true
+
+      - name: Encode MP4 (540x960, 30 fps)
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          ls frames | head -3; ls frames | wc -l
+          ffmpeg -v error -y -framerate 30 -start_number 1 -i frames/f_%04d.png \
+            -c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p blender_test_001_raw.mp4
+          ffprobe -v error -show_entries format=duration -of csv=p=0 blender_test_001_raw.mp4
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blender-test-001-mp4
+          path: blender_test_001_raw.mp4
+          retention-days: 7
+
+      - name: Push MP4 to the delivery branch (separate from main and from the source branch)
+        env:
+          GH_REPO: ${{ github.repository }}
+        run: |
+          git init -q delivery && cd delivery
+          git config user.name "nfp-render-bot"; git config user.email "nfp-render-bot@users.noreply.github.com"
+          cp ../blender_test_001_raw.mp4 .
+          git add blender_test_001_raw.mp4
+          git commit -q -m "blender-test-001 delivery (run ${{ github.run_id }})"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${GH_REPO}.git" HEAD:refs/heads/blender-test-001-delivery
