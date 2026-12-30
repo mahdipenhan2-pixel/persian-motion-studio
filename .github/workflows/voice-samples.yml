@@ -1,0 +1,37 @@
+name: Voice samples (Gemini free tier, at most 3 requests)
+on:
+  push:
+    branches: [voice-samples]
+permissions:
+  contents: write     # only to put the finished samples on this same branch
+concurrency:
+  group: voice-samples
+  cancel-in-progress: false
+jobs:
+  samples:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: gemini-free-tier
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: c7ace33a315b34eb1e60c2d86f0cf3cce89c4039   # NFP voice engine, read only
+          path: nfp-src
+          persist-credentials: false
+          sparse-checkout: nfp/voice
+      - name: Make the samples
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_FREE_TIER_CONFIRMED: ${{ vars.GEMINI_FREE_TIER_CONFIRMED }}
+        run: python3 -B make_samples.py
+      - name: Keep them on this branch
+        if: always()
+        run: |
+          ls samples/*.wav >/dev/null 2>&1 || exit 0
+          git config user.name "voice-samples-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add samples
+          git commit -q -m "Voice samples"
+          git push origin HEAD:voice-samples
