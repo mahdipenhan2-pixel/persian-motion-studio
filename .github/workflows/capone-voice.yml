@@ -1,0 +1,47 @@
+name: DARK FILES 004 narration (Gemini free tier, exactly one request, encrypted)
+on:
+  push:
+    branches: [production/darkfiles-004]
+    paths: [go/voices]
+permissions:
+  contents: write     # only for the handover files on this same branch
+concurrency:
+  group: darkfiles-004-voice
+  cancel-in-progress: false
+jobs:
+  voices:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment: gemini-free-tier
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: c7ace33a315b34eb1e60c2d86f0cf3cce89c4039   # NFP voice engine, read only
+          path: nfp-src
+          persist-credentials: false
+          sparse-checkout: nfp/voice
+      - name: Receive the text, encrypted for this run only
+        run: |
+          echo "WORK=$RUNNER_TEMP/work" >> "$GITHUB_ENV"; W=$RUNNER_TEMP/work; mkdir -p $W handover
+          openssl req -x509 -newkey rsa:3072 -nodes -days 1 -subj /CN=run -keyout $W/run.key -out handover/$GITHUB_RUN_ID.pem 2>/dev/null
+          git config user.name "darkfiles-bot"; git config user.email "actions@users.noreply.github.com"
+          git add handover; git commit -q -m "Key for this run"; git push -q origin HEAD:production/darkfiles-004
+          for i in $(seq 60); do
+            git pull -q --rebase origin production/darkfiles-004
+            [ -f handover/$GITHUB_RUN_ID.enc ] && break; sleep 10
+          done
+          openssl cms -decrypt -binary -inform DER -in handover/$GITHUB_RUN_ID.enc -inkey $W/run.key -recip handover/$GITHUB_RUN_ID.pem -out $W/jobs.json
+      - name: Make the voices
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_FREE_TIER_CONFIRMED: ${{ vars.GEMINI_FREE_TIER_CONFIRMED }}
+        run: python3 -B make_voices.py
+      - name: Send the voices back, encrypted
+        if: always()
+        run: |
+          [ -d "$WORK/out" ] || exit 0
+          tar -C $WORK -cf $WORK/a.tar out
+          openssl cms -encrypt -binary -aes256 -outform DER -in $WORK/a.tar -out handover/$GITHUB_RUN_ID.voices back.pem
+          git add handover; git commit -q -m "Voices (encrypted)"; git pull -q --rebase origin production/darkfiles-004; git push -q origin HEAD:production/darkfiles-004
