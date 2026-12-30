@@ -18,7 +18,7 @@ def main(transport=None, env=None, spacing=65.0):
     work = Path((env or os.environ)["WORK"]); out = work / "out"; out.mkdir(exist_ok=True)
     jobs = json.loads((work / "jobs.json").read_text("utf-8"))["jobs"]
     gemini.request_body = body
-    p = gemini.GeminiProvider({"model": "gemini-3.8-flash-tts", "max_requests": 1, "spacing_s": spacing, "timeout_s": 900}, transport, env)
+    p = gemini.GeminiProvider({"model": "gemini-3.8-flash-tts", "max_requests": 3, "spacing_s": spacing, "timeout_s": 900}, transport, env)
     bad = 0
     for n, j in enumerate(jobs, 1):
         try:

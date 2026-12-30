@@ -1,4 +1,4 @@
-name: DARK FILES 004 narration (Gemini free tier, exactly one request, encrypted)
+name: DARK FILES 004 narration (Gemini free tier, at most 3 requests, encrypted)
 on:
   push:
     branches: [production/darkfiles-004]
