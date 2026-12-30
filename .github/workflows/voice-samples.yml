@@ -1,17 +1,17 @@
-name: Voice samples (Gemini free tier, at most 3 requests)
+name: Voices (Gemini free tier, at most 6 requests, encrypted)
 on:
   push:
     branches: [voice-samples]
 permissions:
-  contents: write     # only to put the finished samples on this same branch
+  contents: write     # only for the handover files on this same branch
 concurrency:
   group: voice-samples
   cancel-in-progress: false
 jobs:
-  samples:
+  voices:
     if: github.run_attempt == 1
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 45
     environment: gemini-free-tier
     steps:
       - uses: actions/checkout@v4
@@ -21,17 +21,35 @@ jobs:
           path: nfp-src
           persist-credentials: false
           sparse-checkout: nfp/voice
-      - name: Make the samples
+      - name: Receive the text, encrypted for this run only
+        run: |
+          echo "WORK=$RUNNER_TEMP/work" >> "$GITHUB_ENV"; W=$RUNNER_TEMP/work; mkdir -p $W handover
+          openssl req -x509 -newkey rsa:3072 -nodes -days 1 -subj /CN=run -keyout $W/run.key -out handover/$GITHUB_RUN_ID.pem 2>/dev/null
+          git config user.name "voice-samples-bot"; git config user.email "actions@users.noreply.github.com"
+          git add handover; git commit -q -m "Key for this run"; git push -q origin HEAD:voice-samples
+          for i in $(seq 60); do
+            git pull -q --rebase origin voice-samples
+            [ -f handover/$GITHUB_RUN_ID.enc ] && break; sleep 10
+          done
+          openssl cms -decrypt -binary -inform DER -in handover/$GITHUB_RUN_ID.enc -inkey $W/run.key -recip handover/$GITHUB_RUN_ID.pem -out $W/jobs.json
+      - name: Make the voices
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_FREE_TIER_CONFIRMED: ${{ vars.GEMINI_FREE_TIER_CONFIRMED }}
-        run: python3 -B make_samples.py
-      - name: Keep them on this branch
+        run: python3 -B make_voices.py
+      - name: Send the voices back, encrypted
         if: always()
         run: |
-          ls samples/*.wav >/dev/null 2>&1 || exit 0
-          git config user.name "voice-samples-bot"
-          git config user.email "actions@users.noreply.github.com"
-          git add samples
-          git commit -q -m "Voice samples"
-          git push origin HEAD:voice-samples
+          [ -d "$WORK/out" ] || exit 0
+          tar -C $WORK -cf $WORK/a.tar out
+          openssl cms -encrypt -binary -aes256 -outform DER -in $WORK/a.tar -out handover/$GITHUB_RUN_ID.voices back.pem
+          git add handover; git commit -q -m "Voices (encrypted)"; git pull -q --rebase origin voice-samples; git push -q origin HEAD:voice-samples
+      - name: Word times for cutting
+        if: always()
+        run: |
+          ls $WORK/out/*.wav >/dev/null 2>&1 || exit 0
+          python3 -m venv $WORK/v && $WORK/v/bin/pip -q install faster-whisper==1.2.1
+          $WORK/v/bin/python word_times.py
+          tar -C $WORK/out -cf $WORK/w.tar $(cd $WORK/out && ls *.words.json)
+          openssl cms -encrypt -binary -aes256 -outform DER -in $WORK/w.tar -out handover/$GITHUB_RUN_ID.words back.pem
+          git add handover; git commit -q -m "Word times (encrypted)"; git pull -q --rebase origin voice-samples; git push -q origin HEAD:voice-samples
