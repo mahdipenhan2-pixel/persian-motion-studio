@@ -4,7 +4,7 @@ from pathlib import Path
 from faster_whisper import WhisperModel
 out = Path(os.environ["WORK"]) / "out"
 m = WhisperModel("small.en", device="cpu", compute_type="int8")
-for f in sorted(out.glob("*.wav")):
+for f in sorted(out.glob("*.flac")):
     seg, _ = m.transcribe(str(f), word_timestamps=True, beam_size=5, condition_on_previous_text=False)
     w = [[x.word.strip(), round(x.start, 3), round(x.end, 3), round(x.probability, 3)] for s in seg for x in s.words]
     (out / (f.stem + ".words.json")).write_text(json.dumps(w), "utf-8")

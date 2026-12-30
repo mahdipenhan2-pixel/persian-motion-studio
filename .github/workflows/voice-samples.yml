@@ -2,6 +2,7 @@ name: Voices (Gemini free tier, at most 6 requests, encrypted)
 on:
   push:
     branches: [voice-samples]
+    paths: [go/voices]
 permissions:
   contents: write     # only for the handover files on this same branch
 concurrency:
@@ -44,12 +45,3 @@ jobs:
           tar -C $WORK -cf $WORK/a.tar out
           openssl cms -encrypt -binary -aes256 -outform DER -in $WORK/a.tar -out handover/$GITHUB_RUN_ID.voices back.pem
           git add handover; git commit -q -m "Voices (encrypted)"; git pull -q --rebase origin voice-samples; git push -q origin HEAD:voice-samples
-      - name: Word times for cutting
-        if: always()
-        run: |
-          ls $WORK/out/*.wav >/dev/null 2>&1 || exit 0
-          python3 -m venv $WORK/v && $WORK/v/bin/pip -q install faster-whisper==1.2.1
-          $WORK/v/bin/python word_times.py
-          tar -C $WORK/out -cf $WORK/w.tar $(cd $WORK/out && ls *.words.json)
-          openssl cms -encrypt -binary -aes256 -outform DER -in $WORK/w.tar -out handover/$GITHUB_RUN_ID.words back.pem
-          git add handover; git commit -q -m "Word times (encrypted)"; git pull -q --rebase origin voice-samples; git push -q origin HEAD:voice-samples
