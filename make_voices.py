@@ -1,4 +1,5 @@
-"""One request per voice through the existing NFP Gemini provider (used read-only from ./nfp-src).
+"""Up to three requests in one run, stopping at the first finished voice marked "final".
+One request per voice through the existing NFP Gemini provider (used read-only from ./nfp-src).
 Its gates, budget, spacing and key scrubbing apply. The text is only ever in $WORK, never in this repository or the log.
 A 429 stops the run; nothing is retried. Voices already made in this run are kept."""
 import json, os, re, sys
@@ -18,12 +19,14 @@ def main(transport=None, env=None, spacing=65.0):
     work = Path((env or os.environ)["WORK"]); out = work / "out"; out.mkdir(exist_ok=True)
     jobs = json.loads((work / "jobs.json").read_text("utf-8"))["jobs"]
     gemini.request_body = body
-    p = gemini.GeminiProvider({"model": "gemini-3.8-flash-tts", "max_requests": 1, "spacing_s": spacing, "timeout_s": 900}, transport, env)
+    p = gemini.GeminiProvider({"model": "gemini-3.8-flash-tts", "max_requests": min(3, len(jobs)), "spacing_s": spacing, "timeout_s": 900}, transport, env)
     bad = 0
     for n, j in enumerate(jobs, 1):
         try:
             info = p.produce({"voice": "gemini:" + j["voice"], "text": j["parts"]}, out / (j["name"] + ".wav"), 24000)
             print(f"voice {n}/{len(jobs)}: {info['duration']} s; requests used {info['requests_used']}", flush=True)
+            if j.get("final"):
+                return 0
         except ProviderError as e:
             bad += 1
             with (out / "errors.txt").open("a", encoding="utf-8") as f:
